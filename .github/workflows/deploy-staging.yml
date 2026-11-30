@@ -90,7 +90,15 @@ jobs:
           fi
           echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           export CLOUDFLARE_API_TOKEN
-          npx opennextjs-cloudflare build --config wrangler.staging.jsonc && npx opennextjs-cloudflare deploy --config wrangler.staging.jsonc
+          # Two steps (never touches routes, custom domains or crons, so the token needs only « Editor » on sygma-staging):
+          # 1. upload a new version (code, assets, vars), 2. send 100 % of the traffic to that exact version.
+          set -o pipefail
+          npx opennextjs-cloudflare build --config wrangler.staging.jsonc
+          npx opennextjs-cloudflare upload --config wrangler.staging.jsonc "--tag=stg-${GITHUB_SHA::12}-${GITHUB_RUN_ID}" | tee "$RUNNER_TEMP/upload.log"
+          VERSION_ID="$(grep -oE 'Worker Version ID: [0-9a-f-]{36}' "$RUNNER_TEMP/upload.log" | tail -1 | cut -d' ' -f4)"
+          [ -n "$VERSION_ID" ] || { echo "::error::No Worker Version ID in the upload output — nothing activated."; exit 1; }
+          npx wrangler versions deploy "$VERSION_ID@100%" --config wrangler.staging.jsonc --yes --message "staging ${GITHUB_SHA::12}"
+          echo "Active staging version: $VERSION_ID"
       - name: Access protection check (locks staging if it is public)
         env:
           RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -111,6 +119,9 @@ jobs:
             # Replace the site by a one-file Worker that answers 503 to everything (same Worker, same route:
             # needs only « Edit » on sygma-staging, unlike deleting the Worker, which needs Workers Admin).
             echo "::error::staging.sygmatv.com answers without Cloudflare Access — staging replaced by a locked page."
-            npx wrangler deploy --config wrangler.staging-lockdown.jsonc
+            set -o pipefail
+            npx wrangler versions upload --config wrangler.staging-lockdown.jsonc "--tag=lockdown-${GITHUB_RUN_ID}" | tee "$RUNNER_TEMP/lockdown.log"
+            LOCK_ID="$(grep -oE 'Worker Version ID: [0-9a-f-]{36}' "$RUNNER_TEMP/lockdown.log" | tail -1 | cut -d' ' -f4)"
+            [ -n "$LOCK_ID" ] && npx wrangler versions deploy "$LOCK_ID@100%" --config wrangler.staging-lockdown.jsonc --yes --message "lockdown: Access missing"
             exit 1
           fi

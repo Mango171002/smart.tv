@@ -30,7 +30,7 @@ describe('Cloudflare token only on the steps that need it (D13-004)', () => {
       expect(blocks.length).toBeGreaterThan(5);
       for (const b of blocks) {
         const hasToken = /RAW_TOKEN: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}/.test(b);
-        const callsCloudflare = /npx opennextjs-cloudflare deploy|npx wrangler|api\.cloudflare\.com/.test(b);
+        const callsCloudflare = /npx opennextjs-cloudflare (?:deploy|upload)|npx wrangler|api\.cloudflare\.com/.test(b);
         if (callsCloudflare) expect(hasToken, b.split('\n')[0]).toBe(true);
         if (/run: npm (ci|test)|lighthouse|indexnow\.mjs/.test(b) && !callsCloudflare) expect(hasToken, b.split('\n')[0]).toBe(false);
       }
@@ -80,7 +80,8 @@ describe('staging fail-safe needs only « Edit » on sygma-staging (no Worker de
   it('locks staging with a one-file Worker instead of deleting it', () => {
     const text = raw('deploy-staging.yml');
     expect(text).not.toMatch(/wrangler delete/);
-    expect(text).toMatch(/npx wrangler deploy --config wrangler\.staging-lockdown\.jsonc/);
+    expect(text).toMatch(/npx wrangler versions upload --config wrangler\.staging-lockdown\.jsonc/);
+    expect(text).toMatch(/npx wrangler versions deploy "\$LOCK_ID@100%" --config wrangler\.staging-lockdown\.jsonc --yes/);
     const cfg = readFileSync('wrangler.staging-lockdown.jsonc', 'utf8');
     expect(cfg).toMatch(/"name": "sygma-staging"/);
     expect(cfg).not.toMatch(/iptv-international|sygmatv\.com", "custom_domain"|"vars"|"assets"/);
@@ -99,5 +100,17 @@ describe('no workflow job uses a deployment secret outside an environment', () =
   it.each(FILES)('%s', (f) => {
     const jobs = raw(f).split(/\n(?= {2}[\w-]+:\n)/).slice(1);
     for (const j of jobs) if (/secrets\./.test(j)) expect(j, `${f}: ${j.split('\n')[0]}`).toMatch(/\n {4}environment: \w+/);
+  });
+});
+
+describe('staging deploys in two steps (versions upload + versions deploy): routes, domains and crons never touched', () => {
+  it('deploy-staging.yml', () => {
+    const steps = raw('deploy-staging.yml').split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+    expect(steps).not.toMatch(/wrangler deploy|opennextjs-cloudflare deploy|wrangler triggers|wrangler delete/);
+    expect(steps).toMatch(/npx opennextjs-cloudflare upload --config wrangler\.staging\.jsonc "--tag=stg-\$\{GITHUB_SHA::12\}-\$\{GITHUB_RUN_ID\}"/);
+    expect(steps).toMatch(/npx wrangler versions deploy "\$VERSION_ID@100%" --config wrangler\.staging\.jsonc --yes/);
+    // No version ID → nothing activated; a failed upload fails the step (pipefail before every « | tee »).
+    expect(steps).toMatch(/\[ -n "\$VERSION_ID" \] \|\| \{ echo "::error::[^\n]*"; exit 1; \}/);
+    for (const block of steps.split(/\n(?= {6}- )/)) if (/\| tee/.test(block)) expect(block).toMatch(/set -o pipefail/);
   });
 });

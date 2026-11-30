@@ -179,12 +179,12 @@ describe('staging deployment workflow (deploy-staging.yml): safety checks kept',
   });
 
   it('Access is checked again AFTER the deployment, and a public staging is locked (503 Worker)', () => {
-    const deploy = at('opennextjs-cloudflare deploy');
+    const deploy = at('opennextjs-cloudflare upload');
     const after = at('Access protection check');
     expect(after).toBeGreaterThan(deploy);
     const step = wf.slice(after);
     expect(step).toMatch(/curl -s -o \/dev\/null -w '%\{http_code\}' https:\/\/staging\.sygmatv\.com\//);
-    expect(step).toMatch(/if \[ "\$code" = "200" \]; then[\s\S]*npx wrangler deploy --config wrangler\.staging-lockdown\.jsonc[\s\S]*exit 1/);
+    expect(step).toMatch(/if \[ "\$code" = "200" \]; then[\s\S]*npx wrangler versions deploy "\$LOCK_ID@100%" --config wrangler\.staging-lockdown\.jsonc[\s\S]*exit 1/);
   });
 
   it('the Access check before the deployment covers the home, the health check and a language, and fails closed', () => {

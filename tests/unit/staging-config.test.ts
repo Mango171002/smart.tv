@@ -60,7 +60,7 @@ describe('staging build settings (.env.staging) and workflow', () => {
     expect(wf).toMatch(/--config wrangler\.staging\.jsonc/g);
     // Access is checked BEFORE the build and deploy step, and again after it.
     expect(wf.indexOf('Access must already protect')).toBeGreaterThan(0);
-    expect(wf.indexOf('Access must already protect')).toBeLessThan(wf.indexOf('opennextjs-cloudflare deploy'));
+    expect(wf.indexOf('Access must already protect')).toBeLessThan(wf.indexOf('opennextjs-cloudflare upload'));
     // The staging settings replace .env.production only AFTER the unit tests (Deploy private staging #2 failed
     // because the tests saw the staging file in place of the production one) and BEFORE the build.
     expect(wf.indexOf('npm test')).toBeLessThan(wf.indexOf('cp .env.staging .env.production'));

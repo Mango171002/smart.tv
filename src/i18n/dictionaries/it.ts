@@ -111,7 +111,7 @@ const it: Dictionary = {
     { title: 'Piani flessibili', text: 'Fino a 4 dispositivi, da 1 a 3 anni' },
     { title: 'Multischermo', text: 'TV, smartphone, tablet, PC' },
     { title: 'Prova gratuita', text: 'Prova prima di pagare' },
-    { title: 'Assistente 24/7', text: 'Aiuto umano via email e WhatsApp' },
+    { title: 'Assistente 24/7', text: 'Assistenza umana via email e WhatsApp' },
   ],
   featured: {
     title: 'In evidenza',

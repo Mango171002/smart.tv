@@ -45,3 +45,7 @@ The edit is in `src/i18n/dictionaries/it.ts`, line 430, and is the only change.
 ## Status
 
 This is an AI review (Claude), not a native-speaker approval and not legal advice. Italian remains **PENDING native sign-off**. All rows with legal sign-off, contractual, privacy/consent or claims flags (including all 38 P3 rows) remain **PENDING legal/native approval** and are not marked approved.
+
+## Follow-up (01/12/2026)
+IT-P4-036 `plans.trust[2].text` « Aiuto umano via email e WhatsApp » aligned to « Assistenza umana … » (same term
+consistency as IT-P1-019; meaning unchanged). Still AI review only — Italian remains PENDING native sign-off.

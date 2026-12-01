@@ -690,6 +690,26 @@ A signed row means « native-reviewed », never « validated » or « legally ap
 
 ---
 
+### A5-Q — Open questions from the AI P1–P3 review (01/12/2026) — *native reviewers, counsel*
+
+AI review (Claude) of the 1,660 P1–P3 rows: 7 confirmed defects fixed (fr 1, de 1, it 2, nl 1, sv 2; es, nb none),
+**not a native sign-off: all seven languages stay PENDING (A5)**. 66 questions were left unchanged because they need a
+native or legal decision; full tables per language in `docs/i18n/final-p1p3/<lang>.md` (fr 9, de 12, es 8, it 11, nl 8,
+sv 7, nb 11). They are also visible to the reviewers in the workbooks (AI note column).
+
+| Topic | Rows | Decides | Linked item |
+|---|---|---|---|
+| Refund FAQ wording: unclear pronoun (es « Pídelo », nl « Vraag het … aan »), it « UE e Regno Unito » without articles, sv « EU och UK » vs « Storbritannien », **nb « EU og Storbritannia » — Norway is EEA** | `faq.items[4].a`, Help refunds description | counsel + native | B3, B4 |
+| « No automatic renewal » labels: fr « Sans reconduction » (reads « non-renewable »), de « Endet automatisch », nb « Ingen autofornyelse » | `plans.tiers.*.features[3].text` | counsel + native | B12 |
+| « Always by your side » next to « 24/7 assistant » (es « Siempre a tu lado », it « Sempre al tuo fianco ») | `plans.trust[2].title` | owner + native | A2 / L-035 |
+| Trial term consistency in legal rows (de « kostenloser Test » vs « Testzugang », nb « gratis test » vs « prøveperiode »), de « 7-Tage-Geld-zurück-Garantie » hyphenation | prelaunch home, refunds | counsel + native | B4, B8 |
+| sv « Inga bankuppgifter behövs » (« not needed » vs « not requested ») | `plans.simulatorPoints[2]` | counsel + native | B5 |
+| Short labels without a verb (fr « Commandes bientôt », sv « Beställningar snart »), fr trial-sentence calque, meta descriptions that drop one English sentence for length (it, nl, de) | prelaunch, Help meta | native only | A5 |
+| es « (en inglés) » placement after legal link texts | About links | native (+ counsel) | B8 |
+
+Integration: the reviewer returns the workbook → `node docs/i18n/review-workbooks/import-review.mjs <file>` → changes
+applied on a branch → CI → owner approval. Nothing here is approved until a named reviewer signs.
+
 ## Wording annex — current text and proposals
 
 **Every « Proposed » cell is a proposal for counsel review — not legal advice.** « Counsel to draft » = no proposal

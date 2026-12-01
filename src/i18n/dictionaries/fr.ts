@@ -221,7 +221,7 @@ const fr: Dictionary = {
           { icon: 'device', text: '**1 appareil** connecté' },
           { icon: 'support', text: 'Assistant **24/7**', accent: true },
         ],
-        note: 'Notre formule la plus complète · 4K/HDR et guide TV selon disponibilité.',
+        note: 'Formule la plus complète · 4K/HDR et guide TV selon disponibilité.',
       },
     },
     simulatorEyebrow: 'Simulateur de formule',

@@ -427,7 +427,7 @@ const it: Dictionary = {
       howNote: 'Ordini e prove gratuite in arrivo · Soddisfatti o rimborsati per 7 giorni',
       trialGuarantee: 'Prove gratuite in arrivo. Soddisfatti o rimborsati per 7 giorni.',
       setupText: 'Il nostro team ti guiderà passo passo',
-      supportBenefitText: 'Aiuto umano via email',
+      supportBenefitText: 'Assistenza umana via email',
       compareSupport: 'Email, assistente 24/7',
     },
     ui: {

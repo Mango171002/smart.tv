@@ -167,7 +167,7 @@ const HELP_TOPICS: InfoPage[] = [
     description: 'Så fungerar SYGMA TV+, från val av paket till tittande: gratis provperiod, beställningsformulär, kontakt och aktivering på WhatsApp, sedan betalning.',
     summary: 'Från val av paket till att börja titta.',
     intro: 'Det tar bara några steg att komma igång. Du kan börja med en gratis provperiod eller beställa direkt.',
-    prelaunch: { description: 'Så kommer SYGMA TV+ att fungera när beställningar och provperioder öppnar: välj paket, beställningsformulär, kontakt och aktivering på WhatsApp, betalning.', intro: 'Beställningar online och gratis provperioder öppnar snart. Så här kommer det att gå till att komma igång.' },
+    prelaunch: { description: 'Så kommer SYGMA TV+ att fungera när beställningar och provperioder öppnar: paketval, beställningsformulär, kontakt och aktivering på WhatsApp, betalning.', intro: 'Beställningar online och gratis provperioder öppnar snart. Så här kommer det att gå till att komma igång.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'Stegen', body: [{ steps: [
         { title: 'Välj ditt paket', text: 'I avsnittet Paket väljer du paket, period (12, 24 eller 36 månader) och antal enheter.' },

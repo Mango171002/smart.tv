@@ -221,7 +221,7 @@ const sv: Dictionary = {
           { icon: 'device', text: '**1 enhet** ansluten' },
           { icon: 'support', text: 'Assistent **24/7**', accent: true },
         ],
-        note: 'Mest kompletta paketet · 4K/HDR, tv-guide i mån av tillgång.',
+        note: 'Vårt mest kompletta paket · 4K/HDR och tv-guide i mån av tillgång.',
       },
     },
     simulatorEyebrow: 'Paketsimulator',

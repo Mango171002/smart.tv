@@ -349,7 +349,7 @@ const de: Dictionary = {
         a: 'Ja. Wählen Sie Ihren Tarif und senden Sie das kurze Bestellformular ab: Unser Team kontaktiert Sie per WhatsApp und aktiviert Ihren Zugang, und Sie bezahlen erst nach der Aktivierung. Sie können auch zuerst einen kostenlosen Testzugang anfordern.',
       },
       {
-        q: 'Welche Länder sind verfügbar?',
+        q: 'In welchen Ländern ist der Dienst verfügbar?',
         a: 'Unser Team bestätigt die Verfügbarkeit für Ihr Land, bevor Sie bestellen. Fordern Sie einen kostenlosen Testzugang an, um den Dienst auf Ihrem eigenen Gerät zu prüfen.',
       },
       {

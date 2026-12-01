@@ -1,0 +1,41 @@
+# nb (Norwegian Bokmål): AI linguistic review, P1–P3
+
+Source checked: `src/i18n/dictionaries/nb.ts` and `src/content/nb/info.ts` in the l10n worktree, compared with `en.ts` / `en/info.ts`. Workbook: `docs/i18n/review-workbooks/review-nb.csv`. Earlier notes: `docs/i18n/phase13/review-nb.md`. The workbook's "Current translation" column matches the source for every reviewed row (nothing stale).
+
+Rows reviewed: 242 (P1 71, P2 133, P3 38)
+
+## Fixed (confirmed defects)
+
+None. I found no grammar, spelling, agreement, placeholder or meaning errors in the P1–P3 rows. The terms are consistent: abonnement, enhet, gratis prøveperiode, bestilling, kundestøtte, pengene-tilbake-garanti. Typography follows the house rules: « 20 % » and « 59 USD » with a no-break space, «…» quotes, and « −{pct} % ». The prelaunch meaning is kept everywhere: orders and trials are not open, nothing is sent and nothing is charged. `prelaunch.contactNote` keeps the approved sentence saying staff help in English (Phase 11 owner decision, L-007). That sentence was not added by the translator.
+
+| ID | key | old | new | reason |
+|---|---|---|---|---|
+| – | – | – | – | – |
+
+## Typo-only fixes in legal/contractual rows
+
+None.
+
+| ID | key | old | new | reason |
+|---|---|---|---|---|
+| – | – | – | – | – |
+
+## Not changed — needs native or legal decision
+
+| ID | key | issue | suggestion |
+|---|---|---|---|
+| NB-P1-048 (+ NB-P1-069) | `faq.items[4].a`, `info:topics[6].prelaunch.description` | Norway is in the EEA, not the EU. The text says « Kunder i EU og Storbritannia har i tillegg 14 dagers angrerett », so Norwegian readers may think the statutory withdrawal right does not apply to them (register nb 1). | Legal: consider « Kunder i EØS (inkludert Norge) og Storbritannia … ». Not applied: contractual. |
+| NB-P1-069 | `info:topics[6].prelaunch.description` | « gratis test snart » uses a different term from the rest of the site (« gratis prøveperiode ») and is terse. « gratis prøveperiode snart » makes the description 163 characters, over the 155 limit. | Native/legal: e.g. « prøveperiode snart » with another part shortened. Legal row: meaning not touched. |
+| NB-P2-082 / -092 / -102 | `plans.tiers.*.features[3].text` | « Ingen autofornyelse » is a non-standard compound (L-019). | Owner/legal: « Fornyes ikke automatisk » (23 characters, 1 over the limit of 22; layout check needed). |
+| NB-P3-001/003/014 | `consent.title`, `consent.policy`, `consent.settings` | The cookie texts mix « informasjonskapsler » and « cookies » (L-039). | Owner/legal: choose one term. |
+| NB-P3-012/013 | `consent.marketingTitle/Text` | The banner asks for Marketing consent, but the English cookie policy lists no advertising cookie (L-010). This is a content question, not a translation one. | Owner/legal. |
+| NB-P3-027…038 | legal link labels « (på engelsk) » | The legal documents exist only in English (L-011). Legal must confirm whether Norwegian terms are required. | Legal. |
+| NB-P2-088 | `plans.tiers.plus.tagline` | « God verdi for de fleste hjem » reads as a calque of "great value". | Native: « Mye for pengene for de fleste hjem » or similar (≤ 34). |
+| NB-P2-069 | `plans.trust[2].title` | « Her for å hjelpe » has no subject and reads as an anglicism. | Native: « Vi hjelper deg » / « Hjelp når du trenger det ». |
+| NB-P1-016 | `prelaunch.home.orderBenefitTitle` | « Bestilling snart » is elliptical. « Bestilling åpner snart » is 22 characters, over the limit of 20. | Native: accept, or e.g. « Bestill snart » (check meaning). |
+| NB-P1-062 | `info:topics[3].prelaunch.description` | Drops "Payment methods explained." from the English. The meta description is still accurate. | Native: optional; check the length (≤ 155). |
+| NB-P1-014 | `prelaunch.metaDescription` | « Smart TV » in running text, while the house rule uses « smart-TV » in running text. It matches `meta.homeDescription`. | Native: keep it consistent with meta.homeDescription, or change both. |
+
+## Status
+
+This is an AI review (Claude), not a native-speaker approval and not legal advice. No text was changed. Norwegian Bokmål stays **PENDING native sign-off**. Legal/contractual rows stay pending owner or legal sign-off, including the EEA/EU withdrawal wording.

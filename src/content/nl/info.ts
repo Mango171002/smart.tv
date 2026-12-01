@@ -167,7 +167,7 @@ const HELP_TOPICS: InfoPage[] = [
     description: 'Zo werkt SYGMA TV+, van abonnement kiezen tot kijken: gratis proefperiode, bestelformulier, contact en activering via WhatsApp, daarna betaling.',
     summary: 'Van je abonnementskeuze tot je eerste stream.',
     intro: 'Aan de slag gaan doe je in een paar stappen. Je kunt beginnen met een gratis proefperiode of direct bestellen.',
-    prelaunch: { description: 'Zo werkt SYGMA TV+ straks, zodra bestellen en gratis proberen mogelijk zijn: bestelformulier, contact en activering via WhatsApp, betalen.', intro: 'Online bestellen en een gratis proefperiode aanvragen is binnenkort mogelijk. Hier lees je hoe je straks aan de slag gaat.' },
+    prelaunch: { description: 'Zo werkt SYGMA TV+ straks, zodra bestellen en gratis proberen mogelijk zijn: bestelformulier, contact en activering via WhatsApp, daarna betalen.', intro: 'Online bestellen en een gratis proefperiode aanvragen is binnenkort mogelijk. Hier lees je hoe je straks aan de slag gaat.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'De stappen', body: [{ steps: [
         { title: 'Kies je abonnement', text: 'Kies in het onderdeel Abonnementen het abonnement, de looptijd (12, 24 of 36 maanden) en het aantal apparaten.' },

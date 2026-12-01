@@ -166,7 +166,7 @@ const HELP_TOPICS: InfoPage[] = [
     description: 'Come funziona SYGMA TV+, dalla scelta del piano alla visione: prova gratuita, modulo d’ordine, contatto e attivazione su WhatsApp, poi il pagamento.',
     summary: 'Dalla scelta del piano alla prima visione.',
     intro: 'Bastano pochi passaggi per iniziare. Puoi partire da una prova gratuita oppure ordinare direttamente.',
-    prelaunch: { description: 'Come funzionerà SYGMA TV+ all’apertura di ordini e prove gratuite: scelta del piano, modulo d’ordine, contatto e attivazione su WhatsApp, poi il pagamento.', intro: 'Gli ordini online e le prove gratuite apriranno a breve. Ecco come funzionerà l’avvio.' },
+    prelaunch: { description: 'Come funzionerà SYGMA TV+ all’apertura di ordini e prove gratuite: scelta del piano, modulo d’ordine, contatto e attivazione su WhatsApp, poi il pagamento.', intro: 'Gli ordini online e le prove gratuite apriranno a breve. Ecco come si inizierà.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'I passaggi', body: [{ steps: [
         { title: 'Scegli il tuo piano', text: 'Nella sezione Piani, scegli il piano, la durata (12, 24 o 36 mesi) e il numero di dispositivi.' },
@@ -316,7 +316,7 @@ const HELP_TOPICS: InfoPage[] = [
     metaTitle: 'Rimborso entro 7 giorni e diritto di recesso',
     description: 'Rimborsi SYGMA TV+: prima la prova gratuita, rimborso al 100% entro 7 giorni dall’attivazione, recesso di 14 giorni (UE e Regno Unito) e come chiederlo.',
     // While free trials are closed, only the « free trial first » fragment changes (refund and withdrawal wording unchanged).
-    prelaunch: { description: 'Rimborsi SYGMA TV+: prove gratuite a breve, rimborso al 100% entro 7 giorni dall’attivazione, recesso di 14 giorni (UE e Regno Unito) e come chiederlo.' },
+    prelaunch: { description: 'Rimborsi SYGMA TV+: prove gratuite in arrivo, rimborso al 100% entro 7 giorni dall’attivazione, recesso di 14 giorni (UE e Regno Unito) e come chiederlo.' },
     summary: 'Rimborso entro 7 giorni, come chiederlo.',
     intro: 'Prima provi, poi, se non sei soddisfatto, ottieni il rimborso completo entro 7 giorni dall’attivazione. La politica completa è nella nostra pagina Rimborsi (in inglese).',
     sections: [

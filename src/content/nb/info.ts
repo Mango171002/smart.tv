@@ -47,9 +47,9 @@ const aboutLinks = (contact: string) => ({ links: [
   { href: '/nb/help', label: 'Hjelpesenter', text: 'Prøveperiode, bestilling, enheter, refusjon' },
   { href: '/nb/help/contact-support', label: 'Kontakt kundestøtte', text: contact },
   { href: '/nb#plans', label: 'Abonnementer', text: 'Velg abonnement og se prisen' },
-  { href: '/legal/refunds', label: 'Refusjon og oppsigelse', text: '7 dagers pengene-tilbake-garanti (på engelsk)' },
-  { href: '/legal/terms', label: 'Brukervilkår', text: 'Reglene, forklart enkelt (på engelsk)' },
-  { href: '/legal/imprint', label: 'Juridisk informasjon', text: 'Selskapsopplysninger (på engelsk)' },
+  { href: '/legal/refunds', label: 'Refusjon og oppsigelse (på engelsk)', text: '7 dagers pengene-tilbake-garanti' },
+  { href: '/legal/terms', label: 'Brukervilkår (på engelsk)', text: 'Reglene, forklart enkelt' },
+  { href: '/legal/imprint', label: 'Juridisk informasjon (på engelsk)', text: 'Selskapsopplysninger' },
 ] });
 const ABOUT: InfoPage = {
   slug: 'about',

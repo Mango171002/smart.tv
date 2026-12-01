@@ -287,7 +287,7 @@ const HELP_TOPICS: InfoPage[] = [
     // While online requests are closed, the contact form, WhatsApp and the phone are not offered as a way to reach us: e-mail only.
     prelaunch: {
       metaTitle: 'Klantenservice per e-mail',
-      description: `Bereik de klantenservice van SYGMA TV+ per e-mail voor algemene vragen. Automatische assistent ${F.supportHours}, persoonlijke hulp als het nodig is.`,
+      description: `Neem per e-mail contact op met de klantenservice van SYGMA TV+ voor algemene vragen. Automatische assistent ${F.supportHours}, persoonlijke hulp als het nodig is.`,
       summary: `Per e-mail, automatische assistent ${F.supportHours}.`,
       intro: `Neem contact op per e-mail. Onze automatische assistent is ${F.supportHours} beschikbaar, met hulp van een medewerker wanneer dat nodig is.`,
       sections: { reach: { body: [{ list: [`E-mail: ${EMAIL}.`] }] } },

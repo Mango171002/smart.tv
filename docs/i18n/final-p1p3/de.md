@@ -34,3 +34,25 @@ None. No unambiguous spelling or grammar typo was found in the legal, contractua
 ## Status
 
 This is an AI review (Claude), not native-speaker approval and not legal advice. **German remains PENDING native sign-off.** The legal, contractual and consent rows also remain PENDING legal sign-off. No row in this review is marked as approved.
+
+## Owner decisions applied (01/12/2026)
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L2 | DE-P2-076/086/096 `plans.tiers.{starter,plus,ultra}.features[3].text` | « Endet automatisch » | « Keine automatische Verlängerung » (31/31) | Owner wording; draft — counsel approval pending |
+| L3 | DE-P1-022 `prelaunch.home.trialGuarantee` | « Kostenloser Test in Kürze. 7 Tage Geld-zurück-Garantie. » | « Kostenloser Testzugang in Kürze. 7-Tage-Geld-zurück-Garantie. » | Terminology only; draft — counsel approval pending |
+| L3 | DE-P1-027 `prelaunch.home.howNote` (≤ 70) | « Bestellung und kostenloser Test in Kürze · 7 Tage Geld-zurück-Garantie » | « Bestellung & kostenloser Testzugang bald · 7-Tage-Geld-zurück-Garantie » (70) | « und » → « & », « in Kürze » → « bald » to fit 70; same meaning; draft — counsel approval pending |
+| L3 | DE-P1-014 `prelaunch.metaDescription` (≤ 155) | « … Jahrestarife für 1 bis 4 Geräte. Bestellung und kostenloser 24-Stunden-Test in Kürze. » | « … Jahrestarife für 1–4 Geräte. Bestellung und kostenloser 24-Stunden-Testzugang in Kürze. » (152) | « 1 bis 4 » → « 1–4 » to fit; also N4 « Smart-TV »; draft — counsel approval pending |
+| L3 | DE-P1-022, DE-P1-027, DE-P3-029 et al. — « 7 Tage Geld-zurück-Garantie » (12 strings — de.ts: `prototypeNotice`, `simulatorPoints[3]`, `how.note`, `cta.text2`, `prelaunch.home.howNote`, `prelaunch.home.trialGuarantee`, `order.offerTitle`, `footer.compliance`; info.ts: refunds legal link text, about `commitments` list item, `refunds.summary`, `refunds` section `guarantee` title) | « 7 Tage Geld-zurück-Garantie » | « 7-Tage-Geld-zurück-Garantie » | Spelling only; guarantee scope unchanged; draft — counsel approval pending |
+| L7 | DE-P1-045 `faq.items[3].q` | « Was kostet das? » | « Was kostet das Abo? » | No contractual change; draft — counsel approval pending |
+| L5 | DE-P3-011 `consent.analyticsText` | « Reichweitenmessung » | unchanged | Kept; consent configuration unchanged (remarketing off); draft — counsel approval pending |
+| C2 | DE-P2-082 `plans.tiers.plus.tagline` (≤ 34) | « Ideal für die meisten Haushalte » | « Starkes Preis-Leistungs-Verhältnis » (34) | No « most households » claim |
+| C3 | DE-P1-019 `prelaunch.home.supportBenefitText` | « Team-Hilfe per E-Mail » | « Persönliche Hilfe per E-Mail » | Email only; no WhatsApp added |
+| C3 | DE-P1-071 `info:ui.prelaunch.availability` | « Team-Hilfe per E-Mail » | « Persönliche Hilfe per E-Mail » | Email only; no WhatsApp added |
+| N4 | DE-P1-030 et al. `metaDescription`, `devices.sub`, `prelaunch.metaDescription` | « Smart TV » (running text) | « Smart-TV » | Duden spelling; device-name labels/lists (`devices.items`, `devices.cards[0].title`, `hero labels`, `order.deviceOptions`) left as « Smart TV » |
+| N5 | DE-P2-059 `plans.trust[0].title` | « Begleitete Einrichtung » | « Hilfe bei der Einrichtung » | Title only; text unchanged |
+| N3 | DE-P1-056, DE-P1-062 `info:topics[0/3].prelaunch.description` | — | unchanged | Omissions accepted |
+
+Not applied in this file: live-mode (post-launch) strings « Kostenloser Test » in `how.note` and `footer.compliance` were left (outside the listed keys); live-mode WhatsApp mentions were not touched.
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.

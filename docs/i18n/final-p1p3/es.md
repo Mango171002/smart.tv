@@ -32,3 +32,21 @@ Each row was checked against the current source (`src/i18n/dictionaries/es.ts`, 
 ## Status
 
 This is an AI review, not native-speaker approval. Spanish remains **PENDING native sign-off**. The legal, contractual and privacy/consent rows (registers es 1, es 2 and es 6, plus the rows marked « legal sign-off ») also remain **PENDING legal approval**. No human review is recorded as approved.
+
+## Owner decisions applied (01/12/2026)
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L1 | ES-P1-048 · `faq.items[4].a` (also FAQPage JSON-LD) | « Pídelo en los 7 días siguientes a la activación y te devolvemos el 100 %. » | « Solicita el reembolso en los 7 días siguientes a la activación y te devolvemos el 100 %. » | Clarity only: explicit object; same 7 days, 100 %, activation trigger; nothing added. Draft — counsel approval pending |
+| L2 | ES-P2-078/088/098 · `plans.tiers.{starter,plus,ultra}.features[3].text` | « No se renueva solo » | « Sin renovación automática » (25 ≤ 31) | Standard wording; meaning unchanged. Draft — counsel approval pending |
+| L6 | ES-P3-029/031/033 · `info:about.sections[6]…links[3–5].text` | « … (en inglés) » | « … (documento en inglés) » | Marker now clearly refers to the document; label/href unchanged. English-only documents acceptability: draft — counsel approval pending |
+| C1 | ES-P2-065 · `plans.trust[2].title` | « Siempre a tu lado » | « Aquí para ayudarte » | Removes the "always" claim; matches EN « Here to help » |
+| C2 | `plans.tiers.plus.tagline` | « Ideal para la mayoría de hogares » | « Excelente relación calidad-precio » (33 ≤ 34) | EN now « Great value »; no "most households" claim |
+| N2 | ES-P1-001 · `prelaunch.orderTitleA` | « Los pedidos abren » (+ « muy pronto ») | « Pedidos en línea » (+ « muy pronto ») | Joined label / simulator button reads « Pedidos en línea muy pronto » |
+| N | ES-P2-096 · `plans.tiers.ultra.features[1].text` | « Nuestra mayor oferta » | unchanged | Kept per owner |
+| L5 | ES-P3-020/021 · `request.errors.consent` / `forms.consent` | — | unchanged | Consent wording and configuration kept (remarketing disabled). Counsel approval pending |
+| N3 | ES-P1-062/066 · `info:topics[3/5].prelaunch.description` | — | unchanged | No change (SEO length trade-off) |
+
+No WhatsApp support mention was added; prelaunch human help stays email-only.
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.

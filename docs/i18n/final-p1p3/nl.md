@@ -32,3 +32,19 @@ Overall: accurate, natural, consistent (abonnement, apparaat, bestellen/bestelli
 ## Status
 
 This is an AI review (Claude), not native-speaker approval and not legal advice. Dutch remains **PENDING native sign-off**; all legal / contractual / privacy rows remain **PENDING legal sign-off**. Nothing here is marked approved.
+
+## Owner decisions applied (01/12/2026)
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L1 | NL-P1-048 · faq.items[4].a | « Vraag het binnen 7 dagen na activering aan en je krijgt 100% terug. » | « Vraag binnen 7 dagen na activering een terugbetaling aan en je krijgt 100% terug. » | Object named only; same conditions and amount, no new promise. Draft — counsel approval pending |
+| L5 | NL-P3-002 · consent.text | « om ons bereik te meten (Google Analytics, Microsoft Clarity) en onze advertentiecampagnes te meten (marketing) » | « om ons bereik (Google Analytics, Microsoft Clarity) en onze advertentiecampagnes (marketing) te meten » | Repetition removed; categories/tools unchanged, no consent configuration change (remarketing stays disabled). Quote style kept as ‘Cookie-instellingen’ (only style used in nl.ts). Draft — counsel approval pending |
+| C2 | plans.tiers.plus.tagline | « Voordelig voor de meeste gezinnen » | « Veel waarde voor je geld » (24/34) | EN now « Great value »; « most households » claim removed |
+| C4 | NL-P2-057/058 · plans.devicesBar.items[1–2] | « Tv-box » / « Tv-stick » | « Streamingbox » / « Streamingstick » | Aligned with FAQ « streamingboxen en -sticks » |
+| N1 | NL-P1-016 · prelaunch.home.orderBenefitTitle | « Bestellen binnenkort » | « Binnenkort bestellen » (20/20) | Editorial |
+| N4 | NL-P2-119 · plans.finalPrice | « Jouw prijs » | « Je prijs » | Editorial, unstressed « je » |
+| N4 | NL-P1-024 / P2-079 · plans.tiers.{essential,plus,premium}.features[6] | « **24/7** assistent » | « Assistent **24/7** » | Word order harmonised with compareSupport, checks, trust and benefits (« assistent 24/7 »); bold kept on 24/7 |
+| N5 | NL-P1-066 · info:topics[5].prelaunch.description | « Bereik de klantenservice van SYGMA TV+ per e-mail voor algemene vragen. … » | « Neem per e-mail contact op met de klantenservice van SYGMA TV+ voor algemene vragen. … » (149/155) | Calque removed; all qualifiers kept; email-only, no WhatsApp |
+| N3 | NL-P1-062 · info:topics[3].prelaunch.description | — | unchanged | Omission accepted (length limit) |
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.

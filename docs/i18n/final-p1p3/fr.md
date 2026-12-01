@@ -35,3 +35,31 @@ Checks passed: typography (U+00A0 before « : ; ? ! », inside « », in « 20 %
 ## Status
 
 This is an AI review (Claude), not a native-speaker approval and not legal advice. French remains **PENDING native sign-off**, and every row flagged legal / contractual / privacy / claims remains **PENDING legal or owner sign-off**. No row is marked approved.
+
+## Owner decisions applied (01/12/2026)
+
+Typography kept: non-breaking space before « : » and in « 100 % »; placeholders `${N}` / `${TRIAL}` unchanged (rendered with 24 heures below).
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L2 | FR-P2-078 / 088 / 098 · plans.tiers.essential/plus/ultra.features[3].text | Sans reconduction | Sans renouvellement automatique | Owner wording, 31/31. Same meaning as « No automatic renewal ». Draft — counsel approval pending. |
+| C2 | FR-P2-084 · plans.tiers.plus.tagline | Idéale pour la plupart des foyers | Un excellent rapport qualité-prix | EN now « Great value »; « most households » claim removed. 33/34. |
+| N1 | FR-P1-016 · prelaunch.home.orderBenefitTitle | Commandes bientôt | Ouverture prochaine | 19/20. Editorial proposal. |
+| N5 | FR-P1-031 · faq.eyebrow | Réponses rapides | L’essentiel | Avoids repeating faq.sub. Editorial proposal. |
+| L3 | FR-P1-015 · prelaunch.home.heroLead | … Les commandes en ligne et les essais gratuits ouvriront bientôt. | … Les commandes en ligne ouvriront bientôt et les essais gratuits seront bientôt disponibles. | Alignment: « ouvriront bientôt » for orders, « bientôt disponibles » for trials. Draft — counsel approval pending. |
+| L3 | FR-P1-029 · prelaunch.faqCountries | … Les commandes en ligne et les essais gratuits ouvriront bientôt. | … Les commandes en ligne ouvriront bientôt et les essais gratuits seront bientôt disponibles. | Same alignment. Draft — counsel approval pending. |
+| L3 | FR-P1-030 · prelaunch.faqDevices | … Les essais gratuits ouvriront bientôt : vous pourrez vérifier… | … Les essais gratuits seront bientôt disponibles : vous pourrez vérifier… | Draft — counsel approval pending. |
+| L3 | FR-P1-053 · info:about.prelaunch.sections.who.body[1].p | … Les essais gratuits ouvriront bientôt : vous pourrez tester… | … Les essais gratuits seront bientôt disponibles : vous pourrez tester… | Draft — counsel approval pending. |
+| L3 | FR-P1-054 · info:about.prelaunch.sections.how.body[2].p | Les essais gratuits ouvriront bientôt : … | Les essais gratuits seront bientôt disponibles : … | Draft — counsel approval pending. |
+| L3 | FR-P1-057 · info:topics[0].prelaunch.intro | Les commandes en ligne et les essais gratuits ouvriront bientôt. … | Les commandes en ligne ouvriront bientôt et les essais gratuits seront bientôt disponibles. … | Draft — counsel approval pending. |
+| L3 | FR-P1-058 · info:topics[1].prelaunch.intro | … Les essais gratuits ouvriront bientôt : vous pourrez vérifier… | … Les essais gratuits seront bientôt disponibles : vous pourrez vérifier… | Draft — counsel approval pending. |
+| L3 | FR-P1-059 · info:topics[1].prelaunch.sections.check.body[0].p | Les essais gratuits ouvriront bientôt : … | Les essais gratuits seront bientôt disponibles : … | Draft — counsel approval pending. |
+| L3 | FR-P1-060 · info:topics[2].prelaunch.description | Les essais gratuits ouvriront bientôt : vous pourrez tester SYGMA TV+ pendant 24 heures sur votre appareil avant d’acheter. Comment se passera l’essai. | Essais gratuits bientôt disponibles : vous pourrez tester SYGMA TV+ pendant 24 heures sur votre appareil avant d’acheter. Comment se passera l’essai. | 149/155 (the full « Les essais gratuits seront bientôt disponibles » would be 160). Draft — counsel approval pending. |
+| L3 | FR-P1-069 · info:topics[6].prelaunch.description | Remboursements SYGMA TV+ : essais gratuits bientôt, 100 % remboursé sous 7 jours après activation, rétractation de 14 jours (UE et Royaume-Uni). | Remboursement SYGMA TV+ : essais gratuits bientôt disponibles, 100 % remboursé sous 7 jours après activation, rétractation de 14 jours (UE et Royaume-Uni). | 155/155. Refund and withdrawal wording kept word for word; only the opening label is singular to fit. Draft — counsel approval pending. |
+
+Not changed, by decision: FR-P1-028 prelaunch.faqSubscribe (orders only, keeps « ouvriront bientôt »); FR-P1-001/002 prelaunch.orderTitleA/Hl and the simulator button (kept); FR-P3-008/009 consent.necessaryTitle/Text (L5: kept as is); FR-P3-020/021/022/025 « d’être contacté » (kept). No WhatsApp support mention, refund, guarantee, withdrawal, price or availability promise added or changed; consent configuration untouched.
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.
+
+
+Correction (01/12/2026): FR-P1-069 prelaunch refunds description set to « Remboursements SYGMA TV+ : essais gratuits à venir, … » so it differs from the open-orders text only in the trial fragment (test S13-003); 148/155.

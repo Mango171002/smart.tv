@@ -177,7 +177,7 @@ const en = {
       plus: {
         name: 'Plus',
         artAlt: 'Friends cheering in front of the TV with popcorn',
-        tagline: 'Great value for most homes',
+        tagline: 'Great value',
         features: [
           { icon: 'tv', text: '**Extended** bundle', accent: true },
           { icon: 'news', text: 'Live TV & on demand', accent: true },

@@ -132,12 +132,12 @@ export const ABOUT_FR: InfoPage = {
     sections: {
       who: { body: [
         WHO_BRAND,
-        { p: 'Les formules sont annuelles (12, 24 ou 36 mois) : 1 appareil inclus, jusqu’à 4 au choix. Les essais gratuits ouvriront bientôt : vous pourrez tester le service sur votre propre appareil avant d’acheter.' },
+        { p: 'Les formules sont annuelles (12, 24 ou 36 mois) : 1 appareil inclus, jusqu’à 4 au choix. Les essais gratuits seront bientôt disponibles : vous pourrez tester le service sur votre propre appareil avant d’acheter.' },
       ] },
       how: { body: [
         { p: 'Vous commandez avec un court formulaire, puis une vraie personne de notre équipe prend le relais sur WhatsApp. Nous activons d’abord votre abonnement : vous ne payez qu’une fois votre accès activé.' },
         { steps: ORDER_STEPS },
-        { p: `Les essais gratuits ouvriront bientôt${N}: vous pourrez tester le service pendant ${TRIAL} avant d’acheter.` },
+        { p: `Les essais gratuits seront bientôt disponibles${N}: vous pourrez tester le service pendant ${TRIAL} avant d’acheter.` },
       ] },
       // WhatsApp and the phone are not offered as a way to reach us while requests are closed (e-mail only).
       links: { body: [aboutLinks(`Par e-mail · assistant automatisé ${F.supportHours}`)] },
@@ -170,7 +170,7 @@ export const HELP_TOPICS_FR: InfoPage[] = [
     description: 'Le fonctionnement de SYGMA TV+, du choix de la formule au visionnage : essai gratuit, commande, contact et activation sur WhatsApp, puis paiement.',
     summary: 'Du choix de la formule à votre premier visionnage.',
     intro: 'Quelques étapes suffisent pour démarrer. Vous pouvez commencer par un essai gratuit ou commander directement.',
-    prelaunch: { description: 'Le fonctionnement de SYGMA TV+ dès l’ouverture des commandes et des essais gratuits : formule, commande, contact et activation sur WhatsApp, puis paiement.', intro: 'Les commandes en ligne et les essais gratuits ouvriront bientôt. Voici comment se passera votre démarrage.' },
+    prelaunch: { description: 'Le fonctionnement de SYGMA TV+ dès l’ouverture des commandes et des essais gratuits : formule, commande, contact et activation sur WhatsApp, puis paiement.', intro: 'Les commandes en ligne ouvriront bientôt et les essais gratuits seront bientôt disponibles. Voici comment se passera votre démarrage.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'Les étapes', body: [{ steps: [
         { title: 'Choisissez votre formule', text: 'Dans la section Formules, choisissez la formule, la durée (12, 24 ou 36 mois) et le nombre d’appareils.' },
@@ -196,8 +196,8 @@ export const HELP_TOPICS_FR: InfoPage[] = [
     summary: 'TV, boîtiers de streaming, mobile et ordinateur.',
     intro: 'SYGMA TV+ s’utilise sur les TV, les boîtiers de streaming, les mobiles et les ordinateurs. L’essai gratuit vous permet de vérifier votre appareil et votre connexion avant d’acheter.',
     prelaunch: {
-      intro: 'SYGMA TV+ s’utilise sur les TV, les boîtiers de streaming, les mobiles et les ordinateurs. Les essais gratuits ouvriront bientôt : vous pourrez vérifier votre appareil et votre connexion avant d’acheter.',
-      sections: { check: { body: [{ p: `Les essais gratuits ouvriront bientôt${N}: vous pourrez tester le service pendant ${TRIAL} sur votre propre appareil et votre connexion avant d’acheter.` }] } },
+      intro: 'SYGMA TV+ s’utilise sur les TV, les boîtiers de streaming, les mobiles et les ordinateurs. Les essais gratuits seront bientôt disponibles : vous pourrez vérifier votre appareil et votre connexion avant d’acheter.',
+      sections: { check: { body: [{ p: `Les essais gratuits seront bientôt disponibles${N}: vous pourrez tester le service pendant ${TRIAL} sur votre propre appareil et votre connexion avant d’acheter.` }] } },
     },
     sections: [
       { id: 'categories', icon: 'devices', title: 'Quels appareils ?', body: [{ list: [
@@ -218,7 +218,7 @@ export const HELP_TOPICS_FR: InfoPage[] = [
     description: `Testez SYGMA TV+ gratuitement pendant ${TRIAL} sur votre appareil avant d’acheter. Comment demander l’essai et la suite — rien à payer, rien à résilier.`,
     summary: `${TRIAL[0]!.toUpperCase()}${TRIAL.slice(1)}, gratuit, rien à résilier.`,
     intro: `L’essai gratuit vous permet de tester SYGMA TV+ pendant ${TRIAL} sur votre propre appareil et votre connexion, avant de vous décider.`,
-    prelaunch: { description: `Les essais gratuits ouvriront bientôt${N}: vous pourrez tester SYGMA TV+ pendant ${TRIAL} sur votre appareil avant d’acheter. Comment se passera l’essai.`, sections: { request: { body: [{ p: 'Les demandes d’essai gratuit ouvriront bientôt. D’ici là, aucun essai ne peut être obtenu par e-mail ni par un autre moyen.' }] } } },
+    prelaunch: { description: `Essais gratuits bientôt disponibles${N}: vous pourrez tester SYGMA TV+ pendant ${TRIAL} sur votre appareil avant d’acheter. Comment se passera l’essai.`, sections: { request: { body: [{ p: 'Les demandes d’essai gratuit ouvriront bientôt. D’ici là, aucun essai ne peut être obtenu par e-mail ni par un autre moyen.' }] } } },
     sections: [
       { id: 'request', icon: 'rocket', title: 'Comment le demander ?', body: [{ steps: [
         { title: 'Ouvrez le formulaire', text: `Sélectionnez «${N}Essai gratuit${N}» en haut de n’importe quelle page.` },
@@ -320,7 +320,7 @@ export const HELP_TOPICS_FR: InfoPage[] = [
     metaTitle: 'Remboursements : 7 jours et rétractation',
     description: 'Remboursements SYGMA TV+ : essai gratuit d’abord, 100 % remboursé sous 7 jours après activation, rétractation de 14 jours (UE et Royaume-Uni).',
     // While free trials are closed, only the « free trial first » fragment changes (refund and withdrawal wording unchanged).
-    prelaunch: { description: 'Remboursements SYGMA TV+ : essais gratuits bientôt, 100 % remboursé sous 7 jours après activation, rétractation de 14 jours (UE et Royaume-Uni).' },
+    prelaunch: { description: 'Remboursements SYGMA TV+ : essais gratuits à venir, 100 % remboursé sous 7 jours après activation, rétractation de 14 jours (UE et Royaume-Uni).' },
     summary: 'Satisfait ou remboursé 7 jours : la marche à suivre.',
     intro: 'Essayez d’abord, puis faites-vous rembourser intégralement si vous n’êtes pas satisfait dans les 7 jours suivant l’activation. La politique complète figure sur notre page Remboursements (en anglais).',
     sections: [

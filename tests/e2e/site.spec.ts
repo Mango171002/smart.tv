@@ -8,7 +8,7 @@ const ROUTES = [
 
 
 /** Home page; the plans island hydrates when it nears the viewport, like for a real visitor. */
-async function openHome(page: import('@playwright/test').Page, path: '/' = '/') {
+async function openHome(page: import('@playwright/test').Page, path: string = '/') {
   await page.goto(path);
   await page.locator('#plans').scrollIntoViewIfNeeded();
   await page.locator('.offers[data-ready]').waitFor();
@@ -135,7 +135,8 @@ test.describe('offers: Starter / Plus / Ultra + simulator', () => {
   test('each plan benefit fits on one line, nothing cut off', async ({ page }) => {
     for (const width of [390, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const path of ['/'] as const) {
+      // Every released language (owner decision L2: longer « no automatic renewal » labels must stay on one line).
+      for (const path of ['/', ...RELEASED_LANGS.map((l) => `/${l}`)]) {
         await openHome(page, path);
         const bad = await page.locator('.tier-features li').evaluateAll((els) =>
           els

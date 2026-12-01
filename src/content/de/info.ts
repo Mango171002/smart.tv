@@ -52,7 +52,7 @@ const aboutLinks = (contact: string) => ({ links: [
   { href: '/de/help', label: 'Hilfe-Center', text: 'Testzugang, Bestellung, Geräte, Erstattungen' },
   { href: '/de/help/contact-support', label: 'Support kontaktieren', text: contact },
   { href: '/de#plans', label: 'Tarife', text: 'Tarif wählen und Preis ansehen' },
-  { href: '/legal/refunds', label: 'Erstattungen & Kündigungen', text: '7 Tage Geld-zurück-Garantie (auf Englisch)' },
+  { href: '/legal/refunds', label: 'Erstattungen & Kündigungen', text: '7-Tage-Geld-zurück-Garantie (auf Englisch)' },
   { href: '/legal/terms', label: 'Nutzungsbedingungen', text: 'Die Regeln in klarer Sprache (auf Englisch)' },
   { href: '/legal/imprint', label: 'Impressum', text: 'Unternehmensangaben (auf Englisch)' },
 ] });
@@ -100,7 +100,7 @@ const ABOUT: InfoPage = {
         { list: [
           'Klare Preise: Der Preis wird auf unserer Website angezeigt, bevor Sie bestellen, und Sie bezahlen erst nach der Aktivierung Ihres Abos.',
           'Keine automatische Verlängerung: Sie entscheiden, ob Sie verlängern.',
-          '7 Tage Geld-zurück-Garantie ab Aktivierung; Kunden in der EU und im Vereinigten Königreich behalten zusätzlich ihr 14-tägiges Widerrufsrecht.',
+          '7-Tage-Geld-zurück-Garantie ab Aktivierung; Kunden in der EU und im Vereinigten Königreich behalten zusätzlich ihr 14-tägiges Widerrufsrecht.',
           'Ihre Daten werden nur zur Bearbeitung Ihrer Anfrage und Ihres Abos verwendet. Wir verkaufen sie nie.',
           'Keine gefälschten Bewertungen.',
         ] },
@@ -321,10 +321,10 @@ const HELP_TOPICS: InfoPage[] = [
     description: 'Erstattungen bei SYGMA TV+: erst kostenlos testen, 100 % zurück binnen 7 Tagen ab Aktivierung, 14 Tage Widerruf für Kunden in EU und UK, so geht’s.',
     // While free trials are closed, only the « free trial first » fragment changes (refund and withdrawal wording unchanged).
     prelaunch: { description: 'Erstattungen bei SYGMA TV+: Testzugang in Kürze, 100 % zurück binnen 7 Tagen ab Aktivierung, 14 Tage Widerruf für Kunden in EU und UK, so geht’s.' },
-    summary: '7 Tage Geld-zurück-Garantie, so beantragen Sie sie.',
+    summary: '7-Tage-Geld-zurück-Garantie, so beantragen Sie sie.',
     intro: 'Erst testen, dann volle Erstattung, wenn Sie innerhalb von 7 Tagen nach der Aktivierung nicht zufrieden sind. Die vollständige Richtlinie finden Sie auf unserer Seite zu Erstattungen (auf Englisch).',
     sections: [
-      { id: 'guarantee', icon: 'refund', title: '7 Tage Geld-zurück-Garantie', body: [{ p: 'Nicht zufrieden? Melden Sie sich innerhalb von 7 Tagen nach der Aktivierung, und wir erstatten 100 % – ohne Angabe von Gründen. Eine Erstattung pro Kunde; nicht möglich bei Konten, die wegen Teilens oder Weiterverkaufs des Zugangs gesperrt wurden.' }] },
+      { id: 'guarantee', icon: 'refund', title: '7-Tage-Geld-zurück-Garantie', body: [{ p: 'Nicht zufrieden? Melden Sie sich innerhalb von 7 Tagen nach der Aktivierung, und wir erstatten 100 % – ohne Angabe von Gründen. Eine Erstattung pro Kunde; nicht möglich bei Konten, die wegen Teilens oder Weiterverkaufs des Zugangs gesperrt wurden.' }] },
       { id: 'withdrawal', icon: 'scale', title: 'Kunden in der EU und im Vereinigten Königreich', body: [{ p: 'Sie haben zusätzlich 14 Tage Zeit für Ihren Widerruf. Nach den ersten 7 Tagen erstatten wir den nicht genutzten Teil Ihres Abos.' }] },
       { id: 'how', icon: 'mail', title: 'So beantragen Sie eine Erstattung', body: [{ p: `Senden Sie Ihre Bestellreferenz an ${EMAIL} oder per WhatsApp. Die Erstattung erfolgt innerhalb von 14 Tagen über die Zahlungsmethode, die Sie verwendet haben.` }] },
       { id: 'after', icon: 'pause', title: 'Nach Ablauf dieser Fristen', body: [{ p: 'Nach Ablauf dieser Fristen sind Abos nicht erstattungsfähig, sofern das Gesetz nichts anderes vorschreibt. Sie verlängern sich nie automatisch.' }] },
@@ -377,7 +377,7 @@ const INFO_UI: InfoUi = {
   actions: { trial: 'Jetzt kostenlos testen', support: 'Support kontaktieren', plans: 'Tarife ansehen', plansHref: '/de#plans' },
   prelaunch: {
     topicContact: `Brauchen Sie weitere Hilfe? Kontaktieren Sie uns per E-Mail. Unser automatischer Assistent ist ${F.supportHours} erreichbar, bei Bedarf mit persönlicher Unterstützung durch unser Team.`,
-    availability: 'Team-Hilfe per E-Mail',
+    availability: 'Persönliche Hilfe per E-Mail',
   },
 };
 

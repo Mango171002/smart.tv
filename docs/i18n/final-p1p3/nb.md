@@ -39,3 +39,30 @@ None.
 ## Status
 
 This is an AI review (Claude), not a native-speaker approval and not legal advice. No text was changed. Norwegian Bokmål stays **PENDING native sign-off**. Legal/contractual rows stay pending owner or legal sign-off, including the EEA/EU withdrawal wording.
+
+## Owner decisions applied (01/12/2026)
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L1 | NB-P1-048 (+ NB-P1-069) `faq.items[4].a`, `info:topics[6].description` / `.prelaunch.description`, refund `withdrawal` section | « Kunder i EU og Storbritannia har i tillegg 14 dagers angrerett » | unchanged | Not applied: EU/EØS withdrawal-right scope is a substantive legal question. Draft — counsel approval pending. |
+| L2 | NB-P2-082/-092/-102 `plans.tiers.{start,plus,premium}.features[3].text` | Ingen autofornyelse | Fornyes ikke automatisk | 23 chars, within the 31 limit for this feature. Meaning unchanged. Draft — counsel approval pending. |
+| L3 | NB-P1-069 `info:topics[6].prelaunch.description` | Refusjon hos SYGMA TV+: gratis test snart, 100 % refusjon … | SYGMA TV+: gratis prøveperiode snart, 100 % refusjon … | 143 chars (≤ 155). « Refusjon hos » dropped to fit; « 100 % refusjon » keeps the topic. Refund and withdrawal wording unchanged. Draft — counsel approval pending. |
+| L5 | NB-P3-001 `consent.text` | … under «Cookie-innstillinger». | … under «Innstillinger for informasjonskapsler». | Matches `consent.settings`. Categories and what they collect unchanged (Marketing stays, pending A4). The one gloss « informasjonskapsler (cookies) » is kept as a definition. Draft — counsel approval pending. |
+| L5 | NB-P3-003 `consent.policy` | Retningslinjer for cookies | Retningslinjer for informasjonskapsler | Draft — counsel approval pending. |
+| L5 | NB-P3-014 `consent.settings` | Cookie-innstillinger | Innstillinger for informasjonskapsler | Footer/banner label; wraps safely. Draft — counsel approval pending. |
+| L5 | `legal.pages.cookies.title` | Retningslinjer for cookies | Retningslinjer for informasjonskapsler | Sibling of `consent.policy` (same link target). Draft — counsel approval pending. |
+| L5 | `legal.pages.cookies.metaDescription` | Cookies hos SYGMA TV+: … Valgfrie cookies settes bare … | Informasjonskapsler hos SYGMA TV+: … Valgfrie settes bare … | 151 chars (≤ 155). Meaning unchanged. Draft — counsel approval pending. |
+| L5 | `footer.legalLinks.cookies` | Cookies | Informasjonskapsler | Sibling label. Draft — counsel approval pending. |
+| L6 | NB-P3-027…038 `info:aboutLinks` (refunds, terms, imprint) | « (på engelsk) » after the descriptive text | « (på engelsk) » right after the link label | Labels only. Whether English-only legal documents are acceptable stays pending counsel. Draft — counsel approval pending. |
+| C1 | NB-P2-069 `plans.trust[2].title` | Her for å hjelpe | Vi hjelper deg | Owner decision. |
+| C2 | NB-P2-088 `plans.tiers.plus.tagline` | God verdi for de fleste hjem | Mye for pengene | English is now « Great value »; no « most households » claim. |
+| N4 | NB-P1-014 `prelaunch.metaDescription` | … på Smart TV, mobil og PC … | … på smart-TV, mobil og PC … | Running-text house rule; 151 chars. |
+| N4 | `meta.homeDescription` | … på Smart TV, mobil og PC … | … på smart-TV, mobil og PC … | Kept consistent with `prelaunch.metaDescription`; 153 chars. |
+| N1 | NB-P1-016 `prelaunch.home.orderBenefitTitle` | Bestilling snart | unchanged | Owner keeps « Bestilling snart » (≤ 20). |
+
+Not touched: NB-P3-012/013 (Marketing consent category, pending A4) and NB-P1-062 (optional; no owner decision). No WhatsApp mention added; prelaunch support texts unchanged.
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.
+
+
+Correction (01/12/2026): NB-P1-069 reverted to « Refusjon hos SYGMA TV+: gratis test snart, … »: « gratis prøveperiode snart » does not fit 155 without changing the shared legal part of the text (test S13-003). Left to the native/legal reviewer.

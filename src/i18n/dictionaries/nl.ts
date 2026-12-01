@@ -37,7 +37,7 @@ const nl: Dictionary = {
   },
   consent: {
     title: 'Cookies en privacy',
-    text: 'Met je toestemming gebruiken we cookies om ons bereik te meten (Google Analytics, Microsoft Clarity) en onze advertentiecampagnes te meten (marketing). Er wordt niets geplaatst voordat je een keuze maakt. Je kunt je keuze altijd wijzigen via ‘Cookie-instellingen’.',
+    text: 'Met je toestemming gebruiken we cookies om ons bereik (Google Analytics, Microsoft Clarity) en onze advertentiecampagnes (marketing) te meten. Er wordt niets geplaatst voordat je een keuze maakt. Je kunt je keuze altijd wijzigen via ‘Cookie-instellingen’.',
     policy: 'Cookiebeleid',
     acceptAll: 'Alles accepteren',
     declineAll: 'Alles weigeren',
@@ -165,7 +165,7 @@ const nl: Dictionary = {
     },
     devicesBar: {
       title: 'Werkt op de schermen die je gebruikt',
-      items: ['Smart TV', 'Tv-box', 'Tv-stick', 'Smartphone', 'Tablet', 'Computer'],
+      items: ['Smart TV', 'Streamingbox', 'Streamingstick', 'Smartphone', 'Tablet', 'Computer'],
     },
     trust: [
       { title: 'Hulp bij installatie', text: 'Ons team helpt je via WhatsApp' },
@@ -189,14 +189,14 @@ const nl: Dictionary = {
           { icon: 'shield', text: 'Verlengt niet vanzelf' },
           { icon: 'guide', text: 'Tv-gids (EPG)' },
           { icon: 'device', text: '**1 apparaat** verbonden' },
-          { icon: 'support', text: '**24/7** assistent' },
+          { icon: 'support', text: 'Assistent **24/7**' },
         ],
         note: 'Om de dienst te ontdekken · Tv-gids waar beschikbaar.',
       },
       plus: {
         name: 'Plus',
         artAlt: 'Vrienden juichen met popcorn voor de tv',
-        tagline: 'Voordelig voor de meeste gezinnen',
+        tagline: 'Veel waarde voor je geld',
         features: [
           { icon: 'tv', text: 'Pakket **Uitgebreid**', accent: true },
           { icon: 'news', text: 'Live-tv en on demand', accent: true },
@@ -204,7 +204,7 @@ const nl: Dictionary = {
           { icon: 'shield', text: 'Verlengt niet vanzelf' },
           { icon: 'guide', text: 'Tv-gids (EPG)' },
           { icon: 'device', text: '**1 apparaat** verbonden' },
-          { icon: 'support', text: '**24/7** assistent' },
+          { icon: 'support', text: 'Assistent **24/7**' },
         ],
         note: 'Ons aanbevolen abonnement · 4K en tv-gids waar beschikbaar.',
       },
@@ -219,7 +219,7 @@ const nl: Dictionary = {
           { icon: 'shield', text: 'Verlengt niet vanzelf' },
           { icon: 'guide', text: 'Tv-gids (EPG)' },
           { icon: 'device', text: '**1 apparaat** verbonden' },
-          { icon: 'support', text: '**24/7** assistent', accent: true },
+          { icon: 'support', text: 'Assistent **24/7**', accent: true },
         ],
         note: 'Ons meest complete abonnement · 4K/HDR en tv-gids waar beschikbaar.',
       },
@@ -243,7 +243,7 @@ const nl: Dictionary = {
     oneTime: 'Eenmalige betaling',
     savePct: '−{pct}%',
     savings: 'Vergeleken met {n} losse abonnementen van 12 maanden ({reference}): je bespaart {amount} (−{pct}%)',
-    finalPrice: 'Jouw prijs',
+    finalPrice: 'Je prijs',
     summaryLabel: 'Je keuze',
     previewCheckout: 'Nu bestellen',
     matrixTitle: 'Alle prijzen',
@@ -362,7 +362,7 @@ const nl: Dictionary = {
       },
       {
         q: 'Kan ik opzeggen?',
-        a: 'Abonnementen worden nooit automatisch verlengd. Vraag het binnen 7 dagen na activering aan en je krijgt 100% terug. Klanten in de EU en het VK behouden daarnaast hun herroepingsrecht van 14 dagen.',
+        a: 'Abonnementen worden nooit automatisch verlengd. Vraag binnen 7 dagen na activering een terugbetaling aan en je krijgt 100% terug. Klanten in de EU en het VK behouden daarnaast hun herroepingsrecht van 14 dagen.',
         link: { href: '/legal/refunds', label: 'Lees ons terugbetalingsbeleid (in het Engels)' },
       },
       {
@@ -418,7 +418,7 @@ const nl: Dictionary = {
     pagesText: 'Online bestellen en een gratis proefperiode aanvragen is nog niet mogelijk. Op deze pagina lees je hoe het straks werkt. Bestellen en een gratis proefperiode aanvragen kan nog niet, ook niet per e-mail, via WhatsApp of via een ander kanaal.',
     home: {
       heroLead: 'Films, series en live-tv op je tv, mobiel en computer. Online bestellen en een gratis proefperiode aanvragen is binnenkort mogelijk.',
-      orderBenefitTitle: 'Bestellen binnenkort',
+      orderBenefitTitle: 'Binnenkort bestellen',
       orderBenefitText: 'Vergelijk nu de abonnementen',
       trialBenefitText: 'Binnenkort mogelijk',
       orderStepText: 'Binnenkort mogelijk',

@@ -710,6 +710,26 @@ sv 7, nb 11; + it P4-036 short label, over its length limit if aligned). They ar
 Integration: the reviewer returns the workbook → `node docs/i18n/review-workbooks/import-review.mjs <file>` → changes
 applied on a branch → CI → owner approval. Nothing here is approved until a named reviewer signs.
 
+### A5-D — Owner wording decisions applied (01/12/2026) — *pending native sign-off and counsel*
+
+Applied on branch `claude/final-l10n` (details per language: « Owner decisions applied » in `docs/i18n/final-p1p3/<lang>.md`).
+**Owner editorial decisions — not native sign-off (A5) and not legal approval.** Rows marked « draft » stay pending counsel.
+
+| Code | Applied | Not applied / still pending |
+|---|---|---|
+| L1 (draft) | es, nl pronoun clarity; it articles | nb « EU og Storbritannia » → EØS (substantive, counsel); sv « EU och UK » (155-character limit) |
+| L2 (draft) | fr « Sans renouvellement automatique », de « Keine automatische Verlängerung », es « Sin renovación automática », sv « Förnyas inte automatiskt », nb « Fornyes ikke automatisk » (label limit 31; one line checked in E2E for every language) | legal approval of the « no automatic renewal » meaning (B12) |
+| L3 | fr « bientôt disponibles » / « à venir », de « Testzugang » + « 7-Tage-Geld-zurück-Garantie », it « in arrivo » | nb « gratis test » in the refunds description (155 limit) |
+| L4 (draft) | sv « Vi ber inte om några bankuppgifter » | — |
+| L5 (draft) | nl repeated verb, nb « informasjonskapsler » | consent categories unchanged (A4; remarketing off); counsel |
+| L6 (draft) | es « (documento en inglés) », nb label placement | English-only legal documents acceptable? (B8, counsel) |
+| L7 | it orderText, de « Was kostet das Abo? » | — |
+| C1 | es « Aquí para ayudarte », it « Siamo qui per aiutarti », nb « Vi hjelper deg » | — |
+| C2 | English tagline « Great value » (« for most homes » removed) and its 7 translations, no household claim | — |
+| C3 | prelaunch human help e-mail only (already so); de « Persönliche Hilfe per E-Mail » | open-orders texts that mention WhatsApp support (en `benefits[4]`, it IT-P4-036 …): confirm WhatsApp availability before reopening (B1) |
+| C4 | nl « Streamingbox/-stick », sv « Streamingbox/-sticka » | — |
+| N1–N5 | fr, nl, es, it, sv, de, nb editorial items | meta omissions accepted (N3); it IT-P1-062/066, nb NB-P1-062 left to the native reviewer |
+
 ## Wording annex — current text and proposals
 
 **Every « Proposed » cell is a proposal for counsel review — not legal advice.** « Counsel to draft » = no proposal

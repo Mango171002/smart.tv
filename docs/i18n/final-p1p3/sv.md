@@ -30,3 +30,18 @@ None. No spelling or grammar typo was found in the legal, contractual, privacy/c
 ## Status
 
 This is an AI review (Claude), not a native-speaker approval and not legal advice. The legal, contractual and privacy/consent rows (P3 and the flagged P1/P2 rows) were not changed and still need legal sign-off. Swedish remains PENDING native sign-off.
+
+## Owner decisions applied (01/12/2026)
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L1 | SV-P1-069 · info:topics[6].prelaunch.description (+ open-orders description, refunds.metaDescription) | « … 14 dagars ångerrätt i EU och UK … » / « … i EU/UK … » | not changed | « EU och Storbritannien » adds 12 characters; the prelaunch description is already 155/155 (open-orders 153, metaDescription 154). No shortening elsewhere was possible without losing meaning, so kept as is. Draft — counsel approval pending. |
+| L2 | SV-P2-081/091/101 · plans.tiers.{essential,plus,premium}.features[3].text (L-019) | Ingen autoförnyelse | Förnyas inte automatiskt | 24 characters, within the new 31 limit. Same meaning. Draft — counsel approval pending. |
+| L4 | SV-P2-111 · plans.simulatorPoints[2] | Inga bankuppgifter behövs. | Vi ber inte om några bankuppgifter. | Matches the English « not requested ». Final period kept, like the sibling points. Draft — counsel approval pending. |
+| C2 | plans.tiers.plus.tagline | Prisvärt för de flesta hushåll | Mycket för pengarna | English is now « Great value ». The « most households » claim is removed. 19 characters (limit 34). |
+| C4 | SV-P2-059/060 · plans.devicesBar.items[1–2] | Tv-box / Tv-sticka | Streamingbox / Streamingsticka | Matches « streamingboxar och -stickor » in the FAQ and Help. |
+| N2 | SV-P1-004 · prelaunch.trialTitleA (+ trialTitleHl « snart ») | Gratis provperiod kommer | Gratis provperioder öppnar | The full heading now reads « Gratis provperioder öppnar snart », the same as the body text. |
+| N5 | SV-P1-053 · info:about prelaunch who.body[1].p (+ the same sentence in the open-orders variant) | … med 1 enhet som ingår och möjlighet till upp till 4. | … 1 enhet ingår och du kan ha upp till 4. | Same meaning. Applied to both variants so they stay consistent. |
+| N1 | SV-P1-016 · prelaunch.home.orderBenefitTitle | Beställningar snart | not changed | Kept as decided by the owner (20-character limit). |
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.

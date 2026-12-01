@@ -47,9 +47,9 @@ const aboutLinks = (contact: string) => ({ links: [
   { href: '/es/help', label: 'Centro de ayuda', text: 'Prueba, pedidos, dispositivos, reembolsos' },
   { href: '/es/help/contact-support', label: 'Contactar con soporte', text: contact },
   { href: '/es#plans', label: 'Planes', text: 'Elige tu plan y consulta el precio' },
-  { href: '/legal/refunds', label: 'Reembolsos y cancelaciones', text: 'Garantía de reembolso de 7 días (en inglés)' },
-  { href: '/legal/terms', label: 'Condiciones del servicio', text: 'Las normas, en lenguaje claro (en inglés)' },
-  { href: '/legal/imprint', label: 'Aviso legal', text: 'Datos de la empresa (en inglés)' },
+  { href: '/legal/refunds', label: 'Reembolsos y cancelaciones', text: 'Garantía de reembolso de 7 días (documento en inglés)' },
+  { href: '/legal/terms', label: 'Condiciones del servicio', text: 'Las normas, en lenguaje claro (documento en inglés)' },
+  { href: '/legal/imprint', label: 'Aviso legal', text: 'Datos de la empresa (documento en inglés)' },
 ] });
 const ABOUT: InfoPage = {
   slug: 'about',

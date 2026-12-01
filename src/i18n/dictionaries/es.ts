@@ -170,7 +170,7 @@ const es: Dictionary = {
     trust: [
       { title: 'Configuración guiada', text: 'Nuestro equipo te guía por WhatsApp' },
       { title: 'Garantía de reembolso', text: '7 días, te devolvemos el 100 %' },
-      { title: 'Siempre a tu lado', text: 'Asistente 24/7, ayuda humana si la necesitas' },
+      { title: 'Aquí para ayudarte', text: 'Asistente 24/7, ayuda humana si la necesitas' },
       { title: 'Condiciones claras', text: 'Todo a la vista antes de comprar' },
     ],
     catalogueChannels: '**+{n}** canales de TV en directo',
@@ -186,7 +186,7 @@ const es: Dictionary = {
           { icon: 'tv', text: 'Paquete **Esencial**' },
           { icon: 'news', text: 'TV en directo y VOD' },
           { icon: 'quality', text: 'Calidad **HD y Full HD**' },
-          { icon: 'shield', text: 'No se renueva solo' },
+          { icon: 'shield', text: 'Sin renovación automática' },
           { icon: 'guide', text: 'Guía de TV (EPG)' },
           { icon: 'device', text: 'Para **1 dispositivo**' },
           { icon: 'support', text: 'Asistente **24/7**' },
@@ -196,12 +196,12 @@ const es: Dictionary = {
       plus: {
         name: 'Plus',
         artAlt: 'Amigos celebrando delante de la tele con palomitas',
-        tagline: 'Ideal para la mayoría de hogares',
+        tagline: 'Excelente relación calidad-precio',
         features: [
           { icon: 'tv', text: 'Paquete **Ampliado**', accent: true },
           { icon: 'news', text: 'TV en directo y VOD', accent: true },
           { icon: 'quality', text: 'Calidad **4K Ultra HD**', accent: true },
-          { icon: 'shield', text: 'No se renueva solo' },
+          { icon: 'shield', text: 'Sin renovación automática' },
           { icon: 'guide', text: 'Guía de TV (EPG)' },
           { icon: 'device', text: 'Para **1 dispositivo**' },
           { icon: 'support', text: 'Asistente **24/7**' },
@@ -216,7 +216,7 @@ const es: Dictionary = {
           { icon: 'tv', text: 'Paquete **Completo**', accent: true },
           { icon: 'globe', text: 'Nuestra **mayor** oferta', accent: true },
           { icon: 'quality', text: '**4K Ultra HD y HDR**', accent: true },
-          { icon: 'shield', text: 'No se renueva solo' },
+          { icon: 'shield', text: 'Sin renovación automática' },
           { icon: 'guide', text: 'Guía de TV (EPG)' },
           { icon: 'device', text: 'Para **1 dispositivo**' },
           { icon: 'support', text: 'Asistente **24/7**', accent: true },
@@ -362,7 +362,7 @@ const es: Dictionary = {
       },
       {
         q: '¿Puedo cancelar?',
-        a: 'Los planes nunca se renuevan automáticamente. Pídelo en los 7 días siguientes a la activación y te devolvemos el 100 %. Los clientes de la UE y del Reino Unido conservan además su derecho de desistimiento de 14 días.',
+        a: 'Los planes nunca se renuevan automáticamente. Solicita el reembolso en los 7 días siguientes a la activación y te devolvemos el 100 %. Los clientes de la UE y del Reino Unido conservan además su derecho de desistimiento de 14 días.',
         link: { href: '/legal/refunds', label: 'Lee nuestra política de reembolsos (en inglés)' },
       },
       {
@@ -397,7 +397,7 @@ const es: Dictionary = {
    * closed (FEATURE_CONTACT_FORM=false). No form, nothing sent. The e-mail is for general questions only.
    */
   prelaunch: {
-    orderTitleA: 'Los pedidos abren',
+    orderTitleA: 'Pedidos en línea',
     orderTitleHl: 'muy pronto',
     orderText: 'Los pedidos en línea aún no están abiertos. Tu selección se muestra aquí abajo a modo de referencia: no se envía nada y no se cobra nada.',
     trialTitleA: 'Prueba gratis',

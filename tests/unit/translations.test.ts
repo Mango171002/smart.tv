@@ -147,7 +147,9 @@ describe.each(LANGS)('language %s', (lang) => {
 
     it('short labels fit the narrow layouts (plan cards, footer, table, banner)', () => {
       for (const tier of Object.values(d.plans.tiers)) {
-        for (const f of tier.features) expect(plain(f.text).length, plain(f.text)).toBeLessThanOrEqual(22);
+        // features[3] (« No automatic renewal »): up to 31 (owner decision L2, 01/12/2026: standard wording kept whole,
+        // e.g. fr « Sans renouvellement automatique », de « Keine automatische Verlängerung »); one line checked in E2E.
+        tier.features.forEach((f, i) => expect(plain(f.text).length, plain(f.text)).toBeLessThanOrEqual(i === 3 ? 31 : 22));
         expect(tier.tagline.length, tier.tagline).toBeLessThanOrEqual(34);
         // Phase 12: 70 (was 62) for the approved « Ons meest complete abonnement · … » (nl 67), « Vårt mest komplette abonnement · … »
         // (nb 69) and « Nuestro plan más completo · … » (es 69). Measured: at most 3 lines (320–1920 px), as other notes already are at 1024 px.

@@ -66,7 +66,7 @@ const ABOUT: InfoPage = {
       id: 'who', icon: 'info', title: 'Vilka vi är',
       body: [
         WHO_BRAND,
-        { p: 'Paketen gäller per år (12, 24 eller 36 månader), med 1 enhet som ingår och möjlighet till upp till 4. Innan du köper kan du testa tjänsten på din egen enhet med en gratis provperiod.' },
+        { p: 'Paketen gäller per år (12, 24 eller 36 månader), 1 enhet ingår och du kan ha upp till 4. Innan du köper kan du testa tjänsten på din egen enhet med en gratis provperiod.' },
       ],
     },
     {
@@ -129,7 +129,7 @@ const ABOUT: InfoPage = {
     sections: {
       who: { body: [
         WHO_BRAND,
-        { p: 'Paketen gäller per år (12, 24 eller 36 månader), med 1 enhet som ingår och möjlighet till upp till 4. Gratis provperioder öppnar snart: då kan du testa tjänsten på din egen enhet innan du köper.' },
+        { p: 'Paketen gäller per år (12, 24 eller 36 månader), 1 enhet ingår och du kan ha upp till 4. Gratis provperioder öppnar snart: då kan du testa tjänsten på din egen enhet innan du köper.' },
       ] },
       how: { body: [
         { p: 'Du beställer via ett kort formulär, och sedan tar en riktig person i vårt team över på WhatsApp. Vi aktiverar ditt abonnemang först – du betalar inte förrän din åtkomst är aktiv.' },

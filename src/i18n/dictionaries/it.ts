@@ -171,7 +171,7 @@ const it: Dictionary = {
     trust: [
       { title: 'Configurazione guidata', text: 'Il nostro team ti guida su WhatsApp' },
       { title: 'Soddisfatti o rimborsati', text: '7 giorni, rimborso al 100%' },
-      { title: 'Sempre al tuo fianco', text: 'Assistente 24/7, assistenza umana quando serve' },
+      { title: 'Siamo qui per aiutarti', text: 'Assistente 24/7, assistenza umana quando serve' },
       { title: 'Condizioni chiare', text: 'Tutto è indicato prima dell’acquisto' },
     ],
     catalogueChannels: '**+{n}** canali TV in diretta',
@@ -197,7 +197,7 @@ const it: Dictionary = {
       plus: {
         name: 'Plus',
         artAlt: 'Amici che esultano davanti alla TV con i popcorn',
-        tagline: 'Ideale per quasi tutte le famiglie',
+        tagline: 'Ottimo rapporto qualità-prezzo',
         features: [
           { icon: 'tv', text: 'Pacchetto **Esteso**', accent: true },
           { icon: 'news', text: 'TV in diretta e VOD', accent: true },
@@ -363,7 +363,7 @@ const it: Dictionary = {
       },
       {
         q: 'Posso disdire?',
-        a: 'I piani non si rinnovano mai automaticamente. Chiedi entro 7 giorni dall’attivazione e ti rimborsiamo al 100%. I clienti di UE e Regno Unito mantengono inoltre il diritto di recesso di 14 giorni.',
+        a: 'I piani non si rinnovano mai automaticamente. Chiedi entro 7 giorni dall’attivazione e ti rimborsiamo al 100%. I clienti dell’UE e del Regno Unito mantengono inoltre il diritto di recesso di 14 giorni.',
         link: { href: '/legal/refunds', label: 'Leggi la nostra politica di rimborso (in inglese)' },
       },
       {
@@ -400,7 +400,7 @@ const it: Dictionary = {
   prelaunch: {
     orderTitleA: 'Ordini online',
     orderTitleHl: 'in arrivo',
-    orderText: 'Gli ordini online non sono ancora aperti. La tua scelta è indicata qui sotto a titolo informativo: non viene inviato nulla e non viene addebitato nulla.',
+    orderText: 'Gli ordini online non sono ancora aperti. La tua scelta è indicata qui sotto a titolo informativo: nulla viene inviato né addebitato.',
     trialTitleA: 'Prova gratuita',
     trialTitleHl: 'in arrivo',
     trialText: 'Le richieste di prova gratuita non sono ancora aperte. Presto potrai provare SYGMA TV+ sul tuo dispositivo prima di pagare.',
@@ -422,7 +422,7 @@ const it: Dictionary = {
       orderBenefitTitle: 'Ordini in arrivo',
       orderBenefitText: 'Confronta subito i piani',
       trialBenefitText: 'In arrivo',
-      orderStepText: 'A breve',
+      orderStepText: 'In arrivo',
       activationStepText: 'All’apertura degli ordini',
       howNote: 'Ordini e prove gratuite in arrivo · Soddisfatti o rimborsati per 7 giorni',
       trialGuarantee: 'Prove gratuite in arrivo. Soddisfatti o rimborsati per 7 giorni.',

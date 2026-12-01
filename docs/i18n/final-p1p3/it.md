@@ -50,3 +50,19 @@ This is an AI review (Claude), not a native-speaker approval and not legal advic
 IT-P4-036 `plans.trust[2].text` « Aiuto umano via email e WhatsApp »: aligning to « Assistenza umana … » makes it 37
 characters, over the 35 limit of the plan-card label (unit test). Left unchanged — native reviewer to choose a short form
 (e.g. « Assistenza umana: email e WhatsApp », 34). Italian remains PENDING native sign-off.
+
+## Owner decisions applied (01/12/2026)
+
+| code | ID/key | old | new | note |
+|---|---|---|---|---|
+| L1 | IT-P1-048 `faq.items[4].a` | « I clienti di UE e Regno Unito » | « I clienti dell’UE e del Regno Unito » | Articles only; refund/withdrawal meaning unchanged. draft — counsel approval pending |
+| L3 | IT-P1-069 `info:topics[6].prelaunch.description` | « prove gratuite a breve » | « prove gratuite in arrivo » | 152/155; meaning unchanged. draft — counsel approval pending |
+| L7 | IT-P1-003 `prelaunch.orderText` | « non viene inviato nulla e non viene addebitato nulla » | « nulla viene inviato né addebitato » | Same meaning. draft — counsel approval pending |
+| C1 | IT-P2-063 `plans.trust[2].title` | « Sempre al tuo fianco » | « Siamo qui per aiutarti » | Neutral assistance title; text unchanged |
+| C2 | IT-P2-082 `plans.tiers.plus.tagline` | « Ideale per quasi tutte le famiglie » | « Ottimo rapporto qualità-prezzo » | 30/34; EN now « Great value »; no « most households » claim |
+| N2 | IT-P1-025 `prelaunch.home.orderStepText` | « A breve » | « In arrivo » | Aligned with IT-P1-018 |
+| N5 | IT-P1-057 `info:topics[0].prelaunch.intro` | « Ecco come funzionerà l’avvio. » | « Ecco come si inizierà. » | « Togliti ogni dubbio » (IT-P1-031) kept |
+
+Not changed: IT-P4-036 (open-orders text mentioning email & WhatsApp) — WhatsApp support not confirmed by owner; left for the reopening review. IT-P1-062 and IT-P1-066 remain open for the native reviewer.
+
+Owner editorial decisions; not native sign-off (A5 pending) and not legal approval.

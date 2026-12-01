@@ -21,7 +21,7 @@ const nb: Dictionary = {
     siteTitle: 'Strømmeabonnement for TV, mobil og datamaskin',
     homeTitle: 'SYGMA TV+ — Strømmeabonnement for TV, mobil og datamaskin',
     homeDescription:
-      'Direkte-TV, filmer og serier på Smart TV, mobil og PC. Årsabonnementer for 1 til 4 enheter, gratis prøveperiode på 24 timer og automatisk assistent 24/7.',
+      'Direkte-TV, filmer og serier på smart-TV, mobil og PC. Årsabonnementer for 1 til 4 enheter, gratis prøveperiode på 24 timer og automatisk assistent 24/7.',
     plansTitle: 'Abonnementer og priser',
     plansDescription:
       'Sammenlign abonnementenes varighet og antall samtidige enheter i USA, Canada og Europa. Priser i USD.',
@@ -36,8 +36,8 @@ const nb: Dictionary = {
   },
   consent: {
     title: 'Informasjonskapsler og personvern',
-    text: 'Med ditt samtykke bruker vi informasjonskapsler (cookies) til å måle trafikken på nettstedet (Google Analytics, Microsoft Clarity) og annonsekampanjene våre (markedsføring). Ingenting lagres før du har valgt. Du kan når som helst endre valget ditt under «Cookie-innstillinger».',
-    policy: 'Retningslinjer for cookies',
+    text: 'Med ditt samtykke bruker vi informasjonskapsler (cookies) til å måle trafikken på nettstedet (Google Analytics, Microsoft Clarity) og annonsekampanjene våre (markedsføring). Ingenting lagres før du har valgt. Du kan når som helst endre valget ditt under «Innstillinger for informasjonskapsler».',
+    policy: 'Retningslinjer for informasjonskapsler',
     acceptAll: 'Godta alle',
     declineAll: 'Avvis alle',
     customize: 'Tilpass',
@@ -48,7 +48,7 @@ const nb: Dictionary = {
     analyticsText: 'Trafikkmåling og forbedring av nettstedet (Google Analytics, Microsoft Clarity).',
     marketingTitle: 'Markedsføring',
     marketingText: 'Måling av annonsekampanjene våre (Google Ads, Meta, TikTok).',
-    settings: 'Cookie-innstillinger',
+    settings: 'Innstillinger for informasjonskapsler',
   },
   common: {
     countrySearch: 'Skriv inn et land…',
@@ -169,7 +169,7 @@ const nb: Dictionary = {
     trust: [
       { title: 'Veiledet oppsett', text: 'Teamet vårt veileder deg på WhatsApp' },
       { title: 'Pengene-tilbake-garanti', text: '7 dager, 100 % refusjon' },
-      { title: 'Her for å hjelpe', text: 'Assistent 24/7, personlig hjelp ved behov' },
+      { title: 'Vi hjelper deg', text: 'Assistent 24/7, personlig hjelp ved behov' },
       { title: 'Tydelige vilkår', text: 'Alt vises før du kjøper' },
     ],
     catalogueChannels: '**+{n}** direkte-TV-kanaler',
@@ -185,7 +185,7 @@ const nb: Dictionary = {
           { icon: 'tv', text: '**Basis**pakke' },
           { icon: 'news', text: 'Direkte-TV og VOD' },
           { icon: 'quality', text: 'Bilde i **HD og Full HD**' },
-          { icon: 'shield', text: 'Ingen autofornyelse' },
+          { icon: 'shield', text: 'Fornyes ikke automatisk' },
           { icon: 'guide', text: 'TV-guide (EPG)' },
           { icon: 'device', text: '**1 enhet** tilkoblet' },
           { icon: 'support', text: 'Assistent **24/7**' },
@@ -195,12 +195,12 @@ const nb: Dictionary = {
       plus: {
         name: 'Plus',
         artAlt: 'Venner som jubler foran TV-en med popkorn',
-        tagline: 'God verdi for de fleste hjem',
+        tagline: 'Mye for pengene',
         features: [
           { icon: 'tv', text: '**Utvidet** pakke', accent: true },
           { icon: 'news', text: 'Direkte-TV og VOD', accent: true },
           { icon: 'quality', text: 'Bilde i **4K Ultra HD**', accent: true },
-          { icon: 'shield', text: 'Ingen autofornyelse' },
+          { icon: 'shield', text: 'Fornyes ikke automatisk' },
           { icon: 'guide', text: 'TV-guide (EPG)' },
           { icon: 'device', text: '**1 enhet** tilkoblet' },
           { icon: 'support', text: 'Assistent **24/7**' },
@@ -215,7 +215,7 @@ const nb: Dictionary = {
           { icon: 'tv', text: '**Komplett** pakke', accent: true },
           { icon: 'globe', text: 'Vårt **bredeste** utvalg', accent: true },
           { icon: 'quality', text: '**4K Ultra HD og HDR**', accent: true },
-          { icon: 'shield', text: 'Ingen autofornyelse' },
+          { icon: 'shield', text: 'Fornyes ikke automatisk' },
           { icon: 'guide', text: 'TV-guide (EPG)' },
           { icon: 'device', text: '**1 enhet** tilkoblet' },
           { icon: 'support', text: 'Assistent **24/7**', accent: true },
@@ -412,7 +412,7 @@ const nb: Dictionary = {
     faqSubscribe: 'Ikke ennå: bestilling på nett åpner snart. Du kan allerede nå sammenligne abonnementer, varigheter og priser i abonnementskalkulatoren.',
     faqCountries: 'Teamet vårt bekrefter om tjenesten er tilgjengelig i landet ditt før du bestiller. Bestilling på nett og gratis prøveperioder åpner snart.',
     faqDevices: 'Smart-TV-er, strømmebokser og -pinner, smarttelefoner, nettbrett og datamaskiner. Gratis prøveperioder åpner snart: da kan du sjekke enheten din før du betaler.',
-    metaDescription: 'Direkte-TV, filmer og serier på Smart TV, mobil og PC. Årsabonnementer for 1 til 4 enheter. Bestilling og gratis prøveperioder på 24 timer åpner snart.',
+    metaDescription: 'Direkte-TV, filmer og serier på smart-TV, mobil og PC. Årsabonnementer for 1 til 4 enheter. Bestilling og gratis prøveperioder på 24 timer åpner snart.',
     pagesTitle: 'Bestilling og gratis prøveperioder åpner snart',
     pagesText: 'Det er ennå ikke mulig å bestille eller be om en gratis prøveperiode på nett. Denne siden forklarer hvordan det vil fungere når det åpner. Bestillinger og gratis prøveperioder kan ennå ikke ordnes på e-post, WhatsApp eller via andre kanaler.',
     home: {
@@ -574,9 +574,9 @@ const nb: Dictionary = {
         metaDescription: 'Personvern hos SYGMA TV+: hvilke data vi samler inn og hvorfor, hvordan de beskyttes, hvor lenge de lagres og rettighetene dine. Vi selger dem aldri.',
       },
       cookies: {
-        title: 'Retningslinjer for cookies',
+        title: 'Retningslinjer for informasjonskapsler',
         intro: 'Informasjonskapslene på sygmatv.com og hvordan du styrer dem.',
-        metaDescription: 'Cookies hos SYGMA TV+: hvilke vi bruker, formål og varighet. Valgfrie cookies settes bare hvis du godtar dem, og du kan når som helst endre valget.',
+        metaDescription: 'Informasjonskapsler hos SYGMA TV+: hvilke vi bruker, formål og varighet. Valgfrie settes bare hvis du godtar dem, og du kan når som helst endre valget.',
       },
       refunds: {
         title: 'Refusjon og oppsigelse',
@@ -603,7 +603,7 @@ const nb: Dictionary = {
     contact: 'Kontakt',
     social: 'Følg oss',
     socialSoon: '{name} (kommer snart)',
-    legalLinks: { terms: 'Brukervilkår', privacy: 'Personvern', cookies: 'Cookies', refunds: 'Refusjon', imprint: 'Juridisk informasjon' },
+    legalLinks: { terms: 'Brukervilkår', privacy: 'Personvern', cookies: 'Informasjonskapsler', refunds: 'Refusjon', imprint: 'Juridisk informasjon' },
     complianceTitle: 'Våre forpliktelser',
     compliance: 'Ingen falske anmeldelser · Gratis prøveperiode · 7 dagers pengene-tilbake-garanti · Tydelige priser',
     compliance2: 'Hvert land åpnes først når kringkastingstillatelsene er på plass.',

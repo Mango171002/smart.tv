@@ -133,6 +133,7 @@ test.describe('offers: Starter / Plus / Ultra + simulator', () => {
   });
 
   test('each plan benefit fits on one line, nothing cut off', async ({ page }) => {
+    test.setTimeout(150_000); // 5 widths × every released language
     for (const width of [390, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       // Every released language (owner decision L2: longer « no automatic renewal » labels must stay on one line).

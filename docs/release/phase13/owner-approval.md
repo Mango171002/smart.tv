@@ -692,10 +692,10 @@ A signed row means « native-reviewed », never « validated » or « legally ap
 
 ### A5-Q — Open questions from the AI P1–P3 review (01/12/2026) — *native reviewers, counsel*
 
-AI review (Claude) of the 1,660 P1–P3 rows: 7 confirmed defects fixed (fr 1, de 1, it 2, nl 1, sv 2; es, nb none),
+AI review (Claude) of the 1,660 P1–P3 rows: 6 confirmed defects fixed (fr 1, de 1, it 1, nl 1, sv 2; es, nb none),
 **not a native sign-off: all seven languages stay PENDING (A5)**. 66 questions were left unchanged because they need a
 native or legal decision; full tables per language in `docs/i18n/final-p1p3/<lang>.md` (fr 9, de 12, es 8, it 11, nl 8,
-sv 7, nb 11). They are also visible to the reviewers in the workbooks (AI note column).
+sv 7, nb 11; + it P4-036 short label, over its length limit if aligned). They are also visible to the reviewers in the workbooks (AI note column).
 
 | Topic | Rows | Decides | Linked item |
 |---|---|---|---|

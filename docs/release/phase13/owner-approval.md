@@ -740,6 +740,16 @@ Applied on branch `claude/final-l10n` (details per language: « Owner decisions 
 - **Release gate (unchanged):** A5 native P1–P3 sign-off ×7 (0/7 signed) + counsel answers on sheet « Legal » + explicit
   owner authorization of the production push. Nothing here is a native or legal approval.
 
+### A5-W — Owner release decision (01/12/2026)
+
+- The owner confirms Version A (eight languages) and **accepts the AI-reviewed translations for publication**. Native
+  P1–P3 sign-offs are **deferred, not completed** (0/7 signed); the seven workbooks stay as reference documentation.
+- Counsel answers on the « Legal » sheet of `docs/release/final/approval-package.xlsx` are **still pending** (wording rows are
+  owner drafts, not legal approvals).
+- Publication of the eight-language **prelaunch** website authorized. **Commercial activation stays OFF**
+  (`SALES_ENABLED=false`, `FEATURE_CONTACT_FORM=false`): the launch gate still reports missing licensed territory,
+  payment provider, activation provider and tax rules, and reopening needs B1/B10/B11 (DB locale migration, checks).
+
 ## Wording annex — current text and proposals
 
 **Every « Proposed » cell is a proposal for counsel review — not legal advice.** « Counsel to draft » = no proposal

@@ -9,8 +9,8 @@ automated tests (mocked Telegram, mocked e-mail, and a throw-away local PostgreS
 | Topic | Decision |
 |---|---|
 | Version, design, languages | Version A, approved design, 8 languages (en, fr, de, es, it, nl, sv, nb). AI-reviewed translations accepted; native sign-offs deferred (not completed). |
-| Legal seller | **Mushtarik LLC**, New Mexico, United States. Registered address and EIN still to be provided (the values given on 16/11/2026 belonged to « Sygma TV LLC » and are no longer shown). |
-| Prices | Existing structure, plans, durations, device options, savings and currency (USD) preserved, subject to final tax validation. |
+| Legal seller | **Mushtarik LLC** (brand SYGMA TV+), 1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States; New Mexico registration no. 4748042 — owner-provided 02/12/2026, **pending documentary verification**. The EIN is deliberately not published. |
+| Prices | Matrix of section 9 approved by the owner (02/12/2026), subject to tax compliance. **The displayed price is the final price**: no checkout fee, no tax surcharge; any applicable tax is included in it (extracted, never added: `src/config/tax.ts`). No rate is assumed (not even 0 %): the owner's 0 % US income-tax situation says nothing about VAT / sales tax. |
 | Payment | **100 % manual.** Methods: Binance Pay / USDT, PayPal, credit / debit card (payment link sent by the team), bank transfer. Western Union and MoneyGram removed. No payment-provider API. |
 | Activation | **100 % manual** through the reseller panel. No activation API. Credentials are never generated or simulated by the system. |
 | Communication | Customers: WhatsApp. Internal operations: Telegram (SYGMA Operations Bot). |
@@ -74,8 +74,8 @@ order was validated, by whom and when — not the credentials themselves.
 | Blocker | Why | Who resolves it |
 |---|---|---|
 | `no_licensed_territory` | No written distribution licence per territory. A reseller panel with credits is **not** a distribution licence. | Owner + rights holder + media/IP counsel |
-| `legal_entity_missing` | Registered address (and EIN) of Mushtarik LLC not provided. | Owner |
-| `payment_methods_not_authorized` | `siteConfig.paymentMethods` is empty until each method is documented as allowed for this activity (Binance, PayPal, the card-link provider, the bank). | Owner (account terms / written approval) |
+| `legal_disclosures_unverified` | Seller details are owner-provided, not yet verified on documents; consumer-protection review of terms / withdrawal / refunds; EU/UK representative where required. | Owner + counsel |
+| `payment_methods_not_authorized` | The four solutions are available (owner, 02/12/2026), but no evidence yet that each may be used for this activity: `siteConfig.paymentMethods` stays empty. | Owner (account terms / written approval) |
 | `tax_rules_missing` | No written tax position per market (US states incl. New Mexico GRT, EU OSS, UK, NO VOEC, CH, CA). | Owner + tax adviser |
 | `sales_flag_off` | `SALES_ENABLED=false` (explicit switch, last step). | Owner |
 
@@ -90,6 +90,7 @@ any blocker remains (`403 sales_disabled`) and any payment method not listed as 
 - Rollback: `supabase/rollback/20261201120000_manual_orders_payments.rollback.sql`
 - Tested: full migration history + seeds on a throw-away PostgreSQL 16 with the Supabase role shim
   (`npm run db:test`: 156 assertions, including the new order, payment, trial and privilege checks), rollback then re-apply, and a second apply (idempotent).
+- Execution plan with backup, checks and rollback: `docs/release/commercial/migration-execution-plan.md`.
 - Additive only: one nullable column, one append-only table, one trigger, wider CHECK constraints, replaced
   service_role-only functions. No existing row is updated or deleted.
 
@@ -112,17 +113,17 @@ migration (the bot calls `ops_confirm_payment`).
 
 1. Written distribution licence(s) per territory and content type (live, sports, VOD), with term, territory and
    permitted platforms, reviewed by counsel — or written confirmation that none exists (then sales stay closed).
-2. Mushtarik LLC: registered address, EIN, New Mexico filing number, formation document; EU/UK representative if
-   selling there.
+2. Mushtarik LLC: a document proving the owner-provided details (articles of organization / certificate of good
+   standing showing name, address, NM no. 4748042); EU/UK representative if selling there. The EIN stays private.
 3. Written confirmation that each payment method may be used for this business (Binance Pay merchant terms, PayPal
    business account terms, the card-payment-link provider and its account approval, the receiving bank).
 4. Tax adviser's written position per launch market, registration numbers (VAT/OSS, VOEC, GST/HST, state sales
    tax) and the price-display rule (tax-inclusive or not, currency).
 5. Approval to apply the migration of section 6 to the live database.
-6. Approval of the price matrix below as final selling prices (status `approved`).
+6. Approval to mark the price rows `approved` in the database (live data change) once tax rules exist.
 7. Consumer-counsel review of the updated ordering wording (payment before activation) and of the terms.
 
-## 9. Price matrix (USD, before taxes, status `illustrative`)
+## 9. Price matrix (USD, final prices, any applicable tax included — approved by the owner 02/12/2026, database status still `illustrative`)
 
 | Plan | Duration | 1 device | 2 devices | 3 devices | 4 devices | Saving vs yearly (1 device) |
 |---|---|---|---|---|---|---|

@@ -141,7 +141,7 @@ const de: Dictionary = {
     title: 'Wählen Sie Ihren',
     titleHl: 'Tarif',
     sub: 'Filme, Serien und Live-TV in HD bis 4K, je nach Verfügbarkeit.',
-    footnote: 'Die Preise werden in US-Dollar (USD) angezeigt. Gegebenenfalls anfallende Steuern werden vor der Zahlung bestätigt. Inhalte und Anzahl der Sender können je nach Land variieren.',
+    footnote: 'Die Preise werden in US-Dollar (USD) angezeigt. Der angezeigte Preis ist der Endpreis: Gegebenenfalls anfallende Steuern sind enthalten, ohne zusätzliche Gebühren. Inhalte und Anzahl der Sender können je nach Land variieren.',
     perYear: '/ Jahr',
     bonus: '+30 Tage gratis',
     compare: {
@@ -253,7 +253,7 @@ const de: Dictionary = {
     detailsTitle: 'Gut zu wissen',
     details: [
       { title: 'Inhalte', text: 'Sender und Abrufinhalte können je nach Land variieren.' },
-      { title: 'Steuern', text: 'Gegebenenfalls anfallende Steuern werden vor der Zahlung bestätigt.' },
+      { title: 'Steuern', text: 'Der angezeigte Preis ist der Endpreis: Gegebenenfalls anfallende Steuern sind enthalten, ohne zusätzliche Gebühren.' },
       { title: 'Verlängerung', text: 'Tarife verlängern sich nie automatisch: Sie entscheiden, ob Sie verlängern.' },
       { title: 'Erstattung', text: 'Erst kostenlos testen, dann volle Erstattung, wenn Sie diese innerhalb von 7 Tagen nach der Aktivierung verlangen. Gesetzliche Widerrufsrechte gelten immer.' },
     ],
@@ -358,7 +358,7 @@ const de: Dictionary = {
       },
       {
         q: 'Was kostet das Abo?',
-        a: 'Drei Jahrestarife: Starter für 59 USD, Plus für 69 USD und Ultra+ für 99 USD pro Jahr, mit 20 % Rabatt bei 24 Monaten und 30 % bei 36 Monaten. Die Preise werden in US-Dollar (USD) angezeigt. Gegebenenfalls anfallende Steuern werden vor der Zahlung bestätigt.',
+        a: 'Drei Jahrestarife: Starter für 59 USD, Plus für 69 USD und Ultra+ für 99 USD pro Jahr, mit 20 % Rabatt bei 24 Monaten und 30 % bei 36 Monaten. Die Preise werden in US-Dollar (USD) angezeigt. Der angezeigte Preis ist der Endpreis: Gegebenenfalls anfallende Steuern sind enthalten, ohne zusätzliche Gebühren.',
       },
       {
         q: 'Kann ich kündigen?',
@@ -534,7 +534,7 @@ const de: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Preis',
     taxes: 'Steuern',
-    taxesValue: 'Berechnung durch unser Team vor der Zahlung',
+    taxesValue: 'Im angezeigten Preis enthalten',
     verified: 'Preis von unserem Server bestätigt',
     verifying: 'Preis wird bestätigt…',
     quoteError: 'Der Preis konnte nicht bestätigt werden. Bitte versuchen Sie es erneut.',

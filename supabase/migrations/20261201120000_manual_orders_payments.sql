@@ -8,6 +8,22 @@
 -- constraints (every existing row stays valid) and replaced service_role-only functions. No row is updated or deleted.
 -- Rollback: supabase/rollback/20261201120000_manual_orders_payments.rollback.sql
 
+-- ---------------------------------------------------------------- 0. prerequisites (stop before any change)
+do $$
+begin
+  if to_regclass('private.ops_cards') is null or to_regclass('private.ops_events') is null then
+    raise exception 'prerequisite missing: operations bot tables (20261114200000_ops_bot)';
+  end if;
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'contact_requests' and column_name = 'anonymised_at') then
+    raise exception 'prerequisite missing: 20261124130000_retention_purge (column contact_requests.anonymised_at)';
+  end if;
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'contact_requests' and column_name = 'trial_followup_sent_at') then
+    raise exception 'prerequisite missing: 20261116220000_trial_followups (column contact_requests.trial_followup_sent_at)';
+  end if;
+end $$;
+
 -- ---------------------------------------------------------------- 1. payment method chosen by the customer
 alter table public.contact_requests
   add column if not exists payment_method text

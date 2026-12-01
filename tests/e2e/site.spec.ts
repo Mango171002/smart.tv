@@ -225,7 +225,7 @@ test.describe('pre-registration', () => {
     await expect(dialog.getByTestId('review-phone')).toHaveText('+14155550123');
     await expect(dialog.getByTestId('review-price')).toHaveText('$173.99 USD');
     // Owner decision B2: no computed tax amount, a neutral label.
-    await expect(dialog.getByTestId('review-taxes')).toHaveText('Calculated by our team before payment');
+    await expect(dialog.getByTestId('review-taxes')).toHaveText('Included in the price shown');
     await expect(dialog.getByText('$0.00')).toHaveCount(0);
 
     await dialog.getByRole('button', { name: /Confirm my order/ }).click();

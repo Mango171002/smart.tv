@@ -141,7 +141,7 @@ const es: Dictionary = {
     title: 'Elige tu',
     titleHl: 'plan',
     sub: 'Películas, series y TV en directo, de HD a 4K según disponibilidad.',
-    footnote: 'Los precios se muestran en dólares estadounidenses (USD). Los impuestos aplicables, si los hay, se confirman antes del pago. El contenido y el número de canales pueden variar según el país.',
+    footnote: 'Los precios se muestran en dólares estadounidenses (USD). El precio indicado es el precio final: los impuestos aplicables, si los hay, están incluidos, sin cargos adicionales. El contenido y el número de canales pueden variar según el país.',
     perYear: '/ año',
     bonus: '+30 días gratis',
     compare: {
@@ -253,7 +253,7 @@ const es: Dictionary = {
     detailsTitle: 'Conviene saber',
     details: [
       { title: 'Qué incluye', text: 'Los canales y el contenido a la carta pueden variar según el país.' },
-      { title: 'Impuestos', text: 'Los impuestos aplicables, si los hay, se confirman antes del pago.' },
+      { title: 'Impuestos', text: 'El precio indicado es el precio final: los impuestos aplicables, si los hay, están incluidos, sin cargos adicionales.' },
       { title: 'Renovación', text: 'Los planes nunca se renuevan automáticamente: tú decides si renuevas.' },
       { title: 'Reembolsos', text: 'Primero, prueba gratuita; después, reembolso íntegro si lo pides en los 7 días siguientes a la activación. El derecho legal de desistimiento se aplica siempre.' },
     ],
@@ -358,7 +358,7 @@ const es: Dictionary = {
       },
       {
         q: '¿Cuánto cuesta?',
-        a: 'Tres planes anuales: Starter a 59 USD, Plus a 69 USD y Ultra+ a 99 USD al año, con un 20 % de descuento en 24 meses y un 30 % en 36 meses. Los precios se muestran en dólares estadounidenses (USD). Los impuestos aplicables, si los hay, se confirman antes del pago.',
+        a: 'Tres planes anuales: Starter a 59 USD, Plus a 69 USD y Ultra+ a 99 USD al año, con un 20 % de descuento en 24 meses y un 30 % en 36 meses. Los precios se muestran en dólares estadounidenses (USD). El precio indicado es el precio final: los impuestos aplicables, si los hay, están incluidos, sin cargos adicionales.',
       },
       {
         q: '¿Puedo cancelar?',
@@ -534,7 +534,7 @@ const es: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Precio',
     taxes: 'Impuestos',
-    taxesValue: 'Calculados por nuestro equipo antes del pago',
+    taxesValue: 'Incluidos en el precio indicado',
     verified: 'Precio confirmado por nuestro servidor',
     verifying: 'Confirmando el precio…',
     quoteError: 'No se ha podido confirmar el precio. Vuelve a intentarlo.',

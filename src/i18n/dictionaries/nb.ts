@@ -140,7 +140,7 @@ const nb: Dictionary = {
     title: 'Velg ditt',
     titleHl: 'abonnement',
     sub: 'Filmer, serier og direkte-TV i HD og opptil 4K der tilgjengelig.',
-    footnote: 'Prisene vises i amerikanske dollar (USD). Eventuelle gjeldende avgifter bekreftes før betaling. Innhold og antall kanaler kan variere fra land til land.',
+    footnote: 'Prisene vises i amerikanske dollar (USD). Prisen som vises, er sluttprisen: eventuelle gjeldende avgifter er inkludert, uten ekstra gebyrer. Innhold og antall kanaler kan variere fra land til land.',
     perYear: '/ år',
     bonus: '+30 dager gratis',
     compare: {
@@ -252,7 +252,7 @@ const nb: Dictionary = {
     detailsTitle: 'Greit å vite',
     details: [
       { title: 'Innhold', text: 'Kanaler og innhold på forespørsel kan variere fra land til land.' },
-      { title: 'Avgifter', text: 'Eventuelle gjeldende avgifter bekreftes før betaling.' },
+      { title: 'Avgifter', text: 'Prisen som vises, er sluttprisen: eventuelle gjeldende avgifter er inkludert, uten ekstra gebyrer.' },
       { title: 'Fornyelse', text: 'Abonnementene fornyes aldri automatisk: du bestemmer selv om du vil fornye.' },
       { title: 'Refusjon', text: 'Gratis prøveperiode først, deretter full refusjon hvis du ber om det innen 7 dager etter aktivering. Lovfestet angrerett gjelder alltid.' },
     ],
@@ -357,7 +357,7 @@ const nb: Dictionary = {
       },
       {
         q: 'Hva koster det?',
-        a: 'Tre årsabonnementer: Starter 59 USD, Plus 69 USD og Ultra+ 99 USD per år, med 20 % rabatt for 24 måneder og 30 % rabatt for 36 måneder. Prisene vises i amerikanske dollar (USD). Eventuelle gjeldende avgifter bekreftes før betaling.',
+        a: 'Tre årsabonnementer: Starter 59 USD, Plus 69 USD og Ultra+ 99 USD per år, med 20 % rabatt for 24 måneder og 30 % rabatt for 36 måneder. Prisene vises i amerikanske dollar (USD). Prisen som vises, er sluttprisen: eventuelle gjeldende avgifter er inkludert, uten ekstra gebyrer.',
       },
       {
         q: 'Kan jeg si opp?',
@@ -533,7 +533,7 @@ const nb: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Pris',
     taxes: 'Avgifter',
-    taxesValue: 'Beregnes av teamet vårt før betaling',
+    taxesValue: 'Inkludert i prisen som vises',
     verified: 'Prisen er bekreftet av serveren vår',
     verifying: 'Bekrefter prisen…',
     quoteError: 'Prisen kunne ikke bekreftes. Prøv igjen.',

@@ -550,7 +550,8 @@ async function handleCallback(q: TgCallback) {
   if (res.ok && res.card && c.action === 'start_trial' && res.card.request.kind === 'trial_request') {
     mail = await sendTrialStartedEmail(res.card);
   }
-  const toast = res.ok ? `✅ Fait${mail}` : (RESULT_TOAST[res.code ?? ''] ?? 'Action impossible');
+  const code = res.code === 'admin_only' && c.action !== 'undo' ? 'forbidden_admin' : (res.code ?? '');
+  const toast = res.ok ? `✅ Fait${mail}` : (RESULT_TOAST[code] ?? 'Action impossible');
   await answer(toast, !res.ok && res.code !== 'stale');
 
   if (res.ok && res.card) await journal(settings, res.card.request.id, displayName(q.from), c.action, res.card);

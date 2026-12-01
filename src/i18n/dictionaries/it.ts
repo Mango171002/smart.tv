@@ -142,7 +142,7 @@ const it: Dictionary = {
     title: 'Scegli il tuo',
     titleHl: 'piano',
     sub: 'Film, serie e TV in diretta, dall’HD al 4K dove disponibile.',
-    footnote: 'I prezzi sono indicati in dollari statunitensi (USD). Le eventuali tasse applicabili vengono confermate prima del pagamento. I contenuti e il numero di canali possono variare in base al paese.',
+    footnote: 'I prezzi sono indicati in dollari statunitensi (USD). Il prezzo indicato è il prezzo finale: le eventuali tasse applicabili sono incluse, senza costi aggiuntivi. I contenuti e il numero di canali possono variare in base al paese.',
     perYear: '/ anno',
     bonus: '+30 giorni gratis',
     compare: {
@@ -254,7 +254,7 @@ const it: Dictionary = {
     detailsTitle: 'Buono a sapersi',
     details: [
       { title: 'Contenuti inclusi', text: 'Canali e contenuti on demand possono variare in base al paese.' },
-      { title: 'Tasse', text: 'Le eventuali tasse applicabili vengono confermate prima del pagamento.' },
+      { title: 'Tasse', text: 'Il prezzo indicato è il prezzo finale: le eventuali tasse applicabili sono incluse, senza costi aggiuntivi.' },
       { title: 'Rinnovo', text: 'I piani non si rinnovano mai automaticamente: decidi tu se rinnovare.' },
       { title: 'Rimborsi', text: 'Prima la prova gratuita, poi il rimborso completo se lo chiedi entro 7 giorni dall’attivazione. Il diritto di recesso previsto dalla legge si applica sempre.' },
     ],
@@ -359,7 +359,7 @@ const it: Dictionary = {
       },
       {
         q: 'Quanto costa?',
-        a: `Tre piani annuali: Starter a 59${N}USD, Plus a 69${N}USD e Ultra+ a 99${N}USD all’anno, con il 20% di sconto su 24 mesi e il 30% su 36 mesi. I prezzi sono indicati in dollari statunitensi (USD). Le eventuali tasse applicabili vengono confermate prima del pagamento.`,
+        a: `Tre piani annuali: Starter a 59${N}USD, Plus a 69${N}USD e Ultra+ a 99${N}USD all’anno, con il 20% di sconto su 24 mesi e il 30% su 36 mesi. I prezzi sono indicati in dollari statunitensi (USD). Il prezzo indicato è il prezzo finale: le eventuali tasse applicabili sono incluse, senza costi aggiuntivi.`,
       },
       {
         q: 'Posso disdire?',
@@ -535,7 +535,7 @@ const it: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Prezzo',
     taxes: 'Tasse',
-    taxesValue: 'Calcolate dal nostro team prima del pagamento',
+    taxesValue: 'Incluse nel prezzo indicato',
     verified: 'Prezzo confermato dal nostro server',
     verifying: 'Conferma del prezzo in corso…',
     quoteError: 'Non è stato possibile confermare il prezzo. Riprova.',

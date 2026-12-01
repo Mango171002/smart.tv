@@ -350,9 +350,10 @@ describe('domain confirmed (A11), the other launch blockers remain', () => {
     // methods and tax rules are not.
     expect(siteConfig.paymentProvider).toBe('manual');
     expect(siteConfig.activationProvider).toBe('manual-reseller-panel');
-    expect(getLaunchBlockers()).toEqual(['no_licensed_territory', 'legal_entity_missing', 'payment_methods_not_authorized', 'tax_rules_missing', 'sales_flag_off']);
+    // Seller identity owner-provided (02/12/2026); its documentary/legal verification is still pending.
+    expect(getLaunchBlockers()).toEqual(['no_licensed_territory', 'legal_disclosures_unverified', 'payment_methods_not_authorized', 'tax_rules_missing', 'sales_flag_off']);
     // Even with the sales flag on, the other blockers keep the gate closed.
-    expect(getLaunchBlockers(siteConfig, 'true')).toEqual(['no_licensed_territory', 'legal_entity_missing', 'payment_methods_not_authorized', 'tax_rules_missing']);
+    expect(getLaunchBlockers(siteConfig, 'true')).toEqual(['no_licensed_territory', 'legal_disclosures_unverified', 'payment_methods_not_authorized', 'tax_rules_missing']);
   });
 
   it('/api/checkout stays 403 sales_disabled', async () => {
@@ -379,8 +380,9 @@ describe('confirmation e-mails: trader identity, order details, legal links (B7)
     const { renderEmail } = await import('@/lib/email/templates');
     const m = renderEmail('preregistration_received', { tier: 'plus', term: '24m', streams: 2, quote: { amountMinor: 12900, currency: 'USD' } });
     expect(m.text).toContain('Plan: Plus\nDuration: 24 months\nDevices: 2 devices\nPlan price (quoted): $129.00 USD');
-    // Seller: Mushtarik LLC (owner, 01/12/2026); its address is not provided yet, so no address line is printed.
-    expect(m.text).toContain('Seller\nMushtarik LLC\nEmail: support@sygmatv.com');
+    // Seller: Mushtarik LLC (owner-provided 02/12/2026); the EIN is deliberately not printed.
+    expect(m.text).toContain('Seller\nMushtarik LLC\n1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States\nRegistration no. 4748042 (New Mexico)\nEmail: support@sygmatv.com');
+    expect(m.html + m.text).not.toMatch(/EIN|98-1836592|Sygma TV LLC/);
     for (const l of LINKS) {
       expect(m.html).toContain(`href="${l}"`);
       expect(m.text).toContain(l);
@@ -413,7 +415,7 @@ describe('confirmation e-mails: trader identity, order details, legal links (B7)
     const { renderEmail } = await import('@/lib/email/templates');
     for (const kind of ['trial_received', 'trial_started', 'trial_followup', 'preregistration_received', 'request_confirmed', 'review_invite'] as const) {
       const m = renderEmail(kind, {});
-      expect(m.html, kind).toContain('SYGMA TV+ is operated by Mushtarik LLC.');
+      expect(m.html, kind).toContain('SYGMA TV+ is operated by Mushtarik LLC, 1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States, Registration no. 4748042 (New Mexico).');
       expect(m.text, kind).toContain('SYGMA TV+ is operated by Mushtarik LLC');
       for (const l of LINKS) expect(m.html, `${kind} ${l}`).toContain(`href="${l}"`);
     }
@@ -422,11 +424,13 @@ describe('confirmation e-mails: trader identity, order details, legal links (B7)
   it('C5 placeholders are null in siteConfig and render nothing; once provided they appear', async () => {
     const { siteConfig } = await import('@/config/site');
     const { renderEmail, traderLines } = await import('@/lib/email/templates');
-    expect([siteConfig.registrationNumber, siteConfig.stateOfRegistration, siteConfig.vatId, siteConfig.representativeEU]).toEqual([null, null, null, null]);
-    expect(traderLines()).toEqual([siteConfig.legalEntity, siteConfig.legalAddress].filter(Boolean));
+    // Owner-provided registration (02/12/2026); VAT ID and EU/UK representative still unknown (null, nothing rendered).
+    expect([siteConfig.registrationNumber, siteConfig.stateOfRegistration]).toEqual(['4748042', 'New Mexico']);
+    expect([siteConfig.vatId, siteConfig.representativeEU, siteConfig.companyNumber]).toEqual([null, null, null]);
+    expect(traderLines()).toEqual(['Mushtarik LLC', '1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States', 'Registration no. 4748042 (New Mexico)']);
     for (const kind of ['preregistration_received', 'request_confirmed', 'trial_received'] as const) {
       const m = renderEmail(kind, { tier: 'plus', term: '12m', streams: 1 });
-      expect(m.html + m.text, kind).not.toMatch(/Registration no\.|VAT ID|representative|null|undefined/i);
+      expect(m.html + m.text, kind).not.toMatch(/VAT ID|representative|null|undefined/i);
     }
     // Rendering logic with values (test data only, never a real company detail).
     const sample = { legalEntity: 'Example LLC', legalAddress: '1 Test St', registrationNumber: 'TEST-1', stateOfRegistration: 'Test State', vatId: 'TEST-VAT', representativeEU: 'Test Rep' };

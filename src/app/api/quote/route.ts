@@ -29,7 +29,8 @@ export async function POST(req: Request) {
       ok: true,
       quote,
       source,
-      taxes: { calculated: false, reason: 'tax_rules_not_configured' },
+      // Tax-inclusive pricing: the quoted amount is the final price; no tax is ever added on top of it.
+      taxes: { included: true, calculated: false, reason: 'tax_rules_not_configured' },
       chargeable: false,
     });
   } catch (e) {

@@ -75,10 +75,10 @@ test.describe(`content pages — ${CONTENT_MODE || 'preview'}`, () => {
   test('About: verified company facts, owner facts worded as usual times, no unproven promise', async ({ page }) => {
     await page.goto('/about');
     const main = page.locator('main');
-    for (const v of ['Mushtarik LLC', 'support@sygmatv.com', '+44 7412 857594', 'Established', '2026', '24/7', 'Our automated assistant is available 24/7, with human support when needed.', 'We usually reply in under an hour.', 'not a contractual guarantee']) await expect(main).toContainText(v);
+    for (const v of ['Mushtarik LLC', 'Albuquerque', '4748042', 'support@sygmatv.com', '+44 7412 857594', 'Established', '2026', '24/7', 'Our automated assistant is available 24/7, with human support when needed.', 'We usually reply in under an hour.', 'not a contractual guarantee']) await expect(main).toContainText(v);
     for (const l of ['English', 'French', 'Arabic', 'German', 'Spanish', 'Italian']) await expect(main.getByRole('list', { name: 'Support languages' })).toContainText(l);
     await expect(main.getByRole('list', { name: 'Payment methods' }).getByRole('listitem')).toHaveCount(4);
-    await expect(main).not.toContainText(/Western Union|MoneyGram|98-1836592|Albuquerque/);
+    await expect(main).not.toContainText(/Western Union|MoneyGram|98-1836592|Sygma TV LLC|\bEIN\b/);
     await expect(main).toContainText('none is charged automatically on this website');
     await expect(main).not.toContainText(/pdf|invoice|smarters|ibo player|guaranteed/i);
     await expect(page.getByRole('navigation', { name: 'On this page' }).getByRole('link')).toHaveCount(8);

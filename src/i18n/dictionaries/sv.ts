@@ -141,7 +141,7 @@ const sv: Dictionary = {
     title: 'Välj ditt',
     titleHl: 'paket',
     sub: 'Filmer, serier och live-tv, i HD och upp till 4K i mån av tillgång.',
-    footnote: 'Priserna visas i amerikanska dollar (USD). Eventuell tillämplig skatt bekräftas före betalningen. Innehåll och antal kanaler kan variera mellan länder.',
+    footnote: 'Priserna visas i amerikanska dollar (USD). Det visade priset är slutpriset: eventuell tillämplig skatt ingår, utan extra avgifter. Innehåll och antal kanaler kan variera mellan länder.',
     perYear: '/ år',
     bonus: '+30 dagar gratis',
     compare: {
@@ -253,7 +253,7 @@ const sv: Dictionary = {
     detailsTitle: 'Bra att veta',
     details: [
       { title: 'Vad som ingår', text: 'Kanaler och innehåll on demand kan variera mellan länder.' },
-      { title: 'Skatt', text: 'Eventuell tillämplig skatt bekräftas före betalningen.' },
+      { title: 'Skatt', text: 'Det visade priset är slutpriset: eventuell tillämplig skatt ingår, utan extra avgifter.' },
       { title: 'Förnyelse', text: 'Paketen förnyas aldrig automatiskt: du bestämmer själv om du vill förnya.' },
       { title: 'Återbetalning', text: 'Gratis provperiod först, sedan full återbetalning om du hör av dig inom 7 dagar från aktiveringen. Den lagstadgade ångerrätten gäller alltid.' },
     ],
@@ -358,7 +358,7 @@ const sv: Dictionary = {
       },
       {
         q: 'Vad kostar det?',
-        a: 'Tre årspaket: Starter 59 USD, Plus 69 USD och Ultra+ 99 USD per år, med 20 % rabatt vid 24 månader och 30 % vid 36 månader. Priserna visas i amerikanska dollar (USD). Eventuell tillämplig skatt bekräftas före betalningen.',
+        a: 'Tre årspaket: Starter 59 USD, Plus 69 USD och Ultra+ 99 USD per år, med 20 % rabatt vid 24 månader och 30 % vid 36 månader. Priserna visas i amerikanska dollar (USD). Det visade priset är slutpriset: eventuell tillämplig skatt ingår, utan extra avgifter.',
       },
       {
         q: 'Kan jag säga upp abonnemanget?',
@@ -534,7 +534,7 @@ const sv: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Pris',
     taxes: 'Skatt',
-    taxesValue: 'Beräknas av vårt team före betalningen',
+    taxesValue: 'Ingår i det visade priset',
     verified: 'Priset har bekräftats av vår server',
     verifying: 'Bekräftar priset…',
     quoteError: 'Priset kunde inte bekräftas. Försök igen.',

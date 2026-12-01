@@ -11,6 +11,7 @@ export type LaunchBlocker =
   | 'domain_not_decided'
   | 'no_licensed_territory'
   | 'legal_entity_missing'
+  | 'legal_disclosures_unverified'
   | 'support_contact_missing'
   | 'payment_provider_missing'
   | 'payment_methods_not_authorized'
@@ -27,6 +28,7 @@ export function getLaunchBlockers(
     | 'licensedTerritories'
     | 'legalEntity'
     | 'legalAddress'
+    | 'legalDisclosuresVerified'
     | 'supportEmail'
     | 'paymentProvider'
     | 'paymentMethods'
@@ -41,6 +43,7 @@ export function getLaunchBlockers(
   if (!config.domain) blockers.push('domain_not_decided');
   if (config.licensedTerritories.length === 0) blockers.push('no_licensed_territory');
   if (!config.legalEntity || !config.legalAddress) blockers.push('legal_entity_missing');
+  if (!config.legalDisclosuresVerified) blockers.push('legal_disclosures_unverified');
   if (!config.supportEmail) blockers.push('support_contact_missing');
   if (!config.paymentProvider) blockers.push('payment_provider_missing');
   if (config.paymentMethods.length === 0) blockers.push('payment_methods_not_authorized');

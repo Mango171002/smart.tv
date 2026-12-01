@@ -182,6 +182,7 @@ const IMPRINT: LegalSection[] = [
         ['Company', siteConfig.legalEntity],
         ['Registered address', siteConfig.legalAddress],
         ['Registered in', siteConfig.legalCountry],
+        ['Registration no.', siteConfig.registrationNumber],
         ['EIN', siteConfig.companyNumber],
         ['E-mail', siteConfig.supportEmail],
         ['Phone / WhatsApp', siteConfig.supportPhone],

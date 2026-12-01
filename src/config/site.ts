@@ -36,29 +36,36 @@ export const siteConfig = {
   },
   supportHours: null as string | null,
   /** Operator shown in the Legal notice / Privacy policy (company only — never a personal name). */
-  /** Owner decision 01/12/2026: the legal seller is Mushtarik LLC, New Mexico, United States. */
-  legalEntity: 'Mushtarik LLC' as string | null,
   /**
-   * Registered address and EIN of Mushtarik LLC: to be provided by the owner — never invent. The address and EIN
-   * given on 16/11/2026 belonged to « Sygma TV LLC » and are not reused for another company. While null the
-   * launch gate keeps `legal_entity_missing` and nothing is rendered.
+   * Legal seller (owner-provided 02/12/2026, pending documentary verification): Mushtarik LLC, New Mexico, United States,
+   * brand SYGMA TV+. Address and New Mexico registration number below are owner-provided.
    */
-  legalAddress: null as string | null,
+  legalEntity: 'Mushtarik LLC' as string | null,
+  legalAddress: '1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States' as string | null,
   legalCountry: 'United States (New Mexico)' as string | null,
-  /** U.S. Employer Identification Number (federal tax ID) of the seller. To be provided by the owner — never invent. */
+  /**
+   * U.S. Employer Identification Number of the seller. Deliberately NOT published (owner, 02/12/2026: available
+   * privately on request). Null = no EIN line anywhere. Never put the EIN of another company here.
+   */
   companyNumber: null as string | null,
   /**
    * Seller identity elements (C5, L-07) — to be provided by the owner/counsel — never invent.
    * While null nothing is rendered anywhere (legal pages, e-mails).
    */
   /** State filing / registration number of the company. To be provided by the owner/counsel — never invent. */
-  registrationNumber: null as string | null,
+  registrationNumber: '4748042' as string | null,
   /** State (register) where that number was issued. To be provided by the owner/counsel — never invent. */
-  stateOfRegistration: null as string | null,
+  stateOfRegistration: 'New Mexico' as string | null,
   /** VAT / tax registration number(s) where registered (e.g. EU OSS, UK). To be provided by the owner/counsel — never invent. */
   vatId: null as string | null,
   /** Representative in the EU/UK (GDPR art. 27 or trader representative), name and address. To be provided by the owner/counsel — never invent. */
   representativeEU: null as string | null,
+  /**
+   * True only once counsel has confirmed in writing the mandatory seller disclosures and consumer-protection
+   * requirements (documentary verification of the owner-provided company details, EU/UK representative where
+   * required, terms / withdrawal / refund wording). Never set without that evidence.
+   */
+  legalDisclosuresVerified: false as boolean,
   /** ISO market codes with VERIFIED written redistribution rights. None yet. */
   licensedTerritories: [] as string[],
   /** Licensed catalogue source. None yet: categories shown are illustrative. */

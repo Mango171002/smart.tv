@@ -18,6 +18,7 @@ describe('launch gate', () => {
     licensedTerritories: ['US'],
     legalEntity: 'Example Ltd',
     legalAddress: '1 Example St',
+    legalDisclosuresVerified: true,
     supportEmail: 'help@example.com',
     paymentProvider: 'provider',
     paymentMethods: ['paypal'],

@@ -122,7 +122,7 @@ const en = {
     title: 'Choose your',
     titleHl: 'plan',
     sub: 'Movies, series and live TV, in HD to 4K where available.',
-    footnote: 'Prices are shown in USD. Applicable taxes, if any, are confirmed before payment. Content and number of channels may vary by country.',
+    footnote: 'Prices are shown in USD. The price shown is the final price: any applicable taxes are included, with no additional fees. Content and number of channels may vary by country.',
     perYear: '/ year',
     bonus: '+30 days free',
     compare: {
@@ -234,7 +234,7 @@ const en = {
     detailsTitle: 'Good to know',
     details: [
       { title: 'Inclusions', text: 'Channels and on-demand content can vary by country.' },
-      { title: 'Taxes', text: 'Applicable taxes, if any, are confirmed before payment.' },
+      { title: 'Taxes', text: 'The price shown is the final price: any applicable taxes are included, with no additional fees.' },
       { title: 'Renewal', text: 'Plans never renew automatically: you decide if you renew.' },
       { title: 'Refunds', text: 'Free trial first, then a full refund if you ask within 7 days of activation. Statutory withdrawal rights always apply.' },
     ],
@@ -339,7 +339,7 @@ const en = {
       },
       {
         q: 'How much does it cost?',
-        a: 'Three yearly plans: Starter $59, Plus $69 and Ultra+ $99 per year, with 20% off over 24 months and 30% off over 36 months. Prices are shown in USD. Applicable taxes, if any, are confirmed before payment.',
+        a: 'Three yearly plans: Starter $59, Plus $69 and Ultra+ $99 per year, with 20% off over 24 months and 30% off over 36 months. Prices are shown in USD. The price shown is the final price: any applicable taxes are included, with no additional fees.',
       },
       {
         q: 'Can I cancel?',
@@ -523,7 +523,7 @@ const en = {
     whatsapp: 'WhatsApp',
     subtotal: 'Price',
     taxes: 'Taxes',
-    taxesValue: 'Calculated by our team before payment',
+    taxesValue: 'Included in the price shown',
     verified: 'Price confirmed by our server',
     verifying: 'Confirming price…',
     quoteError: 'The price could not be confirmed. Please try again.',

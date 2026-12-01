@@ -17,7 +17,8 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "hero": "node scripts/build-hero.mjs",
-    "prices": "node scripts/generate-prices.mjs"
+    "prices": "node scripts/generate-prices.mjs",
+    "test:ops": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

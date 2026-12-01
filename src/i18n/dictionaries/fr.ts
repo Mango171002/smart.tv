@@ -141,7 +141,7 @@ const fr: Dictionary = {
     title: 'Choisissez votre',
     titleHl: 'formule',
     sub: 'Films, séries et TV en direct, de la HD à la 4K selon disponibilité.',
-    footnote: 'Les prix sont indiqués en dollars américains (USD). Les taxes applicables, le cas échéant, sont confirmées avant le paiement. Les contenus et le nombre de chaînes peuvent varier selon le pays.',
+    footnote: 'Les prix sont indiqués en dollars américains (USD). Le prix affiché est le prix final : les éventuelles taxes applicables sont incluses, sans frais supplémentaires. Les contenus et le nombre de chaînes peuvent varier selon le pays.',
     perYear: '/ an',
     bonus: '+30 jours offerts',
     compare: {
@@ -253,7 +253,7 @@ const fr: Dictionary = {
     detailsTitle: 'Bon à savoir',
     details: [
       { title: 'Contenus inclus', text: 'Les chaînes et les contenus à la demande peuvent varier selon le pays.' },
-      { title: 'Taxes', text: 'Les taxes applicables, le cas échéant, sont confirmées avant le paiement.' },
+      { title: 'Taxes', text: 'Le prix affiché est le prix final : les éventuelles taxes applicables sont incluses, sans frais supplémentaires.' },
       { title: 'Renouvellement', text: 'Les formules ne se renouvellent jamais automatiquement : c’est vous qui décidez de renouveler.' },
       { title: 'Remboursements', text: 'Essai gratuit d’abord, puis remboursement intégral si vous le demandez dans les 7 jours suivant l’activation. Le droit légal de rétractation s’applique toujours.' },
     ],
@@ -358,7 +358,7 @@ const fr: Dictionary = {
       },
       {
         q: 'Combien coûte l’abonnement ?',
-        a: 'Trois formules annuelles : Starter à 59 $ US, Plus à 69 $ US et Ultra+ à 99 $ US par an, avec 20 % de réduction sur 24 mois et 30 % sur 36 mois. Les prix sont indiqués en dollars américains (USD). Les taxes applicables, le cas échéant, sont confirmées avant le paiement.',
+        a: 'Trois formules annuelles : Starter à 59 $ US, Plus à 69 $ US et Ultra+ à 99 $ US par an, avec 20 % de réduction sur 24 mois et 30 % sur 36 mois. Les prix sont indiqués en dollars américains (USD). Le prix affiché est le prix final : les éventuelles taxes applicables sont incluses, sans frais supplémentaires.',
       },
       {
         q: 'Puis-je annuler ?',
@@ -534,7 +534,7 @@ const fr: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Prix',
     taxes: 'Taxes',
-    taxesValue: 'Calculées par notre équipe avant le paiement',
+    taxesValue: 'Incluses dans le prix affiché',
     verified: 'Prix confirmé par notre serveur',
     verifying: 'Confirmation du prix…',
     quoteError: 'Le prix n’a pas pu être confirmé. Veuillez réessayer.',

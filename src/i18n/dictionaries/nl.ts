@@ -141,7 +141,7 @@ const nl: Dictionary = {
     title: 'Kies je',
     titleHl: 'abonnement',
     sub: 'Films, series en live-tv, in HD tot 4K waar beschikbaar.',
-    footnote: 'Prijzen worden getoond in Amerikaanse dollars (USD). Eventuele toepasselijke belastingen worden vóór de betaling bevestigd. Het aanbod en het aantal zenders kunnen per land verschillen.',
+    footnote: 'Prijzen worden getoond in Amerikaanse dollars (USD). De getoonde prijs is de eindprijs: eventuele toepasselijke belastingen zijn inbegrepen, zonder extra kosten. Het aanbod en het aantal zenders kunnen per land verschillen.',
     perYear: '/ jaar',
     bonus: '+30 dagen gratis',
     compare: {
@@ -253,7 +253,7 @@ const nl: Dictionary = {
     detailsTitle: 'Goed om te weten',
     details: [
       { title: 'Inbegrepen', text: 'Zenders en on-demandcontent kunnen per land verschillen.' },
-      { title: 'Belastingen', text: 'Eventuele toepasselijke belastingen worden vóór de betaling bevestigd.' },
+      { title: 'Belastingen', text: 'De getoonde prijs is de eindprijs: eventuele toepasselijke belastingen zijn inbegrepen, zonder extra kosten.' },
       { title: 'Verlenging', text: 'Abonnementen worden nooit automatisch verlengd: jij beslist of je verlengt.' },
       { title: 'Terugbetaling', text: 'Eerst gratis proberen, daarna volledige terugbetaling als je daarom vraagt binnen 7 dagen na activering. Het wettelijke herroepingsrecht geldt altijd.' },
     ],
@@ -358,7 +358,7 @@ const nl: Dictionary = {
       },
       {
         q: 'Wat kost het?',
-        a: 'Drie jaarabonnementen: Starter USD 59, Plus USD 69 en Ultra+ USD 99 per jaar, met 20% korting bij een looptijd van 24 maanden en 30% korting bij 36 maanden. Prijzen worden getoond in Amerikaanse dollars (USD). Eventuele toepasselijke belastingen worden vóór de betaling bevestigd.',
+        a: 'Drie jaarabonnementen: Starter USD 59, Plus USD 69 en Ultra+ USD 99 per jaar, met 20% korting bij een looptijd van 24 maanden en 30% korting bij 36 maanden. Prijzen worden getoond in Amerikaanse dollars (USD). De getoonde prijs is de eindprijs: eventuele toepasselijke belastingen zijn inbegrepen, zonder extra kosten.',
       },
       {
         q: 'Kan ik opzeggen?',
@@ -534,7 +534,7 @@ const nl: Dictionary = {
     whatsapp: 'WhatsApp',
     subtotal: 'Prijs',
     taxes: 'Belastingen',
-    taxesValue: 'Berekend door ons team vóór de betaling',
+    taxesValue: 'Inbegrepen in de getoonde prijs',
     verified: 'Prijs bevestigd door onze server',
     verifying: 'Prijs wordt bevestigd…',
     quoteError: 'De prijs kon niet worden bevestigd. Probeer het opnieuw.',

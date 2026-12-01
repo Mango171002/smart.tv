@@ -37,20 +37,20 @@ const strings = (v: unknown): string[] =>
 /** Every text of a language: dictionary (open and prelaunch states) and About / Help center pages (with their prelaunch variants). */
 const allText = (lang: Lang) => [...strings(DICTS[lang]), ...strings(prelaunchCopy(DICTS[lang], false)), ...strings(getInfo(lang))];
 
-/** The neutral tax statement (owner wording, EN « Applicable taxes, if any, are confirmed before payment. »). */
+/** The tax statement (owner decision 02/12/2026: the displayed price is the final price, taxes included, no extra fees). */
 const TAX_SENTENCE: Record<Lang, string> = {
-  en: 'Applicable taxes, if any, are confirmed before payment.',
-  fr: 'Les taxes applicables, le cas échéant, sont confirmées avant le paiement.',
-  de: 'Gegebenenfalls anfallende Steuern werden vor der Zahlung bestätigt.',
-  es: 'Los impuestos aplicables, si los hay, se confirman antes del pago.',
-  it: 'Le eventuali tasse applicabili vengono confermate prima del pagamento.',
-  nl: 'Eventuele toepasselijke belastingen worden vóór de betaling bevestigd.',
-  sv: 'Eventuell tillämplig skatt bekräftas före betalningen.',
-  nb: 'Eventuelle gjeldende avgifter bekreftes før betaling.',
+  en: 'The price shown is the final price: any applicable taxes are included, with no additional fees.',
+  fr: 'Le prix affiché est le prix final : les éventuelles taxes applicables sont incluses, sans frais supplémentaires.',
+  de: 'Der angezeigte Preis ist der Endpreis: Gegebenenfalls anfallende Steuern sind enthalten, ohne zusätzliche Gebühren.',
+  es: 'El precio indicado es el precio final: los impuestos aplicables, si los hay, están incluidos, sin cargos adicionales.',
+  it: 'Il prezzo indicato è il prezzo finale: le eventuali tasse applicabili sono incluse, senza costi aggiuntivi.',
+  nl: 'De getoonde prijs is de eindprijs: eventuele toepasselijke belastingen zijn inbegrepen, zonder extra kosten.',
+  sv: 'Det visade priset är slutpriset: eventuell tillämplig skatt ingår, utan extra avgifter.',
+  nb: 'Prisen som vises, er sluttprisen: eventuelle gjeldende avgifter er inkludert, uten ekstra gebyrer.',
 };
 /** The removed statements: prices « before taxes » and taxes / final price « always displayed before any purchase ». */
 const OLD_TAX_CLAIMS: Record<Lang, RegExp> = {
-  en: /before taxes|always displayed before|taxes included/i,
+  en: /before taxes|always displayed before|confirmed before payment/i,
   fr: /hors taxes|toujours affichés avant|taxes comprises/i,
   de: /zzgl\.? Steuern|vor jedem Kauf angezeigt/i,
   es: /impuestos no incluidos|siempre antes de cualquier compra/i,
@@ -70,7 +70,7 @@ describe.each(LANGS)('%s — B2 / A7: taxes', (lang) => {
     for (const s of allText(lang)) expect(s, s).not.toMatch(ZERO_AMOUNT);
     expect(d.checkout.taxesValue).not.toMatch(/\d|\$|USD/);
     expect(d.checkout.taxesValue.length).toBeGreaterThan(10);
-    if (lang === 'en') expect(d.checkout.taxesValue).toBe('Calculated by our team before payment');
+    if (lang === 'en') expect(d.checkout.taxesValue).toBe('Included in the price shown');
   });
 
   it('no « before taxes » / « always displayed before any purchase » statement; the neutral statement instead', () => {

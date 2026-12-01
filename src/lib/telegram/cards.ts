@@ -318,6 +318,7 @@ export function confirmKeyboard(c: Callback, nowSeconds: number): { inline_keybo
 export const RESULT_TOAST: Record<string, string> = {
   ok: '✅ Fait',
   forbidden: '⛔ Non autorisé',
+  forbidden_admin: '⛔ Réservé aux admins',
   stale: 'Déjà traité — fiche mise à jour',
   not_allowed: 'Action impossible dans cet état',
   nothing_to_undo: 'Rien à annuler',

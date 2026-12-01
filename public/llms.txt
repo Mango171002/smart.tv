@@ -1,6 +1,6 @@
 # SYGMA TV+
 
-> SYGMA TV+ ("One World. Endless Entertainment.") is a streaming subscription for live TV, movies and series on Smart TVs, mobile devices and computers. It is a brand of Sygma TV LLC, a company established in 2026 and registered in the State of New Mexico, United States. Online orders and free trials are not open yet: the website presents the plans and explains how ordering, free trials and refunds will work once they open.
+> SYGMA TV+ ("One World. Endless Entertainment.") is a streaming subscription for live TV, movies and series on Smart TVs, mobile devices and computers. It is a brand of Mushtarik LLC, a company established in 2026 and registered in the State of New Mexico, United States. Online orders and free trials are not open yet: the website presents the plans and explains how ordering, free trials and refunds will work once they open.
 
 ## Status
 
@@ -16,7 +16,8 @@
 
 ## Company
 
-- Legal name: Sygma TV LLC (brand: SYGMA TV+)
+- Legal name: Mushtarik LLC (brand: SYGMA TV+)
+- New Mexico registration number: 4748042
 - Established: 2026, State of New Mexico, United States
 - Registered address: 1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States
 - Email: support@sygmatv.com

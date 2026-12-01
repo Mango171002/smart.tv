@@ -189,8 +189,10 @@ describe.each(LANGS)('language %s', (lang) => {
       expect(facts.established).toBe(OWNER_FACTS.established);
       expect(facts.supportHours).toBe(OWNER_FACTS.supportHours);
       expect(facts.languages).toHaveLength(6);
-      expect(facts.paymentMethods).toHaveLength(6);
-      for (const m of ['PayPal', 'Western Union', 'MoneyGram']) expect(facts.paymentMethods).toContain(m);
+      // Four manual methods (owner, 01/12/2026): Binance Pay / USDT, PayPal, card, bank transfer.
+      expect(facts.paymentMethods).toHaveLength(4);
+      expect(facts.paymentMethods).toContain('PayPal');
+      expect(facts.paymentMethods.join(' ')).not.toMatch(/Western Union|MoneyGram/);
       expect(set.supportHours).toBe('24/7');
       expect(set.reviewed).toBe(rules.reviewed);
     });

@@ -71,13 +71,12 @@ describe('French dictionary (complete translation of the validated English)', ()
     expect(fr.plans.compare.note).toMatch(/selon disponibilité/);
   });
 
-  it('activation BEFORE payment, nothing charged on the website (FAQ, order window, confirmation)', () => {
+  it('payment BEFORE activation, nothing charged on the website (FAQ, order window, confirmation) — owner, 01/12/2026', () => {
     const faq = fr.faq.items as Array<{ q: string; a: string }>;
-    expect(faq[0]!.a).toMatch(/active votre accès, et vous payez après l’activation/);
+    expect(faq[0]!.a).toMatch(/instructions de paiement sur WhatsApp et active votre accès une fois votre paiement confirmé/);
     expect(fr.checkout.productionNote).toMatch(/Rien n’est débité sur ce site/);
-    expect(fr.checkout.productionNote).toMatch(/active votre accès, puis vous envoie les instructions de paiement/);
-    expect(fr.checkout.doneText).toMatch(/activer votre accès/);
-    expect(fr.checkout.doneText).not.toMatch(/pay/i);
+    expect(fr.checkout.productionNote).toMatch(/instructions de paiement sur WhatsApp, puis active votre accès dès que votre paiement est confirmé/);
+    expect(fr.checkout.doneText).toMatch(/instructions de paiement/);
   });
 
   it('same refund facts: 7 days from activation, 14-day withdrawal for EU/UK, no automatic renewal', () => {
@@ -113,9 +112,9 @@ describe('French About and Help center', () => {
     }
   });
 
-  it('the six ordering steps keep the real order: order, WhatsApp, activation, payment, confirmation', () => {
+  it('the six ordering steps keep the real order: order, WhatsApp, payment, payment confirmed, activation', () => {
     const steps = (ABOUT_FR.sections.find((s) => s.id === 'how')!.body.find((b) => 'steps' in b) as { steps: Array<{ title: string }> }).steps.map((s) => s.title);
-    expect(steps).toEqual(['Choisissez votre formule', 'Envoyez votre commande', 'Nous vous contactons sur WhatsApp', 'Nous activons votre abonnement', 'Vous payez', 'Paiement confirmé']);
+    expect(steps).toEqual(['Choisissez votre formule', 'Envoyez votre commande', 'Nous vous contactons sur WhatsApp', 'Vous payez', 'Paiement confirmé', 'Nous activons votre abonnement']);
   });
 
   it('internal links stay in French (/fr…) or point to the English legal pages (/legal/…)', () => {

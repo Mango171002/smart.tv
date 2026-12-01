@@ -4,6 +4,7 @@ import { DEVICE_DETAIL_KEYS } from '@/config/devices';
 export { DEVICE_DETAILS, DEVICE_DETAIL_KEYS, type DeviceDetail } from '@/config/devices';
 import { STREAMS, TERMS, TIERS } from '@/lib/pricing';
 import { LOCALES } from '@/i18n/config';
+import { PAYMENT_METHODS } from '@/config/payments';
 
 /**
  * Terms actually offered (B11): yearly plans of 12, 24 or 36 months. `lifetime` still exists in the price table
@@ -69,6 +70,8 @@ export const contactSchema = z.discriminatedUnion('kind', [
     phone: phone.optional(),
     device: z.enum(DEVICE_KEYS).optional(),
     deviceDetail: z.enum(DEVICE_DETAIL_KEYS).optional(),
+    /** Manual payment method chosen by the customer (owner decision 01/12/2026). No payment data is collected. */
+    paymentMethod: z.enum(PAYMENT_METHODS),
     ...contactBase,
   }),
 ]);

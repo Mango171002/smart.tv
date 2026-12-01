@@ -25,10 +25,10 @@ export const OWNER_FACTS = {
   basedIn: 'USA',
   supportHours: '24/7',
   usualReply: 'in weniger als einer Stunde',
-  usualActivation: 'innerhalb einer Stunde, nachdem Ihre Bestellung per WhatsApp bestätigt wurde',
+  usualActivation: 'innerhalb einer Stunde',
   languages: ['Englisch', 'Französisch', 'Arabisch', 'Deutsch', 'Spanisch', 'Italienisch'],
   /** Arranged by our team on WhatsApp once the subscription is active — none of them is charged on this website. */
-  paymentMethods: ['Karte (Visa / Mastercard)', 'PayPal', 'Kryptowährung (USDT über Binance)', 'Banküberweisung', 'Western Union', 'MoneyGram'],
+  paymentMethods: ['Karte (Visa / Mastercard)', 'PayPal', 'Kryptowährung (USDT über Binance)', 'Banküberweisung'],
 } as const;
 
 const F = OWNER_FACTS;
@@ -36,13 +36,13 @@ const F = OWNER_FACTS;
 /** The six steps of an order, in the real order: activation first, payment after, then the confirmation email. */
 const ORDER_STEPS = [
   { title: 'Tarif wählen', text: 'Wählen Sie auf unserer Website Ihren Tarif, die Laufzeit und die Anzahl der Geräte. Der Preis wird sofort angezeigt.' },
-  { title: 'Bestellung absenden', text: 'Füllen Sie das kurze Bestellformular aus: E-Mail-Adresse, Land und WhatsApp-Nummer. Auf dieser Website wird nichts abgebucht. Sie erhalten eine Eingangsbestätigung per E-Mail.' },
-  { title: 'Wir kontaktieren Sie per WhatsApp', text: 'Ein Mitglied unseres Teams kontaktiert Sie per WhatsApp, um Ihre Bestellung zu bestätigen.' },
-  { title: 'Wir aktivieren Ihr Abo', text: `Wir senden Ihnen Ihre Zugangsdaten und die Einrichtungsanleitung per WhatsApp. Die Aktivierung erfolgt in der Regel ${F.usualActivation}.` },
-  { title: 'Sie bezahlen', text: 'Sobald Ihr Zugang aktiv ist, bezahlen Sie mit einer der Zahlungsmethoden, die unser Team Ihnen anbietet.' },
-  { title: 'Zahlung bestätigt', text: 'Sobald Ihre Zahlung bei uns eingegangen und bestätigt ist, erhalten Sie eine E-Mail mit Ihrer Bestellnummer, die bestätigt, dass Ihr Abo aktiv ist.' },
+  { title: 'Bestellung absenden', text: 'Füllen Sie das kurze Bestellformular aus: E-Mail-Adresse, Land, WhatsApp-Nummer und bevorzugte Zahlungsmethode. Auf dieser Website wird nichts abgebucht. Sie erhalten eine Eingangsbestätigung per E-Mail.' },
+  { title: 'Wir kontaktieren Sie per WhatsApp', text: 'Ein Mitglied unseres Teams kontaktiert Sie per WhatsApp, um Ihre Bestellung zu bestätigen, und sendet Ihnen die Zahlungsanweisungen für die gewählte Methode.' },
+  { title: 'Sie bezahlen', text: 'Sie bezahlen gemäß diesen Anweisungen (bei Karte: über einen Zahlungslink). Senden Sie niemals Kartennummern, Sicherheitscodes oder Bank-Passwörter per Nachricht.' },
+  { title: 'Zahlung bestätigt', text: 'Unser Team prüft, ob Ihre Zahlung eingegangen ist, und bestätigt sie.' },
+  { title: 'Wir aktivieren Ihr Abo', text: `Sobald Ihre Zahlung bestätigt ist, senden wir Ihnen Ihre Zugangsdaten und die Einrichtungsanleitung per WhatsApp – in der Regel ${F.usualActivation}. Sie erhalten eine E-Mail mit Ihrer Bestellnummer, die bestätigt, dass Ihr Abo aktiv ist.` },
 ];
-const CONFIRMATION_EMAIL = 'Sobald Ihre Zahlung bei uns eingegangen und bestätigt ist, erhalten Sie eine E-Mail, die bestätigt, dass Ihr Abo aktiv ist – mit Ihrer Bestellnummer und den Details Ihres Abos.';
+const CONFIRMATION_EMAIL = 'Sobald Ihre Zahlung bestätigt und Ihr Zugang aktiviert ist, erhalten Sie eine E-Mail, die bestätigt, dass Ihr Abo aktiv ist – mit Ihrer Bestellnummer und den Details Ihres Abos.';
 const LANGS = `${F.languages.slice(0, -1).join(', ')} oder ${F.languages[F.languages.length - 1]}`;
 
 // ---------------------------------------------------------------- Über uns
@@ -61,7 +61,7 @@ const ABOUT: InfoPage = {
   name: 'Über uns',
   title: 'Über SYGMA TV+',
   metaTitle: 'Über uns: Unternehmen, Support und Versprechen',
-  description: 'SYGMA TV+ ist eine Marke der Sygma TV LLC für digitale Unterhaltung, 2026 in den USA gegründet. Funktionsweise, unsere Versprechen und der Support.',
+  description: 'SYGMA TV+ ist eine Marke der Mushtarik LLC für digitale Unterhaltung, 2026 in den USA gegründet. Funktionsweise, unsere Versprechen und der Support.',
   intro: `SYGMA TV+ ist eine internationale Marke für digitale Unterhaltung, gegründet ${F.established} in den ${F.basedIn}. Wir bieten Streaming-Abos für Ihren Fernseher, Ihr Smartphone und Ihren Computer – mit einem automatischen Assistenten, der ${F.supportHours} erreichbar ist, und bei Bedarf persönlicher Unterstützung durch unser Team.`,
   icon: 'info',
   sections: [
@@ -89,7 +89,7 @@ const ABOUT: InfoPage = {
     {
       id: 'how', icon: 'rocket', title: 'So funktioniert der Dienst',
       body: [
-        { p: 'Sie bestellen über ein kurzes Formular, und ein Mitglied unseres Teams kümmert sich persönlich per WhatsApp um alles Weitere. Wir aktivieren zuerst Ihr Abo: Sie bezahlen erst, wenn Ihr Zugang aktiv ist.' },
+        { p: 'Sie bestellen über ein kurzes Formular, und ein Mitglied unseres Teams kümmert sich persönlich per WhatsApp um alles Weitere. Sie bezahlen zuerst mit der gewählten Methode, dann aktivieren wir Ihren Zugang, sobald Ihre Zahlung bestätigt ist.' },
         { steps: ORDER_STEPS },
         { p: `Noch unsicher? Fordern Sie zuerst einen kostenlosen ${TRIAL_ADJ}-Testzugang an: Sie zahlen nichts und müssen nichts kündigen.` },
       ],
@@ -98,7 +98,7 @@ const ABOUT: InfoPage = {
       id: 'commitments', icon: 'shield', title: 'Unsere Versprechen',
       body: [
         { list: [
-          'Klare Preise: Der Preis wird auf unserer Website angezeigt, bevor Sie bestellen, und Sie bezahlen erst nach der Aktivierung Ihres Abos.',
+          'Klare Preise: Der Preis wird auf unserer Website angezeigt, bevor Sie bestellen, und Ihr Abo wird aktiviert, sobald Ihre Zahlung bestätigt ist.',
           'Keine automatische Verlängerung: Sie entscheiden, ob Sie verlängern.',
           '7-Tage-Geld-zurück-Garantie ab Aktivierung; Kunden in der EU und im Vereinigten Königreich behalten zusätzlich ihr 14-tägiges Widerrufsrecht.',
           'Ihre Daten werden nur zur Bearbeitung Ihrer Anfrage und Ihres Abos verwendet. Wir verkaufen sie nie.',
@@ -117,7 +117,7 @@ const ABOUT: InfoPage = {
     {
       id: 'payment', icon: 'card', title: 'Aktivierung, Zahlung und Bestätigung',
       body: [
-        { p: `Auf dieser Website wird nichts abgebucht. Wir aktivieren zuerst Ihr Abo – in der Regel ${F.usualActivation} – und Sie bezahlen, sobald Ihr Zugang aktiv ist, mit einer dieser Methoden:` },
+        { p: `Auf dieser Website wird nichts abgebucht. Sie bezahlen zuerst mit einer dieser Methoden; sobald Ihre Zahlung bestätigt ist, aktivieren wir Ihr Abo – in der Regel ${F.usualActivation}:` },
         { chips: [...F.paymentMethods], label: 'Zahlungsmethoden' },
         { note: 'Jede Zahlung wird manuell mit unserem Team per WhatsApp abgewickelt – keine wird automatisch auf dieser Website abgebucht. Unser Team sagt Ihnen, welche Methoden für Ihre Bestellung verfügbar sind.' },
         { p: CONFIRMATION_EMAIL },
@@ -135,7 +135,7 @@ const ABOUT: InfoPage = {
         { p: 'Die Tarife laufen jährlich (12, 24 oder 36 Monate); 1 Gerät ist inklusive, bis zu 4 sind möglich. Kostenlose Testzugänge sind in Kürze möglich: Dann können Sie den Dienst auf Ihrem eigenen Gerät ausprobieren, bevor Sie kaufen.' },
       ] },
       how: { body: [
-        { p: 'Sie bestellen über ein kurzes Formular, und ein Mitglied unseres Teams kümmert sich persönlich per WhatsApp um alles Weitere. Wir aktivieren zuerst Ihr Abo: Sie bezahlen erst, wenn Ihr Zugang aktiv ist.' },
+        { p: 'Sie bestellen über ein kurzes Formular, und ein Mitglied unseres Teams kümmert sich persönlich per WhatsApp um alles Weitere. Sie bezahlen zuerst mit der gewählten Methode, dann aktivieren wir Ihren Zugang, sobald Ihre Zahlung bestätigt ist.' },
         { steps: ORDER_STEPS },
         { p: `Kostenlose Testzugänge sind in Kürze möglich: Dann können Sie den Dienst ${TRIAL} lang testen, bevor Sie kaufen.` },
       ] },
@@ -167,21 +167,21 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'getting-started', name: 'Erste Schritte', icon: 'rocket',
     title: 'Erste Schritte mit SYGMA TV+',
     metaTitle: 'Erste Schritte mit SYGMA TV+',
-    description: 'So funktioniert SYGMA TV+, von der Tarifwahl bis zum Streamen: kostenloser Testzugang, Bestellformular, Kontakt und Aktivierung per WhatsApp, dann Zahlung.',
+    description: 'So funktioniert SYGMA TV+, von der Tarifwahl bis zum Streamen: kostenloser Testzugang, Bestellformular, Zahlungsanweisungen per WhatsApp, dann Aktivierung.',
     summary: 'Von der Tarifwahl bis zum ersten Stream.',
     intro: 'Der Einstieg gelingt in wenigen Schritten. Sie können mit einem kostenlosen Testzugang beginnen oder direkt bestellen.',
-    prelaunch: { description: 'So wird SYGMA TV+ funktionieren, sobald Bestellungen und Testzugänge möglich sind: Bestellformular, Kontakt und Aktivierung per WhatsApp, Zahlung.', intro: 'Online-Bestellungen und kostenlose Testzugänge sind in Kürze möglich. So wird der Einstieg ablaufen.' },
+    prelaunch: { description: 'So wird SYGMA TV+ funktionieren, sobald Bestellungen und Testzugänge möglich sind: Bestellformular, Zahlungsanweisungen per WhatsApp, Aktivierung.', intro: 'Online-Bestellungen und kostenlose Testzugänge sind in Kürze möglich. So wird der Einstieg ablaufen.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'Die Schritte', body: [{ steps: [
         { title: 'Tarif wählen', text: 'Wählen Sie im Bereich „Tarife“ Ihren Tarif, die Laufzeit (12, 24 oder 36 Monate) und die Anzahl der Geräte.' },
         { title: 'Testzugang oder Bestellung', text: 'Fordern Sie einen kostenlosen Testzugang an oder senden Sie Ihre Bestellung über das kurze Formular: E-Mail-Adresse, Land und WhatsApp-Nummer.' },
         { title: 'Wir kontaktieren Sie per WhatsApp', text: 'Unser Team kontaktiert Sie per WhatsApp, sendet Ihnen Ihre Zugangsdaten und sagt Ihnen, welche App Sie installieren sollen.' },
-        { title: 'Erst Aktivierung, dann Zahlung', text: `Bei einer Bestellung aktivieren wir zuerst Ihr Abo – in der Regel ${F.usualActivation}. Sie bezahlen, sobald Ihr Zugang aktiv ist.` },
+        { title: 'Erst Zahlung, dann Aktivierung', text: `Bei einer Bestellung bezahlen Sie zuerst mit der gewählten Methode. Sobald Ihre Zahlung bestätigt ist, aktivieren wir Ihr Abo – in der Regel ${F.usualActivation}.` },
         { title: 'Loslegen', text: 'Installieren Sie die App, geben Sie Ihre Zugangsdaten ein und starten Sie die Wiedergabe.' },
       ] }] },
       { id: 'good-to-know', icon: 'info', title: 'Gut zu wissen', body: [{ list: [
         'Auf dieser Website wird nichts abgebucht.',
-        'Sie bezahlen nach der Aktivierung Ihres Abos mit einer Zahlungsmethode, die unser Team Ihnen anbietet.',
+        'Sie bezahlen vor der Aktivierung mit der Methode, die Sie im Bestellformular wählen; unser Team sendet Ihnen die Anweisungen per WhatsApp.',
         'Ein kostenloser Testzugang pro Kunde.',
         'Jeder Tarif enthält 1 Gerät; Sie können weitere hinzufügen, insgesamt bis zu 4.',
         'Tarife verlängern sich nie automatisch.',
@@ -238,10 +238,10 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'ordering-payment', name: 'Bestellung und Zahlung', icon: 'card',
     title: 'Bestellung und Zahlung',
     metaTitle: 'Bestellung und Zahlung: So funktioniert es',
-    description: 'So bestellen Sie SYGMA TV+: Formular senden, unser Team kontaktiert Sie per WhatsApp und aktiviert Ihren Zugang, dann zahlen Sie. Zahlungsmethoden erklärt.',
-    summary: 'Bestellformular, Aktivierung, dann Zahlung.',
-    intro: 'Sie bestellen über ein kurzes Formular. Unser Team kontaktiert Sie per WhatsApp und aktiviert Ihren Zugang, und Sie bezahlen nach der Aktivierung. Auf dieser Website wird nichts abgebucht.',
-    prelaunch: { description: 'Online-Bestellungen sind in Kürze möglich. So wird die Bestellung ablaufen: Bestellformular, Kontakt und Aktivierung per WhatsApp, dann Zahlung.', sections: { order: { title: 'So wird die Bestellung ablaufen', body: [
+    description: 'So bestellen Sie SYGMA TV+: Formular senden, mit den Anweisungen per WhatsApp bezahlen, dann aktivieren wir Ihren Zugang. Zahlungsmethoden erklärt.',
+    summary: 'Bestellformular, Zahlung, dann Aktivierung.',
+    intro: 'Sie bestellen über ein kurzes Formular. Unser Team sendet Ihnen die Zahlungsanweisungen per WhatsApp und aktiviert Ihren Zugang, sobald Ihre Zahlung bestätigt ist. Auf dieser Website wird nichts abgebucht.',
+    prelaunch: { description: 'Online-Bestellungen sind in Kürze möglich. So wird die Bestellung ablaufen: Bestellformular, Zahlungsanweisungen per WhatsApp, dann Aktivierung.', sections: { order: { title: 'So wird die Bestellung ablaufen', body: [
       { p: 'Online-Bestellungen sind in Kürze möglich. Tarife, Laufzeiten und Preise können Sie schon jetzt im Bereich „Tarife“ vergleichen.' },
       { steps: ORDER_STEPS },
     ] } } },
@@ -251,11 +251,11 @@ const HELP_TOPICS: InfoPage[] = [
         { steps: ORDER_STEPS },
       ] },
       { id: 'pay', icon: 'card', title: 'Wann und wie bezahle ich?', body: [
-        { p: 'Sie bezahlen, nachdem Ihr Zugang aktiviert wurde – nie auf dieser Website. Hier werden weder eine Zahlung noch Kartendaten verlangt: Unser Team sendet Ihnen die Zahlungsmethoden per WhatsApp. Akzeptierte Zahlungsmethoden:' },
+        { p: 'Sie bezahlen vor der Aktivierung – nie auf dieser Website. Hier werden weder eine Zahlung noch Kartendaten verlangt: Sie wählen im Bestellformular eine Methode, und unser Team sendet Ihnen die Anweisungen per WhatsApp (bei Karte: einen Zahlungslink). Akzeptierte Zahlungsmethoden:' },
         { chips: [...F.paymentMethods], label: 'Zahlungsmethoden' },
         { note: 'Alle Zahlungen werden manuell mit unserem Team abgewickelt; keine wird automatisch auf dieser Website abgebucht. Unser Team sagt Ihnen, welche Methoden für Ihre Bestellung verfügbar sind.' },
       ] },
-      { id: 'activation', icon: 'clock', title: 'Wie lange dauert die Aktivierung?', body: [{ p: `Unser Team aktiviert Ihren Zugang in der Regel ${F.usualActivation} – ein üblicher Wert, keine Garantie. Sie bezahlen, sobald Ihr Zugang aktiv ist.` }] },
+      { id: 'activation', icon: 'clock', title: 'Wie lange dauert die Aktivierung?', body: [{ p: `Sobald Ihre Zahlung bestätigt ist, aktiviert unser Team Ihren Zugang in der Regel ${F.usualActivation} – ein üblicher Wert, keine Garantie.` }] },
       { id: 'emails', icon: 'mail', title: 'Welche E-Mails erhalte ich?', body: [{ list: [
         'Direkt nach dem Absenden des Formulars: eine Eingangsbestätigung per E-Mail.',
         CONFIRMATION_EMAIL,
@@ -344,7 +344,7 @@ const INFO_UI: InfoUi = {
     { k: 'Automatischer Assistent', v: F.supportHours, small: 'Team-Hilfe per E-Mail und WhatsApp' },
     { k: 'Übliche Antwortzeit', v: 'Unter einer Stunde', small: 'Üblicher Wert, keine Garantie' },
     { k: 'Sprachen', v: String(F.languages.length), small: F.languages.join(' · ') },
-    { k: 'Aktivierung', v: 'Meist < 1 Stunde', small: 'Vor der Zahlung, nach Bestätigung Ihrer Bestellung' },
+    { k: 'Aktivierung', v: 'Meist < 1 Stunde', small: 'Nach Bestätigung Ihrer Zahlung' },
   ],
   aboutFacts: [
     { k: 'Gegründet', v: F.established, small: F.basedIn },

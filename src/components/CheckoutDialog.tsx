@@ -1,9 +1,10 @@
 'use client';
 
-import { ArrowLeft, ArrowRight, Check, CircleCheck, Gift, Mail, MapPin, Monitor, Phone, ShieldCheck, Zap, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CircleCheck, CreditCard, Gift, Mail, MapPin, Monitor, Phone, ShieldCheck, Zap, X } from 'lucide-react';
 import { toE164 } from '@/lib/phone';
 import { track } from '@/lib/analytics';
 import { siteConfig } from '@/config/site';
+import { authorizedPaymentMethods, type PaymentMethod } from '@/config/payments';
 import { Brand } from './Brand';
 import { PrelaunchNotice } from './PrelaunchNotice';
 
@@ -60,13 +61,16 @@ export function CheckoutDialog({
   const [quoteState, setQuoteState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
   const [email, setEmail] = useState('');
   const [device, setDevice] = useState<DeviceChoice>('smart_tv');
+  // Only the methods authorized for this business are offered (siteConfig.paymentMethods). No payment data is collected.
+  const methods = authorizedPaymentMethods();
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | ''>(methods.length === 1 ? methods[0]! : '');
   const [country, setCountry] = useState('');
   // WhatsApp number: calling code follows the chosen country until the visitor picks another one.
   const [dialCountry, setDialCountry] = useState('');
   const [phoneNational, setPhoneNational] = useState('');
   const [consent, setConsent] = useState(false);
   const [marketing, setMarketing] = useState(false);
-  const [fieldError, setFieldError] = useState<{ email?: string; region?: string; phone?: string; consent?: string }>({});
+  const [fieldError, setFieldError] = useState<{ email?: string; region?: string; phone?: string; payment?: string; consent?: string }>({});
   const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'error'>('idle');
   const [submitError, setSubmitError] = useState('');
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -139,6 +143,7 @@ export function CheckoutDialog({
           streams: selection.streams,
           device: DEVICE_DETAILS[device],
           deviceDetail: device,
+          paymentMethod,
           consent: true,
           marketing,
         }),
@@ -157,7 +162,7 @@ export function CheckoutDialog({
         return;
       }
       setSubmitState('error');
-      setSubmitError(res.status === 429 ? c.errors.rateLimited : res.status === 503 ? c.errors.unavailable : c.errors.generic);
+      setSubmitError(res.status === 429 ? c.errors.rateLimited : res.status === 503 || res.status === 403 ? c.errors.unavailable : c.errors.generic);
     } catch {
       setSubmitState('error');
       setSubmitError(c.errors.generic);
@@ -165,10 +170,11 @@ export function CheckoutDialog({
   }
 
   async function review() {
-    const errors: { email?: string; region?: string; phone?: string; consent?: string } = {};
+    const errors: { email?: string; region?: string; phone?: string; payment?: string; consent?: string } = {};
     if (!EMAIL_RE.test(email.trim())) errors.email = c.errors.email;
     if (!country) errors.region = c.errors.region;
     if (!phoneE164) errors.phone = c.errors.phone;
+    if (!paymentMethod) errors.payment = c.errors.payment;
     if (!consent) errors.consent = c.errors.consent;
     setFieldError(errors);
     if (Object.keys(errors).length) {
@@ -371,6 +377,26 @@ export function CheckoutDialog({
                 </select>
               </div>
             </div>
+            <div className="field">
+              <label htmlFor="prereg-payment">{c.paymentLabel} <span className="req" aria-hidden="true">*</span></label>
+              <div className="input-icon">
+                <CreditCard size={20} strokeWidth={1.75} aria-hidden="true" />
+                <select
+                  className="input"
+                  id="prereg-payment"
+                  required
+                  value={paymentMethod}
+                  onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
+                  aria-invalid={fieldError.payment ? true : undefined}
+                  aria-describedby={fieldError.payment ? 'prereg-payment-err' : 'prereg-payment-hint'}
+                  data-testid="payment-method"
+                >
+                  <option value="" disabled>{c.paymentPlaceholder}</option>
+                  {methods.map((m) => <option key={m} value={m}>{c.paymentOptions[m]}</option>)}
+                </select>
+              </div>
+              {fieldError.payment ? <span id="prereg-payment-err" className="error">{fieldError.payment}</span> : <span id="prereg-payment-hint" className="hint">{c.paymentHint}</span>}
+            </div>
             <label className="consent neon-check" htmlFor="prereg-consent">
               <input
                 id="prereg-consent"
@@ -411,6 +437,7 @@ export function CheckoutDialog({
             <div className="orderline"><span>{c.region}</span><b data-testid="review-region">{regionLabel}</b></div>
             <div className="orderline"><span>{c.whatsapp}</span><b data-testid="review-phone">{phoneE164}</b></div>
             <div className="orderline"><span>{c.plan}</span><b data-testid="review-plan">{planLabel}</b></div>
+            {paymentMethod && <div className="orderline"><span>{c.payment}</span><b data-testid="review-payment">{c.paymentOptions[paymentMethod]}</b></div>}
             <div className="orderline"><span>{c.subtotal}</span><b data-testid="review-price">{subtotal}</b></div>
             {/* No tax amount is computed (owner decision B2): a neutral label, never « $0.00 ». */}
             <div className="orderline"><span>{c.taxes}</span><b data-testid="review-taxes">{c.taxesValue}</b></div>

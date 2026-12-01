@@ -15,9 +15,11 @@ export interface InvoiceData {
   number: string;
   /** ISO date-time of issue. */
   issuedAt: string;
-  /** Plan price; absent when the request has no plan (e.g. a converted trial). */
+  /** Plan price, or the amount actually received when `amountIsPaid`; absent when unknown. */
   amountMinor?: number | null;
   currency?: string | null;
+  /** True when the amount comes from the payment confirmed by an administrator (manual payment record, C3). */
+  amountIsPaid?: boolean;
 }
 
 export interface EmailData {
@@ -97,6 +99,8 @@ function esc(s: string): string {
 }
 
 function money(minor: number, currency: string): string {
+  // ISO 4217 codes are formatted as currency; others (e.g. USDT) as a plain amount followed by the code.
+  if (!/^[A-Z]{3}$/.test(currency)) return `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(minor / 100)} ${currency}`;
   return `${new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(minor / 100)} ${currency}`;
 }
 
@@ -377,8 +381,8 @@ function buildMail(kind: EmailKind, d: EmailData): Mail {
   const inv = d.invoice;
   const details: [string, string][] = [
     ...(inv ? [['Order Number', inv.number] as [string, string]] : []),
-    // The amount is the plan's list price as recorded for the order, not a payment record (C3): « Plan price ».
-    ...orderRows(d, inv?.amountMinor && inv.currency ? ['Plan price', money(inv.amountMinor, inv.currency)] : null),
+    // « Amount paid » only from the payment record confirmed by an administrator (C3); otherwise the list price.
+    ...orderRows(d, inv?.amountMinor && inv.currency ? [inv.amountIsPaid ? 'Amount paid' : 'Plan price', money(inv.amountMinor, inv.currency)] : null),
     ['Payment Status', 'Paid'],
     ['Subscription Status', 'Active'],
   ];

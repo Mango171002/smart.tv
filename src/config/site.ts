@@ -36,12 +36,17 @@ export const siteConfig = {
   },
   supportHours: null as string | null,
   /** Operator shown in the Legal notice / Privacy policy (company only — never a personal name). */
-  /** Owner, 16/11/2026. */
-  legalEntity: 'Sygma TV LLC' as string | null,
-  legalAddress: '1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States' as string | null,
+  /** Owner decision 01/12/2026: the legal seller is Mushtarik LLC, New Mexico, United States. */
+  legalEntity: 'Mushtarik LLC' as string | null,
+  /**
+   * Registered address and EIN of Mushtarik LLC: to be provided by the owner — never invent. The address and EIN
+   * given on 16/11/2026 belonged to « Sygma TV LLC » and are not reused for another company. While null the
+   * launch gate keeps `legal_entity_missing` and nothing is rendered.
+   */
+  legalAddress: null as string | null,
   legalCountry: 'United States (New Mexico)' as string | null,
-  /** U.S. Employer Identification Number (federal tax ID), owner 16/11/2026. */
-  companyNumber: '98-1836592' as string | null,
+  /** U.S. Employer Identification Number (federal tax ID) of the seller. To be provided by the owner — never invent. */
+  companyNumber: null as string | null,
   /**
    * Seller identity elements (C5, L-07) — to be provided by the owner/counsel — never invent.
    * While null nothing is rendered anywhere (legal pages, e-mails).
@@ -61,11 +66,19 @@ export const siteConfig = {
   /** Technically verified device/app list. None yet: categories are illustrative. */
   supportedDevices: null as null,
   taxRules: null as null,
+  /**
+   * Manual payment methods AUTHORIZED for this business (subset of PAYMENT_METHODS in src/config/payments.ts:
+   * binance_usdt, paypal, card, bank_transfer). Empty until the owner documents that each method may be used for
+   * this activity (account terms of Binance, PayPal, the card-payment-link provider and the bank). While empty the
+   * order form offers no method and the launch gate keeps `payment_methods_not_authorized`.
+   */
   paymentMethods: [] as string[],
-  paymentProvider: null as string | null,
+  /** Owner decision 01/12/2026: 100 % manual payment (instructions or a secure link sent on WhatsApp). No provider API. */
+  paymentProvider: 'manual' as string | null,
   /** Owner decision 16/11/2026: full refund within 7 days of activation (see /legal/refunds). */
   refundPolicy: 'satisfied-or-refunded-7-days' as string | null,
-  activationProvider: null as string | null,
+  /** Owner decision 01/12/2026: 100 % manual activation through the reseller panel. No activation API. */
+  activationProvider: 'manual-reseller-panel' as string | null,
   /** Must stay false until launch: every page is served with noindex,nofollow. */
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true',
   /** Version of the consent text shown next to the contact forms. */

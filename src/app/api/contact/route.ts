@@ -1,5 +1,7 @@
 import { after, NextResponse } from 'next/server';
 import { siteConfig } from '@/config/site';
+import { getLaunchBlockers } from '@/config/launch-gate';
+import { authorizedPaymentMethods } from '@/config/payments';
 import { checkSameOrigin, clientIp, jsonError, readJson } from '@/lib/http';
 import { isContactFormEnabled } from '@/lib/features';
 import { createRateLimiter } from '@/lib/rate-limit';
@@ -41,6 +43,13 @@ export async function POST(req: Request) {
   if (input.kind !== 'support' && !isOrderTerritoryAllowed(siteConfig.licensedTerritories, input.country, req.headers.get('cf-ipcountry'))) {
     return jsonError(403, 'territory_not_licensed');
   }
+  // Orders are sales: refused while any launch blocker remains (rights, seller identity, authorized payment methods,
+  // tax rules, SALES_ENABLED) and for a payment method that is not authorized for this business.
+  if (input.kind === 'launch_waitlist') {
+    const blockers = getLaunchBlockers();
+    if (blockers.length > 0) return jsonError(403, 'sales_disabled');
+    if (!authorizedPaymentMethods().includes(input.paymentMethod)) return jsonError(403, 'payment_method_unavailable');
+  }
 
   const supabase = getPublicSupabase();
   if (!supabase) return jsonError(503, 'contact_unavailable');
@@ -61,6 +70,7 @@ export async function POST(req: Request) {
     // The category always follows the precise device when one is given.
     preferred_device: input.kind === 'launch_waitlist' ? (input.deviceDetail ? DEVICE_DETAILS[input.deviceDetail] : (input.device ?? null)) : null,
     device_detail: input.kind === 'launch_waitlist' ? (input.deviceDetail ?? null) : null,
+    payment_method: input.kind === 'launch_waitlist' ? input.paymentMethod : null,
     marketing_opt_in: input.marketing === true,
     consent_given: true,
     consent_text_version: siteConfig.consentTextVersion,
@@ -75,6 +85,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
     if (error.code === 'PT429') return jsonError(429, 'rate_limited');
+    // One free trial per customer (same e-mail or WhatsApp number), enforced by the database.
+    if (error.code === 'PT409') return jsonError(409, 'trial_already_used');
     console.error('[contact] insert failed', error.code);
     return jsonError(502, 'storage_failed');
   }

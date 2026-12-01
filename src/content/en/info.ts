@@ -33,10 +33,10 @@ export const OWNER_FACTS = {
   basedIn: 'United States',
   supportHours: '24/7',
   usualReply: 'under an hour',
-  usualActivation: 'within an hour after your order is confirmed on WhatsApp',
+  usualActivation: 'within an hour',
   languages: ['English', 'French', 'Arabic', 'German', 'Spanish', 'Italian'],
   /** Arranged by our team on WhatsApp once the subscription is active — none of them is charged on this website. */
-  paymentMethods: ['Visa / Mastercard card', 'PayPal', 'Cryptocurrency (USDT via Binance)', 'Bank transfer', 'Western Union', 'MoneyGram'],
+  paymentMethods: ['Visa / Mastercard card', 'PayPal', 'Cryptocurrency (USDT via Binance)', 'Bank transfer'],
 } as const;
 
 /** Extra content blocks of the About / Help pages (rendered by InfoContent). */
@@ -83,13 +83,13 @@ const F = OWNER_FACTS;
 /** The six steps of an order, in the real order: activation first, payment after, then the confirmation email. */
 const ORDER_STEPS = [
   { title: 'Choose your plan', text: 'Pick your plan, its duration and the number of devices on our website. The price is shown straight away.' },
-  { title: 'Send your order', text: 'Fill in the short order form: your email, country and WhatsApp number. Nothing is charged on this website. You receive an email confirming that we received your order.' },
-  { title: 'We contact you on WhatsApp', text: 'A member of our team contacts you on WhatsApp to confirm your order.' },
-  { title: 'We activate your subscription', text: `We send you your access details and setup instructions on WhatsApp. Activation usually takes place ${F.usualActivation}.` },
-  { title: 'You pay', text: 'Once your access is active, you pay with one of the payment methods our team offers you.' },
-  { title: 'Payment confirmed', text: 'When we have received and confirmed your payment, you receive an email confirming that your subscription is active, with your order number.' },
+  { title: 'Send your order', text: 'Fill in the short order form: your email, country, WhatsApp number and preferred payment method. Nothing is charged on this website. You receive an email confirming that we received your order.' },
+  { title: 'We contact you on WhatsApp', text: 'A member of our team contacts you on WhatsApp to confirm your order and sends you the payment instructions for the method you chose.' },
+  { title: 'You pay', text: 'You pay by following these instructions (for a card: a payment link). Never send card numbers, security codes or bank passwords in a message.' },
+  { title: 'Payment confirmed', text: 'Our team checks that your payment has been received and confirms it.' },
+  { title: 'We activate your subscription', text: `We send you your access details and setup instructions on WhatsApp, usually ${F.usualActivation} after your payment is confirmed. You receive an email confirming that your subscription is active, with your order number.` },
 ];
-const CONFIRMATION_EMAIL = 'When we have received and confirmed your payment, you receive an email confirming that your subscription is active, with your order number and your subscription details.';
+const CONFIRMATION_EMAIL = 'When your payment has been confirmed and your access activated, you receive an email confirming that your subscription is active, with your order number and your subscription details.';
 const LANGS = `${F.languages.slice(0, -1).join(', ')} or ${F.languages[F.languages.length - 1]}`;
 
 // ---------------------------------------------------------------- About us
@@ -108,7 +108,7 @@ export const ABOUT: InfoPage = {
   name: 'About us',
   title: 'About SYGMA TV+',
   metaTitle: 'About us: company, support and commitments',
-  description: 'SYGMA TV+ is a digital-entertainment brand of Sygma TV LLC, established in the United States in 2026. How it works, our commitments and support.',
+  description: 'SYGMA TV+ is a digital-entertainment brand of Mushtarik LLC, established in the United States in 2026. How it works, our commitments and support.',
   intro: `SYGMA TV+ is an international digital-entertainment brand, established in the ${F.basedIn} in ${F.established}. We offer streaming subscriptions for your TV, mobile and computer, with an automated assistant available ${F.supportHours} and human support when needed.`,
   icon: 'info',
   sections: [
@@ -136,7 +136,7 @@ export const ABOUT: InfoPage = {
     {
       id: 'how', icon: 'rocket', title: 'How the service works',
       body: [
-        { p: 'You order with a short form and a real person from our team takes it from there on WhatsApp. We activate your subscription first: you pay only once your access is active.' },
+        { p: 'You order with a short form and a real person from our team takes it from there on WhatsApp. You pay first with the method you chose, then we activate your access once your payment is confirmed.' },
         { steps: ORDER_STEPS },
         { p: `Not sure yet? Ask for a free ${TRIAL_ADJ} trial first: nothing to pay and nothing to cancel.` },
       ],
@@ -145,7 +145,7 @@ export const ABOUT: InfoPage = {
       id: 'commitments', icon: 'shield', title: 'Our commitments',
       body: [
         { list: [
-          'Clear prices: the price is shown on our website before you order, and you pay only after your subscription is activated.',
+          'Clear prices: the price is shown on our website before you order, and you pay before your subscription is activated, never on this website.',
           'No automatic renewal: you decide whether to renew.',
           '7-day money-back guarantee after activation; EU and UK customers also keep their 14-day withdrawal right.',
           'Your data is used only to handle your request and your subscription. We never sell it.',
@@ -164,7 +164,7 @@ export const ABOUT: InfoPage = {
     {
       id: 'payment', icon: 'card', title: 'Activation, payment and confirmation',
       body: [
-        { p: `Nothing is charged on this website. We activate your subscription first — usually ${F.usualActivation} — and you pay once your access is active, using one of these methods:` },
+        { p: `Nothing is charged on this website. You pay first, using one of these methods; once your payment is confirmed, we activate your subscription — usually ${F.usualActivation}:` },
         { chips: [...F.paymentMethods], label: 'Payment methods' },
         { note: 'Every payment is arranged manually with our team on WhatsApp — none is charged automatically on this website. Our team tells you which methods are available for your order.' },
         { p: CONFIRMATION_EMAIL },
@@ -182,7 +182,7 @@ export const ABOUT: InfoPage = {
         { p: 'Plans are yearly (12, 24 or 36 months), for 1 device included and up to 4. Free trials are opening soon: you will be able to test the service on your own device before you buy.' },
       ] },
       how: { body: [
-        { p: 'You order with a short form and a real person from our team takes it from there on WhatsApp. We activate your subscription first: you pay only once your access is active.' },
+        { p: 'You order with a short form and a real person from our team takes it from there on WhatsApp. You pay first with the method you chose, then we activate your access once your payment is confirmed.' },
         { steps: ORDER_STEPS },
         { p: `Free trials are opening soon: you will be able to test the service for ${TRIAL} before you buy.` },
       ] },
@@ -215,21 +215,21 @@ export const HELP_TOPICS: InfoPage[] = [
     slug: 'getting-started', name: 'Getting started', icon: 'rocket',
     title: 'Getting started with SYGMA TV+',
     metaTitle: 'Getting started with SYGMA TV+',
-    description: 'How SYGMA TV+ works, from choosing a plan to watching: free trial, order form, contact and activation on WhatsApp, then payment.',
+    description: 'How SYGMA TV+ works, from choosing a plan to watching: free trial, order form, payment instructions on WhatsApp, then activation.',
     summary: 'From choosing a plan to your first stream.',
     intro: 'Getting started takes a few steps. You can begin with a free trial or order directly.',
-    prelaunch: { description: 'How SYGMA TV+ will work once orders and free trials open, from choosing a plan to watching: order form, contact and activation on WhatsApp, then payment.', intro: 'Online orders and free trials are opening soon. Here is how getting started will work.' },
+    prelaunch: { description: 'How SYGMA TV+ will work once orders and free trials open, from choosing a plan to watching: order form, payment instructions on WhatsApp, then activation.', intro: 'Online orders and free trials are opening soon. Here is how getting started will work.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'The steps', body: [{ steps: [
         { title: 'Choose your plan', text: 'In the Plans section, choose the plan, the duration (12, 24 or 36 months) and the number of devices.' },
         { title: 'Trial or order', text: 'Request a free trial, or send your order with the short form: your email address, your country and your WhatsApp number.' },
         { title: 'We contact you on WhatsApp', text: 'Our team contacts you on WhatsApp, sends your login details and tells you which app to install.' },
-        { title: 'Activation, then payment', text: `For an order, we activate your subscription first — usually ${F.usualActivation}. You pay once your access is active.` },
+        { title: 'Payment, then activation', text: `For an order, you pay first with the method you chose. Once your payment is confirmed, we activate your subscription — usually ${F.usualActivation}.` },
         { title: 'Start watching', text: 'Install the app, enter your login details and start a stream.' },
       ] }] },
       { id: 'good-to-know', icon: 'info', title: 'Good to know', body: [{ list: [
         'Nothing is charged on this website.',
-        'You pay after your subscription is activated, with a payment method offered by our team.',
+        'You pay before activation, with the method you choose on the order form; our team sends the instructions on WhatsApp.',
         'One free trial per customer.',
         'Every plan includes 1 device; you can add devices, up to 4.',
         'Plans never renew automatically.',
@@ -286,10 +286,10 @@ export const HELP_TOPICS: InfoPage[] = [
     slug: 'ordering-payment', name: 'Ordering and payment', icon: 'card',
     title: 'Ordering and payment',
     metaTitle: 'Ordering and payment: how it works',
-    description: 'How to order SYGMA TV+: send the order form, our team contacts you on WhatsApp and activates your access, then you pay. Payment methods explained.',
-    summary: 'Order form, activation, then payment.',
-    intro: 'You order with a short form. Our team contacts you on WhatsApp and activates your access, and you pay after activation. Nothing is charged on this website.',
-    prelaunch: { description: 'Online orders are opening soon. How ordering SYGMA TV+ will work: order form, contact and activation on WhatsApp, then payment. Payment methods explained.', sections: { order: { title: 'How ordering will work', body: [
+    description: 'How to order SYGMA TV+: send the order form, pay with the instructions sent on WhatsApp, then we activate your access. Payment methods explained.',
+    summary: 'Order form, payment, then activation.',
+    intro: 'You order with a short form. Our team sends you the payment instructions on WhatsApp and activates your access once your payment is confirmed. Nothing is charged on this website.',
+    prelaunch: { description: 'Online orders are opening soon. How ordering SYGMA TV+ will work: order form, payment instructions on WhatsApp, then activation. Payment methods explained.', sections: { order: { title: 'How ordering will work', body: [
       { p: 'Online orders are opening soon. You can already compare plans, durations and prices in the Plans section.' },
       { steps: ORDER_STEPS },
     ] } } },
@@ -299,11 +299,11 @@ export const HELP_TOPICS: InfoPage[] = [
         { steps: ORDER_STEPS },
       ] },
       { id: 'pay', icon: 'card', title: 'When and how do I pay?', body: [
-        { p: 'You pay after your access has been activated — never on this website. No payment and no card details are requested here: our team sends you the payment options on WhatsApp. Accepted methods:' },
+        { p: 'You pay before activation — never on this website. No payment and no card details are requested here: you choose a method on the order form and our team sends you the instructions on WhatsApp (for a card: a payment link). Accepted methods:' },
         { chips: [...F.paymentMethods], label: 'Payment methods' },
         { note: 'All payments are arranged manually with our team; none is charged automatically on this website. Our team tells you which methods are available for your order.' },
       ] },
-      { id: 'activation', icon: 'clock', title: 'How long does activation take?', body: [{ p: `Our team usually activates your access ${F.usualActivation} — a usual time, not a guarantee. You pay once your access is active.` }] },
+      { id: 'activation', icon: 'clock', title: 'How long does activation take?', body: [{ p: `Our team usually activates your access ${F.usualActivation} after your payment is confirmed — a usual time, not a guarantee.` }] },
       { id: 'emails', icon: 'mail', title: 'Which emails will I receive?', body: [{ list: [
         'Right after you send the form: an email confirming that we received your order.',
         CONFIRMATION_EMAIL,
@@ -422,7 +422,7 @@ export const INFO_UI: InfoUi = {
     { k: 'Automated assistant', v: F.supportHours, small: 'Human help by email and WhatsApp' },
     { k: 'Usual reply time', v: 'Under an hour', small: 'Usual time, not a guarantee' },
     { k: 'Languages', v: String(F.languages.length), small: F.languages.join(' · ') },
-    { k: 'Activation', v: 'Usually < 1 hour', small: 'Before payment, after your order is confirmed' },
+    { k: 'Activation', v: 'Usually < 1 hour', small: 'After your payment is confirmed' },
   ],
   aboutFacts: [
     { k: 'Established', v: F.established, small: F.basedIn },

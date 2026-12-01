@@ -1,8 +1,9 @@
 import { siteConfig, type SiteConfig } from './site';
 
 /**
- * Launch gate: real sales can only be enabled when EVERY blocker is resolved AND
- * the operator explicitly sets SALES_ENABLED=true. The database enforces the same
+ * Launch gate: real sales (orders on the website, then manual payment and activation) can only be enabled when
+ * EVERY blocker is resolved AND the operator explicitly sets SALES_ENABLED=true. POST /api/contact refuses orders
+ * while it is closed; free trials are refused outside licensed territories. The database enforces the same
  * rule independently (markets.licensed / sales_enabled, prices.status = 'approved').
  */
 export type LaunchBlocker =
@@ -12,6 +13,7 @@ export type LaunchBlocker =
   | 'legal_entity_missing'
   | 'support_contact_missing'
   | 'payment_provider_missing'
+  | 'payment_methods_not_authorized'
   | 'refund_policy_missing'
   | 'activation_provider_missing'
   | 'tax_rules_missing'
@@ -27,6 +29,7 @@ export function getLaunchBlockers(
     | 'legalAddress'
     | 'supportEmail'
     | 'paymentProvider'
+    | 'paymentMethods'
     | 'refundPolicy'
     | 'activationProvider'
     | 'taxRules'
@@ -40,6 +43,7 @@ export function getLaunchBlockers(
   if (!config.legalEntity || !config.legalAddress) blockers.push('legal_entity_missing');
   if (!config.supportEmail) blockers.push('support_contact_missing');
   if (!config.paymentProvider) blockers.push('payment_provider_missing');
+  if (config.paymentMethods.length === 0) blockers.push('payment_methods_not_authorized');
   if (!config.refundPolicy) blockers.push('refund_policy_missing');
   if (!config.activationProvider) blockers.push('activation_provider_missing');
   if (!config.taxRules) blockers.push('tax_rules_missing');

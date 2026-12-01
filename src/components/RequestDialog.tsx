@@ -148,7 +148,7 @@ export function RequestDialog({
         return;
       }
       setState('error');
-      setServerError(res.status === 429 ? r.errors.rateLimited : r.errors.generic);
+      setServerError(res.status === 429 ? r.errors.rateLimited : res.status === 409 ? r.errors.trialUsed : r.errors.generic);
     } catch {
       setState('error');
       setServerError(r.errors.generic);

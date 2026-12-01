@@ -63,7 +63,7 @@ test.describe('claims (D6, D8)', () => {
       await expect(page.locator('footer')).not.toContainText(PHONE);
       await expect(page.locator('footer a[href^="tel:"]')).toHaveCount(0);
       // S13-004: the publisher, in visible text on every page.
-      await expect(page.locator('footer .footer-entity')).toHaveText(d.footer.entity.replace('{entity}', 'Sygma TV LLC'));
+      await expect(page.locator('footer .footer-entity')).toHaveText(d.footer.entity.replace('{entity}', 'Mushtarik LLC'));
     });
   }
 
@@ -87,7 +87,7 @@ test.describe('claims (D6, D8)', () => {
   test('the footer entity line is on the legal and Help pages too', async ({ page }) => {
     for (const path of ['/legal/terms', ...(CONTENT ? ['/help', '/about'] : [])]) {
       await page.goto(path);
-      await expect(page.locator('footer .footer-entity'), path).toHaveText(en.footer.entity.replace('{entity}', 'Sygma TV LLC'));
+      await expect(page.locator('footer .footer-entity'), path).toHaveText(en.footer.entity.replace('{entity}', 'Mushtarik LLC'));
     }
   });
 

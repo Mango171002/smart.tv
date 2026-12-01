@@ -217,5 +217,5 @@ describe.each(LANGS)('%s — footer legal entity line', (lang) => {
 it('the footer renders the entity line from the site configuration', () => {
   const src = readFileSync(join(__dirname, '../../src/components/Footer.tsx'), 'utf8');
   expect(src).toMatch(/f\.entity\.replace\('\{entity\}', siteConfig\.legalEntity\)/);
-  expect(siteConfig.legalEntity).toBe('Sygma TV LLC');
+  expect(siteConfig.legalEntity).toBe('Mushtarik LLC');
 });

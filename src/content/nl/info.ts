@@ -22,10 +22,10 @@ export const OWNER_FACTS = {
   basedIn: 'Verenigde Staten',
   supportHours: '24/7',
   usualReply: 'binnen een uur',
-  usualActivation: 'binnen een uur nadat je bestelling via WhatsApp is bevestigd',
+  usualActivation: 'binnen een uur',
   languages: ['Engels', 'Frans', 'Arabisch', 'Duits', 'Spaans', 'Italiaans'],
   /** Arranged by our team on WhatsApp once the subscription is active — none of them is charged on this website. */
-  paymentMethods: ['Kaart (Visa / Mastercard)', 'PayPal', 'Cryptovaluta (USDT via Binance)', 'Bankoverschrijving', 'Western Union', 'MoneyGram'],
+  paymentMethods: ['Kaart (Visa / Mastercard)', 'PayPal', 'Cryptovaluta (USDT via Binance)', 'Bankoverschrijving'],
 } as const;
 
 const F = OWNER_FACTS;
@@ -33,13 +33,13 @@ const F = OWNER_FACTS;
 /** The six steps of an order, in the real order: activation first, payment after, then the confirmation email. */
 const ORDER_STEPS = [
   { title: 'Kies je abonnement', text: 'Kies op onze website je abonnement, de looptijd en het aantal apparaten. Je ziet meteen de prijs.' },
-  { title: 'Verstuur je bestelling', text: 'Vul het korte bestelformulier in: je e-mailadres, je land en je WhatsApp-nummer. Op deze website wordt niets afgerekend. Je ontvangt een e-mail waarin we bevestigen dat we je bestelling hebben ontvangen.' },
-  { title: 'We nemen contact op via WhatsApp', text: 'Iemand van ons team neemt via WhatsApp contact met je op om je bestelling te bevestigen.' },
-  { title: 'We activeren je abonnement', text: `We sturen je je inloggegevens en de installatie-instructies via WhatsApp. De activering gebeurt meestal ${F.usualActivation}.` },
-  { title: 'Je betaalt', text: 'Zodra je toegang actief is, betaal je met een van de betaalmethoden die ons team je aanbiedt.' },
-  { title: 'Betaling bevestigd', text: 'Zodra we je betaling hebben ontvangen en bevestigd, krijg je een e-mail waarin we bevestigen dat je abonnement actief is, met je bestelnummer.' },
+  { title: 'Verstuur je bestelling', text: 'Vul het korte bestelformulier in: je e-mailadres, je land, je WhatsApp-nummer en je voorkeursbetaalmethode. Op deze website wordt niets afgerekend. Je ontvangt een e-mail waarin we bevestigen dat we je bestelling hebben ontvangen.' },
+  { title: 'We nemen contact op via WhatsApp', text: 'Iemand van ons team neemt via WhatsApp contact met je op om je bestelling te bevestigen en stuurt je de betaalinstructies voor de gekozen methode.' },
+  { title: 'Je betaalt', text: 'Je betaalt volgens die instructies (met een kaart: via een betaallink). Stuur nooit kaartnummers, beveiligingscodes of bankwachtwoorden in een bericht.' },
+  { title: 'Betaling bevestigd', text: 'Ons team controleert of je betaling is ontvangen en bevestigt die.' },
+  { title: 'We activeren je abonnement', text: `We sturen je je inloggegevens en de installatie-instructies via WhatsApp, meestal ${F.usualActivation}, nadat je betaling is bevestigd. Je krijgt een e-mail waarin we bevestigen dat je abonnement actief is, met je bestelnummer.` },
 ];
-const CONFIRMATION_EMAIL = 'Zodra we je betaling hebben ontvangen en bevestigd, krijg je een e-mail waarin we bevestigen dat je abonnement actief is, met je bestelnummer en de details van je abonnement.';
+const CONFIRMATION_EMAIL = 'Zodra je betaling is bevestigd en je toegang is geactiveerd, krijg je een e-mail waarin we bevestigen dat je abonnement actief is, met je bestelnummer en de details van je abonnement.';
 const LANGS = `${F.languages.slice(0, -1).join(', ')} of ${F.languages[F.languages.length - 1]}`;
 
 // ---------------------------------------------------------------- Over ons
@@ -58,7 +58,7 @@ const ABOUT: InfoPage = {
   name: 'Over ons',
   title: 'Over SYGMA TV+',
   metaTitle: 'Over ons: bedrijf, klantenservice en beloften',
-  description: 'SYGMA TV+ is een merk voor digitaal entertainment van Sygma TV LLC, opgericht in 2026 in de Verenigde Staten. Werkwijze, beloften en klantenservice.',
+  description: 'SYGMA TV+ is een merk voor digitaal entertainment van Mushtarik LLC, opgericht in 2026 in de Verenigde Staten. Werkwijze, beloften en klantenservice.',
   intro: `SYGMA TV+ is een internationaal merk voor digitaal entertainment, opgericht in ${F.established} in de ${F.basedIn}. We bieden streamingabonnementen voor je tv, mobiel en computer, met een automatische assistent die ${F.supportHours} beschikbaar is en hulp van een medewerker wanneer dat nodig is.`,
   icon: 'info',
   sections: [
@@ -86,7 +86,7 @@ const ABOUT: InfoPage = {
     {
       id: 'how', icon: 'rocket', title: 'Hoe de dienst werkt',
       body: [
-        { p: 'Je bestelt met een kort formulier en daarna neemt een echte medewerker van ons team het over via WhatsApp. We activeren eerst je abonnement: je betaalt pas als je toegang actief is.' },
+        { p: 'Je bestelt met een kort formulier en daarna neemt een echte medewerker van ons team het over via WhatsApp. Je betaalt eerst met de methode die je hebt gekozen, daarna activeren we je toegang zodra je betaling is bevestigd.' },
         { steps: ORDER_STEPS },
         { p: `Twijfel je nog? Vraag eerst een gratis proefperiode van ${TRIAL} aan: niets te betalen en niets op te zeggen.` },
       ],
@@ -95,7 +95,7 @@ const ABOUT: InfoPage = {
       id: 'commitments', icon: 'shield', title: 'Onze beloften',
       body: [
         { list: [
-          'Duidelijke prijzen: je ziet de prijs op onze website voordat je bestelt, en je betaalt pas nadat je abonnement is geactiveerd.',
+          'Duidelijke prijzen: je ziet de prijs op onze website voordat je bestelt, en we activeren je abonnement zodra je betaling is bevestigd.',
           'Geen automatische verlenging: jij beslist of je verlengt.',
           '7 dagen geld-terug-garantie na activering; klanten in de EU en het VK behouden daarnaast hun herroepingsrecht van 14 dagen.',
           'Je gegevens worden alleen gebruikt om je aanvraag en je abonnement af te handelen. We verkopen ze nooit.',
@@ -114,7 +114,7 @@ const ABOUT: InfoPage = {
     {
       id: 'payment', icon: 'card', title: 'Activering, betaling en bevestiging',
       body: [
-        { p: `Op deze website wordt niets afgerekend. We activeren eerst je abonnement — meestal ${F.usualActivation} — en je betaalt zodra je toegang actief is, met een van deze methoden:` },
+        { p: `Op deze website wordt niets afgerekend. Je betaalt eerst, met een van deze methoden; zodra je betaling is bevestigd, activeren we je abonnement — meestal ${F.usualActivation}:` },
         { chips: [...F.paymentMethods], label: 'Betaalmethoden' },
         { note: 'Elke betaling wordt handmatig met ons team via WhatsApp geregeld — er wordt nooit automatisch iets afgerekend op deze website. Ons team laat je weten welke methoden beschikbaar zijn voor je bestelling.' },
         { p: CONFIRMATION_EMAIL },
@@ -132,7 +132,7 @@ const ABOUT: InfoPage = {
         { p: 'Abonnementen lopen per jaar (12, 24 of 36 maanden), met 1 apparaat inbegrepen en maximaal 4. Een gratis proefperiode aanvragen is binnenkort mogelijk: dan kun je de dienst op je eigen apparaat testen voordat je koopt.' },
       ] },
       how: { body: [
-        { p: 'Je bestelt met een kort formulier en daarna neemt een echte medewerker van ons team het over via WhatsApp. We activeren eerst je abonnement: je betaalt pas als je toegang actief is.' },
+        { p: 'Je bestelt met een kort formulier en daarna neemt een echte medewerker van ons team het over via WhatsApp. Je betaalt eerst met de methode die je hebt gekozen, daarna activeren we je toegang zodra je betaling is bevestigd.' },
         { steps: ORDER_STEPS },
         { p: `Een gratis proefperiode aanvragen is binnenkort mogelijk: dan kun je de dienst ${TRIAL} testen voordat je koopt.` },
       ] },
@@ -164,21 +164,21 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'getting-started', name: 'Aan de slag', icon: 'rocket',
     title: 'Aan de slag met SYGMA TV+',
     metaTitle: 'Aan de slag met SYGMA TV+',
-    description: 'Zo werkt SYGMA TV+, van abonnement kiezen tot kijken: gratis proefperiode, bestelformulier, contact en activering via WhatsApp, daarna betaling.',
+    description: 'Zo werkt SYGMA TV+, van abonnement kiezen tot kijken: gratis proefperiode, bestelformulier, betaalinstructies via WhatsApp, daarna activering.',
     summary: 'Van je abonnementskeuze tot je eerste stream.',
     intro: 'Aan de slag gaan doe je in een paar stappen. Je kunt beginnen met een gratis proefperiode of direct bestellen.',
-    prelaunch: { description: 'Zo werkt SYGMA TV+ straks, zodra bestellen en gratis proberen mogelijk zijn: bestelformulier, contact en activering via WhatsApp, daarna betalen.', intro: 'Online bestellen en een gratis proefperiode aanvragen is binnenkort mogelijk. Hier lees je hoe je straks aan de slag gaat.' },
+    prelaunch: { description: 'Zo werkt SYGMA TV+ straks, zodra bestellen en gratis proberen mogelijk zijn: bestelformulier, betaalinstructies via WhatsApp, daarna activering.', intro: 'Online bestellen en een gratis proefperiode aanvragen is binnenkort mogelijk. Hier lees je hoe je straks aan de slag gaat.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'De stappen', body: [{ steps: [
         { title: 'Kies je abonnement', text: 'Kies in het onderdeel Abonnementen het abonnement, de looptijd (12, 24 of 36 maanden) en het aantal apparaten.' },
         { title: 'Proefperiode of bestelling', text: 'Vraag een gratis proefperiode aan, of verstuur je bestelling met het korte formulier: je e-mailadres, je land en je WhatsApp-nummer.' },
         { title: 'We nemen contact op via WhatsApp', text: 'Ons team neemt via WhatsApp contact met je op, stuurt je inloggegevens en vertelt je welke app je moet installeren.' },
-        { title: 'Activering, daarna betaling', text: `Bij een bestelling activeren we eerst je abonnement — meestal ${F.usualActivation}. Je betaalt zodra je toegang actief is.` },
+        { title: 'Betaling, daarna activering', text: `Bij een bestelling betaal je eerst met de methode die je hebt gekozen. Zodra je betaling is bevestigd, activeren we je abonnement — meestal ${F.usualActivation}.` },
         { title: 'Begin met kijken', text: 'Installeer de app, voer je inloggegevens in en start een stream.' },
       ] }] },
       { id: 'good-to-know', icon: 'info', title: 'Goed om te weten', body: [{ list: [
         'Op deze website wordt niets afgerekend.',
-        'Je betaalt nadat je abonnement is geactiveerd, met een betaalmethode die ons team je aanbiedt.',
+        'Je betaalt vóór de activering, met de methode die je in het bestelformulier kiest; ons team stuurt je de instructies via WhatsApp.',
         'Eén gratis proefperiode per klant.',
         'Elk abonnement bevat 1 apparaat; je kunt apparaten toevoegen, tot maximaal 4.',
         'Abonnementen worden nooit automatisch verlengd.',
@@ -235,10 +235,10 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'ordering-payment', name: 'Bestellen en betalen', icon: 'card',
     title: 'Bestellen en betalen',
     metaTitle: 'Bestellen en betalen: zo werkt het',
-    description: 'Zo bestel je SYGMA TV+: formulier versturen, contact en activering via WhatsApp, daarna betalen. Met uitleg over de betaalmethoden.',
-    summary: 'Bestelformulier, activering, daarna betaling.',
-    intro: 'Je bestelt met een kort formulier. Ons team neemt via WhatsApp contact met je op en activeert je toegang, en je betaalt na de activering. Op deze website wordt niets afgerekend.',
-    prelaunch: { description: 'Online bestellen is binnenkort mogelijk. Zo gaat bestellen straks: bestelformulier, contact en activering via WhatsApp, daarna betalen.', sections: { order: { title: 'Hoe bestellen straks werkt', body: [
+    description: 'Zo bestel je SYGMA TV+: formulier versturen, betalen met de instructies via WhatsApp, daarna activeren we je toegang. Met uitleg over de betaalmethoden.',
+    summary: 'Bestelformulier, betaling, daarna activering.',
+    intro: 'Je bestelt met een kort formulier. Ons team stuurt je de betaalinstructies via WhatsApp en activeert je toegang zodra je betaling is bevestigd. Op deze website wordt niets afgerekend.',
+    prelaunch: { description: 'Online bestellen is binnenkort mogelijk. Zo gaat bestellen straks: bestelformulier, betaalinstructies via WhatsApp, daarna activering.', sections: { order: { title: 'Hoe bestellen straks werkt', body: [
       { p: 'Online bestellen is binnenkort mogelijk. Je kunt de abonnementen, looptijden en prijzen nu al vergelijken in het onderdeel Abonnementen.' },
       { steps: ORDER_STEPS },
     ] } } },
@@ -248,11 +248,11 @@ const HELP_TOPICS: InfoPage[] = [
         { steps: ORDER_STEPS },
       ] },
       { id: 'pay', icon: 'card', title: 'Wanneer en hoe betaal ik?', body: [
-        { p: 'Je betaalt nadat je toegang is geactiveerd — nooit op deze website. We vragen hier geen betaling en geen kaartgegevens: ons team stuurt je de betaalopties via WhatsApp. Geaccepteerde methoden:' },
+        { p: 'Je betaalt vóór de activering — nooit op deze website. We vragen hier geen betaling en geen kaartgegevens: je kiest een methode in het bestelformulier en ons team stuurt je de instructies via WhatsApp (met een kaart: een betaallink). Geaccepteerde methoden:' },
         { chips: [...F.paymentMethods], label: 'Betaalmethoden' },
         { note: 'Alle betalingen worden handmatig met ons team geregeld; er wordt nooit automatisch iets afgerekend op deze website. Ons team laat je weten welke methoden beschikbaar zijn voor je bestelling.' },
       ] },
-      { id: 'activation', icon: 'clock', title: 'Hoelang duurt de activering?', body: [{ p: `Ons team activeert je toegang meestal ${F.usualActivation} — een gebruikelijke termijn, geen garantie. Je betaalt zodra je toegang actief is.` }] },
+      { id: 'activation', icon: 'clock', title: 'Hoelang duurt de activering?', body: [{ p: `Zodra je betaling is bevestigd, activeert ons team je toegang meestal ${F.usualActivation} — een gebruikelijke termijn, geen garantie.` }] },
       { id: 'emails', icon: 'mail', title: 'Welke e-mails ontvang ik?', body: [{ list: [
         'Direct nadat je het formulier hebt verstuurd: een e-mail waarin we bevestigen dat we je bestelling hebben ontvangen.',
         CONFIRMATION_EMAIL,
@@ -341,7 +341,7 @@ const INFO_UI: InfoUi = {
     { k: 'Automatische assistent', v: F.supportHours, small: 'Persoonlijke hulp via e-mail en WhatsApp' },
     { k: 'Gebruikelijke reactietijd', v: 'Binnen een uur', small: 'Gebruikelijke tijd, geen garantie' },
     { k: 'Talen', v: String(F.languages.length), small: `${F.languages.join(' · ')}. Persoonlijke hulp krijg je in het Engels.` },
-    { k: 'Activering', v: 'Meestal < 1 uur', small: 'Vóór de betaling, nadat je bestelling is bevestigd' },
+    { k: 'Activering', v: 'Meestal < 1 uur', small: 'Nadat je betaling is bevestigd' },
   ],
   aboutFacts: [
     { k: 'Opgericht', v: F.established, small: F.basedIn },

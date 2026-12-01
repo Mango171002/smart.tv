@@ -20,6 +20,7 @@ describe('launch gate', () => {
     legalAddress: '1 Example St',
     supportEmail: 'help@example.com',
     paymentProvider: 'provider',
+    paymentMethods: ['paypal'],
     refundPolicy: 'v1',
     activationProvider: 'provider',
     taxRules: {} as never,
@@ -28,6 +29,10 @@ describe('launch gate', () => {
   it('requires the explicit SALES_ENABLED flag even when everything else is resolved', () => {
     expect(getLaunchBlockers(resolved, undefined)).toEqual(['sales_flag_off']);
     expect(isSalesEnabled(resolved, 'true')).toBe(true);
+  });
+
+  it('keeps sales closed while no manual payment method is authorized', () => {
+    expect(getLaunchBlockers({ ...resolved, paymentMethods: [] }, 'true')).toEqual(['payment_methods_not_authorized']);
   });
 
   it('lists every missing item individually', () => {
@@ -119,12 +124,16 @@ describe('input validation', () => {
   });
   it('requires a message for support but not for the waitlist', () => {
     expect(contactSchema.safeParse({ ...support, message: 'short' }).success).toBe(false);
-    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true }).success).toBe(true);
-    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'plus', term: '36m', market: 'CA' }).success).toBe(true);
-    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'gold' }).success).toBe(false);
+    const pm = { paymentMethod: 'bank_transfer' };
+    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, ...pm }).success).toBe(true);
+    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'plus', term: '36m', market: 'CA', ...pm }).success).toBe(true);
+    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'gold', ...pm }).success).toBe(false);
+    // An order always names one of the four approved manual payment methods (owner, 01/12/2026).
+    expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true }).success).toBe(false);
+    for (const m of ['western_union', 'moneygram', 'cash', '']) expect(contactSchema.safeParse({ kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, paymentMethod: m }).success, m).toBe(false);
   });
   it('accepts an exact country and a precise device, rejects anything else', () => {
-    const w = { kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true };
+    const w = { kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, paymentMethod: 'paypal' };
     expect(contactSchema.safeParse({ ...w, country: 'MA', device: 'streaming_device', deviceDetail: 'fire_tv' }).success).toBe(true);
     expect(contactSchema.safeParse({ ...w, country: 'Morocco' }).success).toBe(false);
     expect(contactSchema.safeParse({ ...w, phone: '+212600000000' }).success).toBe(true);

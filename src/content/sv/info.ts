@@ -15,17 +15,17 @@ const PHONE = siteConfig.supportPhone ?? '';
 /** « 24 hours » → « 24 timmar ». */
 const TRIAL = (siteConfig.trialDuration ?? '24 hours').replace(/^(\d+) hours?$/, (_, n: string) => (n === '1' ? '1 timme' : `${n} timmar`));
 /** Swedish address style: « …, USA ». */
-const ADDRESS = (siteConfig.legalAddress ?? '').replace(/United States$/, 'USA');
+const ADDRESS = siteConfig.legalAddress ? siteConfig.legalAddress.replace(/United States$/, 'USA') : null;
 
 export const OWNER_FACTS = {
   established: '2026',
   basedIn: 'USA',
   supportHours: '24/7',
   usualReply: 'under en timme',
-  usualActivation: 'inom en timme efter att din beställning har bekräftats på WhatsApp',
+  usualActivation: 'inom en timme',
   languages: ['Engelska', 'Franska', 'Arabiska', 'Tyska', 'Spanska', 'Italienska'],
   /** Arranged by our team on WhatsApp once the subscription is active — none of them is charged on this website. */
-  paymentMethods: ['Kort (Visa / Mastercard)', 'PayPal', 'Kryptovaluta (USDT via Binance)', 'Banköverföring', 'Western Union', 'MoneyGram'],
+  paymentMethods: ['Kort (Visa / Mastercard)', 'PayPal', 'Kryptovaluta (USDT via Binance)', 'Banköverföring'],
 } as const;
 
 const F = OWNER_FACTS;
@@ -33,13 +33,13 @@ const F = OWNER_FACTS;
 /** The six steps of an order, in the real order: activation first, payment after, then the confirmation email. */
 const ORDER_STEPS = [
   { title: 'Välj ditt paket', text: 'Välj paket, period och antal enheter på vår webbplats. Priset visas direkt.' },
-  { title: 'Skicka din beställning', text: 'Fyll i det korta beställningsformuläret: din e-postadress, ditt land och ditt WhatsApp-nummer. Inget debiteras på den här webbplatsen. Du får ett mejl som bekräftar att vi har tagit emot din beställning.' },
-  { title: 'Vi kontaktar dig på WhatsApp', text: 'En person i vårt team kontaktar dig på WhatsApp för att bekräfta din beställning.' },
-  { title: 'Vi aktiverar ditt abonnemang', text: `Vi skickar dina inloggningsuppgifter och installationsinstruktioner på WhatsApp. Aktiveringen sker vanligtvis ${F.usualActivation}.` },
-  { title: 'Du betalar', text: 'När din åtkomst är aktiv betalar du med något av de betalsätt som vårt team erbjuder dig.' },
-  { title: 'Betalningen bekräftas', text: 'När vi har tagit emot och bekräftat din betalning får du ett mejl om att ditt abonnemang är aktivt, med ditt ordernummer.' },
+  { title: 'Skicka din beställning', text: 'Fyll i det korta beställningsformuläret: din e-postadress, ditt land, ditt WhatsApp-nummer och ditt önskade betalsätt. Inget debiteras på den här webbplatsen. Du får ett mejl som bekräftar att vi har tagit emot din beställning.' },
+  { title: 'Vi kontaktar dig på WhatsApp', text: 'En person i vårt team kontaktar dig på WhatsApp för att bekräfta din beställning och skickar betalningsinstruktionerna för det betalsätt du valt.' },
+  { title: 'Du betalar', text: 'Du betalar enligt instruktionerna (med kort: via en betalningslänk). Skicka aldrig kortnummer, säkerhetskoder eller banklösenord i ett meddelande.' },
+  { title: 'Betalningen bekräftas', text: 'Vårt team kontrollerar att din betalning har kommit in och bekräftar den.' },
+  { title: 'Vi aktiverar ditt abonnemang', text: `Vi skickar dina inloggningsuppgifter och installationsinstruktioner på WhatsApp, vanligtvis ${F.usualActivation}, när din betalning har bekräftats. Du får ett mejl om att ditt abonnemang är aktivt, med ditt ordernummer.` },
 ];
-const CONFIRMATION_EMAIL = 'När vi har tagit emot och bekräftat din betalning får du ett mejl om att ditt abonnemang är aktivt, med ditt ordernummer och uppgifter om ditt abonnemang.';
+const CONFIRMATION_EMAIL = 'När din betalning har bekräftats och din åtkomst aktiverats får du ett mejl om att ditt abonnemang är aktivt, med ditt ordernummer och uppgifter om ditt abonnemang.';
 const LANGS = `${F.languages.slice(0, -1).map((l) => l.toLowerCase()).join(', ')} eller ${F.languages[F.languages.length - 1]!.toLowerCase()}`;
 
 // ---------------------------------------------------------------- Om oss
@@ -58,7 +58,7 @@ const ABOUT: InfoPage = {
   name: 'Om oss',
   title: 'Om SYGMA TV+',
   metaTitle: 'Om oss: företaget, support och åtaganden',
-  description: 'SYGMA TV+ är ett varumärke för digital underhållning från Sygma TV LLC, grundat i USA 2026. Så fungerar tjänsten, våra åtaganden och vår support.',
+  description: 'SYGMA TV+ är ett varumärke för digital underhållning från Mushtarik LLC, grundat i USA 2026. Så fungerar tjänsten, våra åtaganden och vår support.',
   intro: `SYGMA TV+ är ett internationellt varumärke för digital underhållning, grundat i ${F.basedIn} ${F.established}. Vi erbjuder streamingabonnemang för din tv, mobil och dator, med en automatisk assistent som finns tillgänglig ${F.supportHours} och personlig hjälp när det behövs.`,
   icon: 'info',
   sections: [
@@ -86,7 +86,7 @@ const ABOUT: InfoPage = {
     {
       id: 'how', icon: 'rocket', title: 'Så fungerar tjänsten',
       body: [
-        { p: 'Du beställer via ett kort formulär, och sedan tar en riktig person i vårt team över på WhatsApp. Vi aktiverar ditt abonnemang först – du betalar inte förrän din åtkomst är aktiv.' },
+        { p: 'Du beställer via ett kort formulär, och sedan tar en riktig person i vårt team över på WhatsApp. Du betalar först med det betalsätt du valt, och sedan aktiverar vi din åtkomst när din betalning har bekräftats.' },
         { steps: ORDER_STEPS },
         { p: `Inte säker än? Be om en gratis provperiod på ${TRIAL} först: inget att betala och inget att säga upp.` },
       ],
@@ -95,7 +95,7 @@ const ABOUT: InfoPage = {
       id: 'commitments', icon: 'shield', title: 'Våra åtaganden',
       body: [
         { list: [
-          'Tydliga priser: priset visas på vår webbplats innan du beställer, och du betalar först när ditt abonnemang har aktiverats.',
+          'Tydliga priser: priset visas på vår webbplats innan du beställer, och ditt abonnemang aktiveras när din betalning har bekräftats.',
           'Ingen automatisk förnyelse: du bestämmer själv om du vill förnya.',
           '7 dagars pengarna-tillbaka-garanti efter aktiveringen; kunder i EU och Storbritannien har dessutom 14 dagars ångerrätt.',
           'Dina uppgifter används bara för att hantera din förfrågan och ditt abonnemang. Vi säljer dem aldrig.',
@@ -114,7 +114,7 @@ const ABOUT: InfoPage = {
     {
       id: 'payment', icon: 'card', title: 'Aktivering, betalning och bekräftelse',
       body: [
-        { p: `Inget debiteras på den här webbplatsen. Vi aktiverar ditt abonnemang först – vanligtvis ${F.usualActivation} – och du betalar när din åtkomst är aktiv, med något av dessa betalsätt:` },
+        { p: `Inget debiteras på den här webbplatsen. Du betalar först, med något av dessa betalsätt; när din betalning har bekräftats aktiverar vi ditt abonnemang – vanligtvis ${F.usualActivation}:` },
         { chips: [...F.paymentMethods], label: 'Betalsätt' },
         { note: 'Varje betalning ordnas manuellt med vårt team på WhatsApp – inget debiteras automatiskt på den här webbplatsen. Vårt team berättar vilka betalsätt som finns för din beställning.' },
         { p: CONFIRMATION_EMAIL },
@@ -132,7 +132,7 @@ const ABOUT: InfoPage = {
         { p: 'Paketen gäller per år (12, 24 eller 36 månader), 1 enhet ingår och du kan ha upp till 4. Gratis provperioder öppnar snart: då kan du testa tjänsten på din egen enhet innan du köper.' },
       ] },
       how: { body: [
-        { p: 'Du beställer via ett kort formulär, och sedan tar en riktig person i vårt team över på WhatsApp. Vi aktiverar ditt abonnemang först – du betalar inte förrän din åtkomst är aktiv.' },
+        { p: 'Du beställer via ett kort formulär, och sedan tar en riktig person i vårt team över på WhatsApp. Du betalar först med det betalsätt du valt, och sedan aktiverar vi din åtkomst när din betalning har bekräftats.' },
         { steps: ORDER_STEPS },
         { p: `Gratis provperioder öppnar snart: då kan du testa tjänsten i ${TRIAL} innan du köper.` },
       ] },
@@ -164,21 +164,21 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'getting-started', name: 'Kom igång', icon: 'rocket',
     title: 'Kom igång med SYGMA TV+',
     metaTitle: 'Kom igång med SYGMA TV+',
-    description: 'Så fungerar SYGMA TV+, från val av paket till tittande: gratis provperiod, beställningsformulär, kontakt och aktivering på WhatsApp, sedan betalning.',
+    description: 'Så fungerar SYGMA TV+, från val av paket till tittande: gratis provperiod, beställningsformulär, betalningsinstruktioner på WhatsApp, sedan aktivering.',
     summary: 'Från val av paket till att börja titta.',
     intro: 'Det tar bara några steg att komma igång. Du kan börja med en gratis provperiod eller beställa direkt.',
-    prelaunch: { description: 'Så kommer SYGMA TV+ att fungera när beställningar och provperioder öppnar: paketval, beställningsformulär, kontakt och aktivering på WhatsApp, betalning.', intro: 'Beställningar online och gratis provperioder öppnar snart. Så här kommer det att gå till att komma igång.' },
+    prelaunch: { description: 'Så kommer SYGMA TV+ att fungera när beställningar och provperioder öppnar: paketval, beställningsformulär, betalningsinstruktioner på WhatsApp, aktivering.', intro: 'Beställningar online och gratis provperioder öppnar snart. Så här kommer det att gå till att komma igång.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'Stegen', body: [{ steps: [
         { title: 'Välj ditt paket', text: 'I avsnittet Paket väljer du paket, period (12, 24 eller 36 månader) och antal enheter.' },
         { title: 'Provperiod eller beställning', text: 'Be om en gratis provperiod, eller skicka din beställning via det korta formuläret: din e-postadress, ditt land och ditt WhatsApp-nummer.' },
         { title: 'Vi kontaktar dig på WhatsApp', text: 'Vårt team kontaktar dig på WhatsApp, skickar dina inloggningsuppgifter och berättar vilken app du ska installera.' },
-        { title: 'Aktivering, sedan betalning', text: `Vid en beställning aktiverar vi ditt abonnemang först – vanligtvis ${F.usualActivation}. Du betalar när din åtkomst är aktiv.` },
+        { title: 'Betalning, sedan aktivering', text: `Vid en beställning betalar du först med det betalsätt du valt. När din betalning har bekräftats aktiverar vi ditt abonnemang – vanligtvis ${F.usualActivation}.` },
         { title: 'Börja titta', text: 'Installera appen, ange dina inloggningsuppgifter och börja titta.' },
       ] }] },
       { id: 'good-to-know', icon: 'info', title: 'Bra att veta', body: [{ list: [
         'Inget debiteras på den här webbplatsen.',
-        'Du betalar efter att ditt abonnemang har aktiverats, med ett betalsätt som vårt team erbjuder.',
+        'Du betalar före aktiveringen, med det betalsätt du väljer i beställningsformuläret; vårt team skickar instruktionerna på WhatsApp.',
         'En gratis provperiod per kund.',
         'Alla paket inkluderar 1 enhet; du kan lägga till fler, upp till 4.',
         'Paketen förnyas aldrig automatiskt.',
@@ -235,10 +235,10 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'ordering-payment', name: 'Beställning och betalning', icon: 'card',
     title: 'Beställning och betalning',
     metaTitle: 'Beställning och betalning: så går det till',
-    description: 'Så beställer du SYGMA TV+: skicka formuläret, vårt team kontaktar dig på WhatsApp och aktiverar din åtkomst, sedan betalar du. Betalsätten i korthet.',
-    summary: 'Beställningsformulär, aktivering, sedan betalning.',
-    intro: 'Du beställer via ett kort formulär. Vårt team kontaktar dig på WhatsApp och aktiverar din åtkomst, och du betalar efter aktiveringen. Inget debiteras på den här webbplatsen.',
-    prelaunch: { description: 'Beställningar online öppnar snart. Så kommer beställningen att fungera: beställningsformulär, kontakt och aktivering på WhatsApp, sedan betalning.', sections: { order: { title: 'Så kommer beställningen att gå till', body: [
+    description: 'Så beställer du SYGMA TV+: skicka formuläret, betala enligt instruktionerna på WhatsApp, sedan aktiverar vi din åtkomst. Betalsätten i korthet.',
+    summary: 'Beställningsformulär, betalning, sedan aktivering.',
+    intro: 'Du beställer via ett kort formulär. Vårt team skickar betalningsinstruktionerna på WhatsApp och aktiverar din åtkomst när din betalning har bekräftats. Inget debiteras på den här webbplatsen.',
+    prelaunch: { description: 'Beställningar online öppnar snart. Så kommer beställningen att fungera: beställningsformulär, betalningsinstruktioner på WhatsApp, sedan aktivering.', sections: { order: { title: 'Så kommer beställningen att gå till', body: [
       { p: 'Beställningar online öppnar snart. Du kan redan nu jämföra paket, perioder och priser i avsnittet Paket.' },
       { steps: ORDER_STEPS },
     ] } } },
@@ -248,11 +248,11 @@ const HELP_TOPICS: InfoPage[] = [
         { steps: ORDER_STEPS },
       ] },
       { id: 'pay', icon: 'card', title: 'När och hur betalar jag?', body: [
-        { p: 'Du betalar efter att din åtkomst har aktiverats – aldrig på den här webbplatsen. Här efterfrågas varken betalning eller kortuppgifter: vårt team skickar betalningsalternativen till dig på WhatsApp. Godkända betalsätt:' },
+        { p: 'Du betalar före aktiveringen – aldrig på den här webbplatsen. Här efterfrågas varken betalning eller kortuppgifter: du väljer ett betalsätt i beställningsformuläret och vårt team skickar instruktionerna till dig på WhatsApp (med kort: en betalningslänk). Godkända betalsätt:' },
         { chips: [...F.paymentMethods], label: 'Betalsätt' },
         { note: 'Alla betalningar ordnas manuellt med vårt team; inget debiteras automatiskt på den här webbplatsen. Vårt team berättar vilka betalsätt som finns för din beställning.' },
       ] },
-      { id: 'activation', icon: 'clock', title: 'Hur lång tid tar aktiveringen?', body: [{ p: `Vårt team aktiverar vanligtvis din åtkomst ${F.usualActivation} – en normal tid, inte en garanti. Du betalar när din åtkomst är aktiv.` }] },
+      { id: 'activation', icon: 'clock', title: 'Hur lång tid tar aktiveringen?', body: [{ p: `När din betalning har bekräftats aktiverar vårt team vanligtvis din åtkomst ${F.usualActivation} – en normal tid, inte en garanti.` }] },
       { id: 'emails', icon: 'mail', title: 'Vilka mejl får jag?', body: [{ list: [
         'Direkt efter att du har skickat formuläret: ett mejl som bekräftar att vi har tagit emot din beställning.',
         CONFIRMATION_EMAIL,
@@ -341,7 +341,7 @@ const INFO_UI: InfoUi = {
     { k: 'Automatisk assistent', v: F.supportHours, small: 'Personlig hjälp via e-post och WhatsApp' },
     { k: 'Normal svarstid', v: 'Under en timme', small: 'Normal tid, ingen garanti' },
     { k: 'Språk', v: String(F.languages.length), small: `${F.languages.join(' · ')}. Personlig hjälp får du på engelska.` },
-    { k: 'Aktivering', v: 'Oftast < 1 timme', small: 'Före betalning, efter att din beställning har bekräftats' },
+    { k: 'Aktivering', v: 'Oftast < 1 timme', small: 'Efter att din betalning har bekräftats' },
   ],
   aboutFacts: [
     { k: 'Grundat', v: F.established, small: F.basedIn },

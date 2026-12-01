@@ -42,9 +42,9 @@ describe('home page wording (phase 6A)', () => {
     for (const t of TIERS) expect(CATALOGUE[t]).toEqual({ channels: null, vod: null });
   });
 
-  it('FAQ: assisted order (activation, then payment) and a link to the refund policy', () => {
+  it('FAQ: assisted order (payment instructions on WhatsApp, then activation) and a link to the refund policy', () => {
     const items = en.faq.items as Array<{ q: string; a: string; link?: { href: string; label: string } }>;
-    expect(items.find((i) => i.q === 'Can I subscribe now?')!.a).toMatch(/activates your access, and you pay after activation/);
+    expect(items.find((i) => i.q === 'Can I subscribe now?')!.a).toMatch(/payment instructions on WhatsApp and activates your access once your payment is confirmed/);
     expect(items.find((i) => i.q === 'Can I cancel?')!.link).toEqual({ href: '/legal/refunds', label: 'Read our refund policy' });
     expect(items.find((i) => i.q === 'Which countries are available?')!.a).not.toMatch(/United States|Canada|Europe/);
   });
@@ -59,9 +59,10 @@ describe('home page wording (phase 6A)', () => {
     expect(text).not.toMatch(/24\/7 support|support 24\/7|\b(6|six) languages/i);
   });
 
-  it('order window: activation first, then payment instructions on WhatsApp (phase 6B)', () => {
+  it('order window: payment instructions on WhatsApp first, activation once the payment is confirmed (owner, 01/12/2026)', () => {
     expect(en.checkout.productionNote).toMatch(/Nothing is charged on this website/);
-    expect(en.checkout.productionNote).toMatch(/activates your access, then sends you the payment instructions/);
-    expect(en.checkout.productionNote).not.toMatch(/confirms your order and payment/);
+    expect(en.checkout.productionNote).toMatch(/sends you the payment instructions on WhatsApp, then activates your access once your payment is confirmed/);
+    expect(Object.keys(en.checkout.paymentOptions)).toEqual(['binance_usdt', 'paypal', 'card', 'bank_transfer']);
+    expect(en.checkout.paymentHint).toMatch(/Never share card numbers or security codes/);
   });
 });

@@ -91,7 +91,7 @@ async function botHarness(kind: CardData['request']['kind']) {
   vi.doMock('@/lib/email/send', () => ({ sendCustomerEmail: send }));
   const { handleUpdate } = await import('@/lib/telegram/ops');
   const { encodeCallback } = await import('@/lib/telegram/cards');
-  const click = (action: 'contact' | 'convert') =>
+  const click = (action: 'contact' | 'convert' | 'start_trial' | 'validate' | 'confirm_payment') =>
     handleUpdate({
       update_id: 1,
       callback_query: {
@@ -104,23 +104,23 @@ async function botHarness(kind: CardData['request']['kind']) {
   return { rpc, tg, send, click, answers };
 }
 
-describe('Telegram bot: « Essai envoyé » and « Converti » are refused in prelaunch', () => {
+describe('Telegram bot: actions that e-mail the customer are refused in prelaunch', () => {
   beforeEach(() => closeForms());
 
-  it('« Essai envoyé » on a trial request: refused, no state change, no e-mail', async () => {
+  it('« Essai en cours » on a trial request: refused, no state change, no e-mail', async () => {
     const h = await botHarness('trial_request');
-    await h.click('contact');
+    await h.click('start_trial');
     expect(h.rpc).not.toHaveBeenCalledWith('ops_apply', expect.anything());
     expect(h.send).not.toHaveBeenCalled();
     expect(h.answers()).toEqual([{ callback_query_id: 'cb1', text: expect.stringMatching(/^⛔ Prélancement/), show_alert: true }]);
     expect(h.answers()[0]!.text.length).toBeLessThanOrEqual(200);
   });
 
-  it('« Converti » on an order (pre-registration) or a trial: refused, no order number, no e-mail', async () => {
-    for (const kind of ['launch_waitlist', 'trial_request'] as const) {
+  it('« Valider » on an order: refused, no order number, no e-mail', async () => {
+    for (const kind of ['launch_waitlist'] as const) {
       vi.resetModules();
       const h = await botHarness(kind);
-      await h.click('convert');
+      await h.click('validate');
       expect(h.rpc, kind).not.toHaveBeenCalledWith('ops_apply', expect.anything());
       expect(h.rpc, kind).not.toHaveBeenCalledWith('ops_invoice', expect.anything());
       expect(h.send, kind).not.toHaveBeenCalled();
@@ -136,19 +136,41 @@ describe('Telegram bot: « Essai envoyé » and « Converti » are refused in pr
     expect(h.answers()[0]!.text).toMatch(/^✅ Fait/);
   });
 
-  it('online requests open: « Essai envoyé » applies and sends the « trial started » e-mail', async () => {
-    openForms();
+  it('« Contacté » on a trial request sends nothing and still works', async () => {
     const h = await botHarness('trial_request');
     await h.click('contact');
     expect(h.rpc).toHaveBeenCalledWith('ops_apply', expect.objectContaining({ p_action: 'contact' }));
+    expect(h.send).not.toHaveBeenCalled();
+  });
+
+  it('« Paiement reçu » / « Converti » never change anything from a button: the admin is asked for /paiement', async () => {
+    for (const [kind, action] of [['launch_waitlist', 'confirm_payment'], ['trial_request', 'convert']] as const) {
+      vi.resetModules();
+      const h = await botHarness(kind);
+      await h.click(action);
+      expect(h.rpc, kind).not.toHaveBeenCalledWith('ops_apply', expect.anything());
+      expect(h.rpc, kind).not.toHaveBeenCalledWith('ops_confirm_payment', expect.anything());
+      expect(h.send, kind).not.toHaveBeenCalled();
+      const msg = h.tg.mock.calls.find((c) => (c as unknown[])[0] === 'sendMessage') as unknown[] | undefined;
+      expect((msg?.[1] as { text: string }).text, kind).toContain('/paiement');
+    }
+  });
+
+  it('online requests open: « Essai en cours » applies and sends the « trial started » e-mail', async () => {
+    openForms();
+    const h = await botHarness('trial_request');
+    await h.click('start_trial');
+    expect(h.rpc).toHaveBeenCalledWith('ops_apply', expect.objectContaining({ p_action: 'start_trial' }));
     expect(h.send).toHaveBeenCalledWith('trial_started', 'alex@example.test', expect.anything());
   });
 
   it('actionSendsCustomerEmail covers exactly the e-mailing actions', async () => {
     const { actionSendsCustomerEmail } = await import('@/lib/telegram/ops');
-    expect(actionSendsCustomerEmail('convert', 'launch_waitlist')).toBe(true);
+    expect(actionSendsCustomerEmail('validate', 'launch_waitlist')).toBe(true);
     expect(actionSendsCustomerEmail('convert', 'trial_request')).toBe(true);
-    expect(actionSendsCustomerEmail('contact', 'trial_request')).toBe(true);
+    expect(actionSendsCustomerEmail('start_trial', 'trial_request')).toBe(true);
+    expect(actionSendsCustomerEmail('contact', 'trial_request')).toBe(false);
+    expect(actionSendsCustomerEmail('confirm_payment', 'launch_waitlist')).toBe(false);
     expect(actionSendsCustomerEmail('contact', 'launch_waitlist')).toBe(false);
     expect(actionSendsCustomerEmail('close', 'support')).toBe(false);
     expect(actionSendsCustomerEmail('lose', 'trial_request')).toBe(false);
@@ -165,7 +187,7 @@ describe('offered terms and device counts only (B11)', () => {
     }
     for (const term of ['lifetime', '6m', '48m', '', 12]) expect(planSelectionSchema.safeParse({ tier: 'plus', term, streams: 1 }).success, String(term)).toBe(false);
     for (const streams of [0, 5, 1.5, '1']) expect(planSelectionSchema.safeParse({ tier: 'plus', term: '12m', streams }).success, String(streams)).toBe(false);
-    const w = { kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'ultra' };
+    const w = { kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'ultra', paymentMethod: 'paypal' };
     expect(contactSchema.safeParse({ ...w, term: '36m', streams: 4 }).success).toBe(true);
     expect(contactSchema.safeParse({ ...w, term: 'lifetime' }).success).toBe(false);
     expect(contactSchema.safeParse({ ...w, streams: 5 }).success).toBe(false);
@@ -226,7 +248,7 @@ describe('territory gate for orders and free trials (B9)', () => {
       );
     return { insert, send };
   }
-  const order = { kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'plus', term: '12m', streams: 1 };
+  const order = { kind: 'launch_waitlist', email: 'a@b.co', locale: 'en', consent: true, tier: 'plus', term: '12m', streams: 1, paymentMethod: 'paypal' };
   const trial = { kind: 'trial_request', name: 'A', email: 'a@b.co', phone: '+14155550100', locale: 'en', consent: true };
   const support = { kind: 'support', name: 'A', email: 'a@b.co', subject: 'Help', message: 'Long enough message', locale: 'en', consent: true };
 
@@ -262,16 +284,57 @@ describe('territory gate for orders and free trials (B9)', () => {
   it("list ['FR']: FR allowed, DE refused (form country and/or Cloudflare country)", async () => {
     openForms();
     const { insert, send } = await contactRoute(['FR']);
-    expect((await send({ ...order, country: 'FR' }, 'FR')).status).toBe(201);
+    // An order is a sale: even in a licensed territory it stays refused while other launch blockers remain.
+    const sale = await send({ ...order, country: 'FR' }, 'FR');
+    expect(sale.status).toBe(403);
+    expect((await sale.json()).error).toBe('sales_disabled');
     expect((await send({ ...trial, country: 'FR' })).status).toBe(201);
     expect((await send(trial, 'FR')).status).toBe(201);
-    expect(insert).toHaveBeenCalledTimes(3);
+    expect(insert).toHaveBeenCalledTimes(2);
     for (const [country, header] of [['DE', 'DE'], ['FR', 'DE'], ['DE', 'FR'], [undefined, undefined]] as const) {
       const res = await send({ ...order, ...(country ? { country } : {}) }, header);
       expect(res.status, `${country}/${header}`).toBe(403);
       expect((await res.json()).error).toBe('territory_not_licensed');
     }
-    expect(insert).toHaveBeenCalledTimes(3);
+    expect(insert).toHaveBeenCalledTimes(2);
+  });
+
+  it('launch gate open (test configuration only): an order needs an authorized payment method and stores it', async () => {
+    openForms();
+    vi.doMock('@/config/launch-gate', () => ({ getLaunchBlockers: () => [] }));
+    vi.doMock('@/config/payments', async (orig) => {
+      const mod = await orig<typeof import('@/config/payments')>();
+      return { ...mod, authorizedPaymentMethods: () => ['paypal'] };
+    });
+    const { insert, send } = await contactRoute(['FR']);
+    const refused = await send({ ...order, paymentMethod: 'card', country: 'FR' }, 'FR');
+    expect(refused.status).toBe(403);
+    expect((await refused.json()).error).toBe('payment_method_unavailable');
+    expect((await send({ ...order, paymentMethod: 'western_union', country: 'FR' }, 'FR')).status).toBe(400);
+    expect((await send({ ...order, country: 'FR' }, 'FR')).status).toBe(201);
+    expect(insert).toHaveBeenCalledTimes(1);
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ kind: 'launch_waitlist', payment_method: 'paypal' }));
+    vi.doUnmock('@/config/launch-gate');
+    vi.doUnmock('@/config/payments');
+  });
+
+  it('a second free trial for the same customer is answered 409 trial_already_used (database rule PT409)', async () => {
+    openForms();
+    const insert = vi.fn(async () => ({ error: { code: 'PT409', message: 'free trial already used' } }));
+    vi.doMock('@/lib/supabase/server', () => ({ getPublicSupabase: () => ({ from: () => ({ insert }) }), getServiceSupabase: () => null }));
+    vi.doMock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), after: vi.fn() }));
+    vi.doMock('@/config/site', async (orig) => {
+      const mod = await orig<typeof import('@/config/site')>();
+      return { ...mod, siteConfig: { ...mod.siteConfig, licensedTerritories: ['FR'] } };
+    });
+    const { POST } = await import('@/app/api/contact/route');
+    const res = await POST(new Request(`${ORIGIN}/api/contact`, {
+      method: 'POST',
+      headers: { host: 'shop.test', origin: ORIGIN, 'content-type': 'application/json', 'x-forwarded-for': '192.0.2.200', 'cf-ipcountry': 'FR' },
+      body: JSON.stringify({ ...trial, country: 'FR' }),
+    }));
+    expect(res.status).toBe(409);
+    expect(await res.json()).toEqual({ ok: false, error: 'trial_already_used' });
   });
 });
 
@@ -283,9 +346,13 @@ describe('domain confirmed (A11), the other launch blockers remain', () => {
     const { getLaunchBlockers } = await import('@/config/launch-gate');
     expect(siteConfig.domain).toBe('sygmatv.com');
     expect(siteConfig.licensedTerritories).toEqual([]);
-    expect(getLaunchBlockers()).toEqual(['no_licensed_territory', 'payment_provider_missing', 'activation_provider_missing', 'tax_rules_missing', 'sales_flag_off']);
+    // Manual payment and manual activation are decided (01/12/2026); rights, seller address/EIN, authorized payment
+    // methods and tax rules are not.
+    expect(siteConfig.paymentProvider).toBe('manual');
+    expect(siteConfig.activationProvider).toBe('manual-reseller-panel');
+    expect(getLaunchBlockers()).toEqual(['no_licensed_territory', 'legal_entity_missing', 'payment_methods_not_authorized', 'tax_rules_missing', 'sales_flag_off']);
     // Even with the sales flag on, the other blockers keep the gate closed.
-    expect(getLaunchBlockers(siteConfig, 'true')).toEqual(['no_licensed_territory', 'payment_provider_missing', 'activation_provider_missing', 'tax_rules_missing']);
+    expect(getLaunchBlockers(siteConfig, 'true')).toEqual(['no_licensed_territory', 'legal_entity_missing', 'payment_methods_not_authorized', 'tax_rules_missing']);
   });
 
   it('/api/checkout stays 403 sales_disabled', async () => {
@@ -312,7 +379,8 @@ describe('confirmation e-mails: trader identity, order details, legal links (B7)
     const { renderEmail } = await import('@/lib/email/templates');
     const m = renderEmail('preregistration_received', { tier: 'plus', term: '24m', streams: 2, quote: { amountMinor: 12900, currency: 'USD' } });
     expect(m.text).toContain('Plan: Plus\nDuration: 24 months\nDevices: 2 devices\nPlan price (quoted): $129.00 USD');
-    expect(m.text).toContain('Seller\nSygma TV LLC\n1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States\nEmail: support@sygmatv.com');
+    // Seller: Mushtarik LLC (owner, 01/12/2026); its address is not provided yet, so no address line is printed.
+    expect(m.text).toContain('Seller\nMushtarik LLC\nEmail: support@sygmatv.com');
     for (const l of LINKS) {
       expect(m.html).toContain(`href="${l}"`);
       expect(m.text).toContain(l);
@@ -327,17 +395,26 @@ describe('confirmation e-mails: trader identity, order details, legal links (B7)
       tier: 'ultra', term: '36m', streams: 4, invoice: { number: 'SYG-2026-0009', issuedAt: '2026-11-24T10:00:00Z', amountMinor: 29900, currency: 'USD' },
     });
     expect(m.text).toContain('Order Number: SYG-2026-0009\nPlan: Ultra+\nDuration: 36 months\nDevices: 4 devices\nPlan price: $299.00 USD');
-    expect(m.html).toContain('Sygma TV LLC');
+    expect(m.html).toContain('Mushtarik LLC');
     for (const l of LINKS) expect(m.html).toContain(`href="${l}"`);
     expect(m.html + m.text).not.toMatch(/\btax(es)?\b|\bVAT\b/i);
+  });
+
+  it('« Valider » after a manual payment: the e-mail shows the amount actually paid (USDT included), never a price as paid', async () => {
+    const { renderEmail } = await import('@/lib/email/templates');
+    const m = renderEmail('request_confirmed', {
+      tier: 'plus', term: '12m', streams: 1, invoice: { number: 'SYG-2026-0010', issuedAt: '2026-12-01T10:00:00Z', amountMinor: 4900, currency: 'USDT', amountIsPaid: true },
+    });
+    expect(m.text).toContain('Amount paid: 49.00 USDT');
+    expect(m.text).not.toContain('Plan price');
   });
 
   it('every e-mail carries the trader identity and the legal links in its footer', async () => {
     const { renderEmail } = await import('@/lib/email/templates');
     for (const kind of ['trial_received', 'trial_started', 'trial_followup', 'preregistration_received', 'request_confirmed', 'review_invite'] as const) {
       const m = renderEmail(kind, {});
-      expect(m.html, kind).toContain('SYGMA TV+ is operated by Sygma TV LLC, 1209 Mountain Road Pl NE, Ste H, Albuquerque, NM 87110, United States.');
-      expect(m.text, kind).toContain('SYGMA TV+ is operated by Sygma TV LLC');
+      expect(m.html, kind).toContain('SYGMA TV+ is operated by Mushtarik LLC.');
+      expect(m.text, kind).toContain('SYGMA TV+ is operated by Mushtarik LLC');
       for (const l of LINKS) expect(m.html, `${kind} ${l}`).toContain(`href="${l}"`);
     }
   });
@@ -346,7 +423,7 @@ describe('confirmation e-mails: trader identity, order details, legal links (B7)
     const { siteConfig } = await import('@/config/site');
     const { renderEmail, traderLines } = await import('@/lib/email/templates');
     expect([siteConfig.registrationNumber, siteConfig.stateOfRegistration, siteConfig.vatId, siteConfig.representativeEU]).toEqual([null, null, null, null]);
-    expect(traderLines()).toEqual([siteConfig.legalEntity, siteConfig.legalAddress]);
+    expect(traderLines()).toEqual([siteConfig.legalEntity, siteConfig.legalAddress].filter(Boolean));
     for (const kind of ['preregistration_received', 'request_confirmed', 'trial_received'] as const) {
       const m = renderEmail(kind, { tier: 'plus', term: '12m', streams: 1 });
       expect(m.html + m.text, kind).not.toMatch(/Registration no\.|VAT ID|representative|null|undefined/i);

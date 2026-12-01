@@ -62,7 +62,7 @@ describe('contact form validation and the locales', () => {
     vi.resetModules();
   });
 
-  const body = (locale: string) => ({ kind: 'launch_waitlist', email: 'wl@example.test', locale, consent: true });
+  const body = (locale: string) => ({ kind: 'launch_waitlist', email: 'wl@example.test', locale, consent: true, paymentMethod: 'paypal' });
 
   it('preview build: every site language is accepted (and the database now accepts it too)', async () => {
     vi.stubEnv('NEXT_PUBLIC_SITE_MODE', 'preview');

@@ -20,10 +20,10 @@ export const OWNER_FACTS = {
   supportHours: '24/7',
   basedIn: 'USA',
   usualReply: 'under en time',
-  usualActivation: 'innen en time etter at bestillingen din er bekreftet på WhatsApp',
+  usualActivation: 'innen en time',
   languages: ['Engelsk', 'Fransk', 'Arabisk', 'Tysk', 'Spansk', 'Italiensk'],
   /** Arranged by our team on WhatsApp once the subscription is active — none of them is charged on this website. */
-  paymentMethods: ['Visa-/Mastercard-kort', 'PayPal', 'Kryptovaluta (USDT via Binance)', 'Bankoverføring', 'Western Union', 'MoneyGram'],
+  paymentMethods: ['Visa-/Mastercard-kort', 'PayPal', 'Kryptovaluta (USDT via Binance)', 'Bankoverføring'],
 } as const;
 
 const F = OWNER_FACTS;
@@ -31,13 +31,13 @@ const F = OWNER_FACTS;
 /** The six steps of an order, in the real order: activation first, payment after, then the confirmation email. */
 const ORDER_STEPS = [
   { title: 'Velg abonnement', text: 'Velg abonnement, varighet og antall enheter på nettstedet vårt. Prisen vises med en gang.' },
-  { title: 'Send bestillingen', text: 'Fyll ut det korte bestillingsskjemaet: e-postadresse, land og WhatsApp-nummer. Du blir ikke belastet på dette nettstedet. Du får en e-post som bekrefter at vi har mottatt bestillingen din.' },
-  { title: 'Vi kontakter deg på WhatsApp', text: 'En person fra teamet vårt kontakter deg på WhatsApp for å bekrefte bestillingen.' },
-  { title: 'Vi aktiverer abonnementet ditt', text: `Vi sender deg innloggingsopplysninger og oppsettsinstruksjoner på WhatsApp. Aktiveringen skjer vanligvis ${F.usualActivation}.` },
-  { title: 'Du betaler', text: 'Når tilgangen din er aktiv, betaler du med en av betalingsmåtene teamet vårt tilbyr deg.' },
-  { title: 'Betalingen er bekreftet', text: 'Når vi har mottatt og bekreftet betalingen din, får du en e-post som bekrefter at abonnementet ditt er aktivt, med ordrenummeret ditt.' },
+  { title: 'Send bestillingen', text: 'Fyll ut det korte bestillingsskjemaet: e-postadresse, land, WhatsApp-nummer og foretrukket betalingsmåte. Du blir ikke belastet på dette nettstedet. Du får en e-post som bekrefter at vi har mottatt bestillingen din.' },
+  { title: 'Vi kontakter deg på WhatsApp', text: 'En person fra teamet vårt kontakter deg på WhatsApp for å bekrefte bestillingen og sender deg betalingsinstruksjonene for betalingsmåten du valgte.' },
+  { title: 'Du betaler', text: 'Du betaler etter disse instruksjonene (med kort: via en betalingslenke). Send aldri kortnumre, sikkerhetskoder eller bankpassord i en melding.' },
+  { title: 'Betalingen er bekreftet', text: 'Teamet vårt kontrollerer at betalingen din er mottatt, og bekrefter den.' },
+  { title: 'Vi aktiverer abonnementet ditt', text: `Vi sender deg innloggingsopplysninger og oppsettsinstruksjoner på WhatsApp, vanligvis ${F.usualActivation}, etter at betalingen din er bekreftet. Du får en e-post som bekrefter at abonnementet ditt er aktivt, med ordrenummeret ditt.` },
 ];
-const CONFIRMATION_EMAIL = 'Når vi har mottatt og bekreftet betalingen din, får du en e-post som bekrefter at abonnementet ditt er aktivt, med ordrenummeret og detaljene om abonnementet ditt.';
+const CONFIRMATION_EMAIL = 'Når betalingen din er bekreftet og tilgangen din aktivert, får du en e-post som bekrefter at abonnementet ditt er aktivt, med ordrenummeret og detaljene om abonnementet ditt.';
 const LANGS = `${F.languages.slice(0, -1).map((l) => l.toLowerCase()).join(', ')} eller ${F.languages[F.languages.length - 1]!.toLowerCase()}`;
 
 // ---------------------------------------------------------------- Om oss
@@ -56,7 +56,7 @@ const ABOUT: InfoPage = {
   name: 'Om oss',
   title: 'Om SYGMA TV+',
   metaTitle: 'Om oss: selskap, kundestøtte og forpliktelser',
-  description: 'SYGMA TV+ er et merke for digital underholdning fra Sygma TV LLC, etablert i USA i 2026. Les om tjenesten, forpliktelsene våre og kundestøtten.',
+  description: 'SYGMA TV+ er et merke for digital underholdning fra Mushtarik LLC, etablert i USA i 2026. Les om tjenesten, forpliktelsene våre og kundestøtten.',
   intro: `SYGMA TV+ er et internasjonalt merke for digital underholdning, etablert i ${F.basedIn} i ${F.established}. Vi tilbyr strømmeabonnementer for TV, mobil og datamaskin, med en automatisk assistent som er tilgjengelig ${F.supportHours}, og personlig hjelp ved behov.`,
   icon: 'info',
   sections: [
@@ -84,7 +84,7 @@ const ABOUT: InfoPage = {
     {
       id: 'how', icon: 'rocket', title: 'Slik fungerer tjenesten',
       body: [
-        { p: 'Du bestiller med et kort skjema, og et ekte menneske fra teamet vårt følger opp på WhatsApp. Vi aktiverer abonnementet ditt først, og du betaler ikke før tilgangen din er aktiv.' },
+        { p: 'Du bestiller med et kort skjema, og et ekte menneske fra teamet vårt følger opp på WhatsApp. Du betaler først med betalingsmåten du valgte, og deretter aktiverer vi tilgangen din når betalingen din er bekreftet.' },
         { steps: ORDER_STEPS },
         { p: `Fortsatt usikker? Be om en gratis prøveperiode på ${TRIAL} først: ingenting å betale og ingenting å si opp.` },
       ],
@@ -93,7 +93,7 @@ const ABOUT: InfoPage = {
       id: 'commitments', icon: 'shield', title: 'Våre forpliktelser',
       body: [
         { list: [
-          'Tydelige priser: prisen vises på nettstedet vårt før du bestiller, og du betaler først etter at abonnementet ditt er aktivert.',
+          'Tydelige priser: prisen vises på nettstedet vårt før du bestiller, og abonnementet ditt aktiveres når betalingen din er bekreftet.',
           'Ingen automatisk fornyelse: du bestemmer selv om du vil fornye.',
           '7 dagers pengene-tilbake-garanti etter aktivering; kunder i EU og Storbritannia har i tillegg 14 dagers angrerett.',
           'Dataene dine brukes bare til å behandle henvendelsen og abonnementet ditt. Vi selger dem aldri.',
@@ -112,7 +112,7 @@ const ABOUT: InfoPage = {
     {
       id: 'payment', icon: 'card', title: 'Aktivering, betaling og bekreftelse',
       body: [
-        { p: `Du blir ikke belastet på dette nettstedet. Vi aktiverer abonnementet ditt først — vanligvis ${F.usualActivation} — og du betaler når tilgangen din er aktiv, med en av disse betalingsmåtene:` },
+        { p: `Du blir ikke belastet på dette nettstedet. Du betaler først, med en av disse betalingsmåtene; når betalingen din er bekreftet, aktiverer vi abonnementet ditt — vanligvis ${F.usualActivation}:` },
         { chips: [...F.paymentMethods], label: 'Betalingsmåter' },
         { note: 'Hver betaling avtales manuelt med teamet vårt på WhatsApp — ingen betaling trekkes automatisk på dette nettstedet. Teamet vårt forteller deg hvilke betalingsmåter som er tilgjengelige for bestillingen din.' },
         { p: CONFIRMATION_EMAIL },
@@ -130,7 +130,7 @@ const ABOUT: InfoPage = {
         { p: 'Abonnementene tegnes for hele år (12, 24 eller 36 måneder), med 1 enhet inkludert og opptil 4. Gratis prøveperioder åpner snart: da kan du teste tjenesten på din egen enhet før du kjøper.' },
       ] },
       how: { body: [
-        { p: 'Du bestiller med et kort skjema, og et ekte menneske fra teamet vårt følger opp på WhatsApp. Vi aktiverer abonnementet ditt først, og du betaler ikke før tilgangen din er aktiv.' },
+        { p: 'Du bestiller med et kort skjema, og et ekte menneske fra teamet vårt følger opp på WhatsApp. Du betaler først med betalingsmåten du valgte, og deretter aktiverer vi tilgangen din når betalingen din er bekreftet.' },
         { steps: ORDER_STEPS },
         { p: `Gratis prøveperioder åpner snart: da kan du teste tjenesten i ${TRIAL} før du kjøper.` },
       ] },
@@ -162,21 +162,21 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'getting-started', name: 'Kom i gang', icon: 'rocket',
     title: 'Kom i gang med SYGMA TV+',
     metaTitle: 'Kom i gang med SYGMA TV+',
-    description: 'Slik fungerer SYGMA TV+, fra du velger abonnement til du er i gang: gratis prøveperiode, bestillingsskjema, kontakt og aktivering på WhatsApp, så betaling.',
+    description: 'Slik fungerer SYGMA TV+, fra du velger abonnement til du er i gang: gratis prøveperiode, skjema, betalingsinstruksjoner på WhatsApp, så aktivering.',
     summary: 'Fra valg av abonnement til første avspilling.',
     intro: 'Du kommer i gang med noen få steg. Du kan begynne med en gratis prøveperiode eller bestille direkte.',
-    prelaunch: { description: 'Slik kommer SYGMA TV+ til å fungere når bestilling og prøveperioder åpner: velg abonnement, bestillingsskjema, kontakt og aktivering på WhatsApp, betaling.', intro: 'Bestilling på nett og gratis prøveperioder åpner snart. Slik vil det fungere å komme i gang.' },
+    prelaunch: { description: 'Slik kommer SYGMA TV+ til å fungere når bestilling og prøveperioder åpner: velg abonnement, skjema, betalingsinstruksjoner på WhatsApp, aktivering.', intro: 'Bestilling på nett og gratis prøveperioder åpner snart. Slik vil det fungere å komme i gang.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'Stegene', body: [{ steps: [
         { title: 'Velg abonnement', text: 'Under «Abonnementer» velger du abonnement, varighet (12, 24 eller 36 måneder) og antall enheter.' },
         { title: 'Prøveperiode eller bestilling', text: 'Be om en gratis prøveperiode, eller send bestillingen med det korte skjemaet: e-postadresse, land og WhatsApp-nummer.' },
         { title: 'Vi kontakter deg på WhatsApp', text: 'Teamet vårt kontakter deg på WhatsApp, sender deg innloggingsopplysningene og forteller deg hvilken app du skal installere.' },
-        { title: 'Først aktivering, så betaling', text: `Ved bestilling aktiverer vi abonnementet ditt først — vanligvis ${F.usualActivation}. Du betaler når tilgangen din er aktiv.` },
+        { title: 'Først betaling, så aktivering', text: `Ved bestilling betaler du først med betalingsmåten du valgte. Når betalingen din er bekreftet, aktiverer vi abonnementet ditt — vanligvis ${F.usualActivation}.` },
         { title: 'Begynn å se', text: 'Installer appen, skriv inn innloggingsopplysningene og start avspillingen.' },
       ] }] },
       { id: 'good-to-know', icon: 'info', title: 'Greit å vite', body: [{ list: [
         'Du blir ikke belastet på dette nettstedet.',
-        'Du betaler etter at abonnementet ditt er aktivert, med en betalingsmåte som teamet vårt tilbyr.',
+        'Du betaler før aktiveringen, med betalingsmåten du velger i bestillingsskjemaet; teamet vårt sender instruksjonene på WhatsApp.',
         'Én gratis prøveperiode per kunde.',
         'Alle abonnementer inkluderer 1 enhet; du kan legge til flere, opptil 4.',
         'Abonnementene fornyes aldri automatisk.',
@@ -233,10 +233,10 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'ordering-payment', name: 'Bestilling og betaling', icon: 'card',
     title: 'Bestilling og betaling',
     metaTitle: 'Bestilling og betaling: slik fungerer det',
-    description: 'Slik bestiller du SYGMA TV+: send skjemaet, teamet vårt kontakter deg på WhatsApp og aktiverer tilgangen, så betaler du. Betalingsmåtene forklart.',
-    summary: 'Bestillingsskjema, aktivering, så betaling.',
-    intro: 'Du bestiller med et kort skjema. Teamet vårt kontakter deg på WhatsApp og aktiverer tilgangen din, og du betaler etter aktiveringen. Du blir ikke belastet på dette nettstedet.',
-    prelaunch: { description: 'Bestilling på nett åpner snart. Slik kommer bestillingen til å fungere: bestillingsskjema, kontakt og aktivering på WhatsApp, deretter betaling.', sections: { order: { title: 'Slik vil bestillingen fungere', body: [
+    description: 'Slik bestiller du SYGMA TV+: send skjemaet, betal etter instruksjonene på WhatsApp, så aktiverer vi tilgangen din. Betalingsmåtene forklart.',
+    summary: 'Bestillingsskjema, betaling, så aktivering.',
+    intro: 'Du bestiller med et kort skjema. Teamet vårt sender deg betalingsinstruksjonene på WhatsApp og aktiverer tilgangen din når betalingen din er bekreftet. Du blir ikke belastet på dette nettstedet.',
+    prelaunch: { description: 'Bestilling på nett åpner snart. Slik kommer bestillingen til å fungere: bestillingsskjema, betalingsinstruksjoner på WhatsApp, deretter aktivering.', sections: { order: { title: 'Slik vil bestillingen fungere', body: [
       { p: 'Bestilling på nett åpner snart. Du kan allerede nå sammenligne abonnementer, varigheter og priser under «Abonnementer».' },
       { steps: ORDER_STEPS },
     ] } } },
@@ -246,11 +246,11 @@ const HELP_TOPICS: InfoPage[] = [
         { steps: ORDER_STEPS },
       ] },
       { id: 'pay', icon: 'card', title: 'Når og hvordan betaler jeg?', body: [
-        { p: 'Du betaler etter at tilgangen din er aktivert — aldri på dette nettstedet. Vi ber ikke om betaling eller kortopplysninger her: teamet vårt sender deg betalingsmåtene på WhatsApp. Vi tar imot:' },
+        { p: 'Du betaler før aktiveringen — aldri på dette nettstedet. Vi ber ikke om betaling eller kortopplysninger her: du velger en betalingsmåte i bestillingsskjemaet, og teamet vårt sender deg instruksjonene på WhatsApp (med kort: en betalingslenke). Vi tar imot:' },
         { chips: [...F.paymentMethods], label: 'Betalingsmåter' },
         { note: 'Alle betalinger avtales manuelt med teamet vårt; ingen betaling trekkes automatisk på dette nettstedet. Teamet vårt forteller deg hvilke betalingsmåter som er tilgjengelige for bestillingen din.' },
       ] },
-      { id: 'activation', icon: 'clock', title: 'Hvor lang tid tar aktiveringen?', body: [{ p: `Teamet vårt aktiverer vanligvis tilgangen din ${F.usualActivation} — en vanlig behandlingstid, ikke en garanti. Du betaler når tilgangen din er aktiv.` }] },
+      { id: 'activation', icon: 'clock', title: 'Hvor lang tid tar aktiveringen?', body: [{ p: `Når betalingen din er bekreftet, aktiverer teamet vårt vanligvis tilgangen din ${F.usualActivation} — en vanlig behandlingstid, ikke en garanti.` }] },
       { id: 'emails', icon: 'mail', title: 'Hvilke e-poster får jeg?', body: [{ list: [
         'Rett etter at du har sendt skjemaet: en e-post som bekrefter at vi har mottatt bestillingen din.',
         CONFIRMATION_EMAIL,
@@ -339,7 +339,7 @@ const INFO_UI: InfoUi = {
     { k: 'Automatisk assistent', v: F.supportHours, small: 'Personlig hjelp på e-post og WhatsApp' },
     { k: 'Vanlig svartid', v: 'Under en time', small: 'Vanlig tid, ikke en garanti' },
     { k: 'Språk', v: String(F.languages.length), small: `${F.languages.join(' · ')}. Personlig hjelp får du på engelsk.` },
-    { k: 'Aktivering', v: 'Vanligvis < 1 time', small: 'Før betaling, etter at bestillingen er bekreftet' },
+    { k: 'Aktivering', v: 'Vanligvis < 1 time', small: 'Etter at betalingen er bekreftet' },
   ],
   aboutFacts: [
     { k: 'Etablert', v: F.established, small: F.basedIn },

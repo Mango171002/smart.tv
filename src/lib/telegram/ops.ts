@@ -8,11 +8,14 @@ import { getPriceTable } from '@/lib/price-source';
 import { computeQuote, isStreamCount, isTerm, isTier } from '@/lib/pricing';
 import { getServiceSupabase } from '@/lib/supabase/server';
 import { tg } from './api';
+import { PAYMENT_METHODS, PAYMENT_METHOD_OPS_LABEL, type PaymentMethod } from '@/config/payments';
 import {
   confirmKeyboard,
   CONFIRM_TTL_S,
   decodeCallback,
   escapeHtml,
+  formatAmount,
+  PAYMENT_ACTIONS,
   renderCard,
   RESULT_TOAST,
   shortRef,
@@ -56,14 +59,80 @@ async function call<T>(fn: string, args: Record<string, unknown> = {}): Promise<
 
 const DB_DOWN = '⚠️ Le bot n’arrive pas à joindre la base de données (clé Supabase manquante ou invalide).';
 
-/** Prelaunch (A6 / B11): answer to « Essai envoyé » / « Converti » while online requests are closed (≤ 200 chars). */
+/** Prelaunch (A6 / B11): answer to an action that e-mails the customer while online requests are closed (≤ 200 chars). */
 export const PRELAUNCH_REFUSED =
-  '⛔ Prélancement : « Essai envoyé » et « Converti » sont désactivés, aucun e-mail client n’est envoyé. Rien n’a changé — répondez au client par e-mail (procédure A6).';
+  '⛔ Prélancement : « Essai en cours », « Converti » et « Valider » sont désactivés, aucun e-mail client n’est envoyé. Rien n’a changé (procédure A6).';
 
-/** The action would send an e-mail to the customer: « Converti » (orders, trials) and « Essai envoyé » (trial requests). */
+/**
+ * The action would send an e-mail to the customer: « Valider » (order: subscription active), « Converti » (trial
+ * converted after payment) and « Essai en cours » (trial started).
+ */
 export function actionSendsCustomerEmail(action: string, kind: string | null | undefined): boolean {
-  return (action === 'convert' && kind !== 'support') || (action === 'contact' && kind === 'trial_request');
+  if (kind === 'support') return false;
+  return action === 'validate' || action === 'convert' || (action === 'start_trial' && kind === 'trial_request');
 }
+
+/** Actions that may e-mail the customer (checked against the prelaunch guard before anything changes). */
+const EMAIL_ACTIONS = ['validate', 'convert', 'start_trial'];
+
+/** Words accepted for the payment method in /paiement. */
+const METHOD_ALIASES: Record<string, PaymentMethod> = {
+  binance: 'binance_usdt', usdt: 'binance_usdt', binance_usdt: 'binance_usdt', crypto: 'binance_usdt',
+  paypal: 'paypal',
+  carte: 'card', card: 'card', cb: 'card',
+  virement: 'bank_transfer', banque: 'bank_transfer', bank: 'bank_transfer', bank_transfer: 'bank_transfer',
+};
+
+/** « 49 », « 49.9 », « 49,90 », « 1 049,00 » → minor units; null when malformed. */
+export function parseAmountMinor(raw: string): number | null {
+  const t = raw.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
+  if (!/^\d{1,7}(\.\d{1,2})?$/.test(t)) return null;
+  const minor = Math.round(Number(t) * 100);
+  return minor >= 1 ? minor : null;
+}
+
+export interface PaymentCommand {
+  ref: string;
+  amountMinor: number;
+  currency: string;
+  method: PaymentMethod;
+  reference: string;
+}
+
+/** /paiement <réf> <montant> <devise> <moyen> <référence de transaction…> — null when malformed. */
+export function parsePaymentCommand(args: string[]): PaymentCommand | null {
+  const [rawRef, rawAmount, rawCurrency, rawMethod, ...rest] = args;
+  const ref = (rawRef ?? '').replace(/^#/, '').toLowerCase();
+  const amountMinor = parseAmountMinor(rawAmount ?? '');
+  const currency = (rawCurrency ?? '').toUpperCase();
+  const method = METHOD_ALIASES[(rawMethod ?? '').toLowerCase()];
+  const reference = rest.join(' ').trim();
+  if (!/^[0-9a-f]{6,32}$/.test(ref) || !amountMinor || !/^[A-Z]{3,4}$/.test(currency) || !method) return null;
+  if (reference.length < 3 || reference.length > 120) return null;
+  return { ref, amountMinor, currency, method, reference };
+}
+
+const PAYMENT_USAGE =
+  'Utilisation : <code>/paiement A1B2C3 49.00 USD paypal 5TY12345AB</code>\n' +
+  'Référence de la fiche, montant reçu, devise (USD, EUR, USDT…), moyen (binance, paypal, carte, virement), référence de la transaction.\n' +
+  'Vérifiez d’abord la réception réelle du paiement. Ne notez jamais un numéro de carte ou un code.';
+
+const PAYMENT_ERROR: Record<string, string> = {
+  forbidden: '⛔ Réservé aux admins.',
+  invalid_payment: '⚠️ Montant, devise, moyen ou référence invalide.',
+  duplicate_reference: '⚠️ Cette référence de transaction est déjà enregistrée sur une autre commande.',
+  already_confirmed: 'ℹ️ Paiement déjà confirmé pour cette fiche — rien n’a changé.',
+  not_allowed: '⚠️ Impossible dans l’état actuel de la fiche.',
+  not_found: '⚠️ Fiche introuvable (ou déjà terminée).',
+  ambiguous: '⚠️ Référence ambiguë : donnez plus de caractères (ex. 8).',
+  bad_ref: '⚠️ Référence de fiche invalide.',
+};
+
+const ACTION_JOURNAL: Record<string, string> = {
+  contact: 'contacté', confirm_payment: 'paiement confirmé', validate: 'validée', start_trial: 'essai en cours',
+  end_trial: 'essai terminé', convert: 'converti', lose: 'sans suite', reopen: 'rouverte', answer: 'répondu', close: 'clôturé',
+  undo: '↩️ annulation',
+};
 
 function mailSuffix(sent: SendResult, ok: string): string {
   if (sent === 'sent') return ok;
@@ -179,6 +248,7 @@ const HELP = [
   '/id — votre identifiant Telegram',
   '/setup &lt;sujet&gt; — à écrire dans chaque sujet (commandes, paiements, livraisons, support, alertes)',
   '/attente — demandes en attente',
+  '/paiement &lt;réf&gt; &lt;montant&gt; &lt;devise&gt; &lt;moyen&gt; &lt;référence&gt; — confirmer un paiement reçu (admin)',
   '/stats — activité des dernières 24 h',
   '/addadmin &lt;id&gt; &lt;admin|vendeur&gt; &lt;nom&gt; — ajouter un membre (admin)',
   '/removeadmin &lt;id&gt; — retirer un membre (admin)',
@@ -266,8 +336,62 @@ async function handleCommand(m: TgMessage) {
     if (!s) return;
     await reply(
       m,
-      `<b>Dernières 24 h</b>\n🛒 Commandes : ${s.waitlist}\n🎁 Demandes d’essai : ${s.trials}\n🛟 Tickets support : ${s.support}\n📞 Contactés : ${s.contacted}\n🎉 Convertis : ${s.converted}\n⏳ En attente (total) : ${s.pending}`,
+      `<b>Dernières 24 h</b>\n🛒 Commandes : ${s.waitlist}\n🎁 Demandes d’essai : ${s.trials}\n🛟 Tickets support : ${s.support}\n📞 Contactés : ${s.contacted}\n💳 Paiements confirmés : ${s.paid ?? 0}\n✅ Commandes validées : ${s.validated ?? 0}\n🎉 Essais convertis : ${s.converted}\n⏳ En attente (total) : ${s.pending}`,
     );
+    return;
+  }
+  if (cmd === '/paiement') {
+    if (role !== 'admin') {
+      await reply(m, '⛔ Réservé aux admins.');
+      return;
+    }
+    const pc = parsePaymentCommand(args);
+    if (!pc) {
+      await reply(m, PAYMENT_USAGE);
+      return;
+    }
+    const found = await call<{ ok: boolean; code?: string; id?: string }>('ops_find_by_ref', { p_ref: pc.ref });
+    if (!found?.ok || !found.id) {
+      await reply(m, found ? (PAYMENT_ERROR[found.code ?? ''] ?? '⚠️ Échec.') : DB_DOWN);
+      return;
+    }
+    const before = await call<CardData>('ops_card_get', { p_request: found.id });
+    // Prelaunch guard: converting a trial e-mails the customer.
+    if (before && !areCustomerEmailsEnabled() && actionSendsCustomerEmail('convert', before.request.kind) && before.request.kind === 'trial_request') {
+      await reply(m, PRELAUNCH_REFUSED);
+      return;
+    }
+    const res = await call<{ ok: boolean; code?: string; card?: CardData }>('ops_confirm_payment', {
+      p_request: found.id,
+      p_actor: from.id,
+      p_actor_name: displayName(from),
+      p_amount_minor: pc.amountMinor,
+      p_currency: pc.currency,
+      p_method: pc.method,
+      p_reference: pc.reference,
+    });
+    if (!res) {
+      await reply(m, dbDown ? DB_DOWN : '⚠️ Échec, réessayez.');
+      return;
+    }
+    if (res.card?.card.chat_id && res.card.card.message_id) await editCard(res.card.card.chat_id, res.card.card.message_id, res.card, settings);
+    if (!res.ok || !res.card) {
+      await reply(m, PAYMENT_ERROR[res.code ?? ''] ?? '⚠️ Échec.');
+      return;
+    }
+    const r = res.card.request;
+    let mail = '';
+    if (r.kind === 'trial_request') mail = await sendConversionEmail(res.card);
+    const expected = await expectedPrice(res.card);
+    const warn = expected && (expected.currency !== pc.currency || expected.amountMinor !== pc.amountMinor)
+      ? `\n⚠️ Différent du prix du site (${escapeHtml(formatAmount(expected.amountMinor, expected.currency))}) — vérifiez.`
+      : '';
+    await reply(
+      m,
+      `✅ #${shortRef(r.id)} · paiement de <b>${escapeHtml(formatAmount(pc.amountMinor, pc.currency))}</b> (${escapeHtml(PAYMENT_METHOD_OPS_LABEL[pc.method])}) confirmé → <b>${statusLabel(res.card.card.status, r.kind)}</b>${escapeHtml(mail)}${warn}` +
+        (r.kind === 'launch_waitlist' ? '\nÉtape suivante : créez l’accès dans le panel revendeur, envoyez-le sur WhatsApp, puis « ✅ Valider ».' : ''),
+    );
+    await journal(settings, r.id, displayName(from), r.kind === 'trial_request' ? 'convert' : 'confirm_payment', res.card);
     return;
   }
   if (cmd === '/testemail') {
@@ -377,8 +501,30 @@ async function handleCallback(q: TgCallback) {
     if (data) await editCard(msg.chat.id, msg.message_id, data, settings);
     return answer('Confirmation expirée, recommencez', true);
   }
+  // Payment confirmation needs the amount actually received: the bot asks an administrator for /paiement.
+  if (PAYMENT_ACTIONS.includes(c.action)) {
+    if (role !== 'admin') return answer('⛔ Réservé aux admins', true);
+    const current = await call<CardData>('ops_card_get', { p_request: c.requestId });
+    if (!current) return answer(dbDown ? DB_DOWN : 'Demande introuvable', true);
+    const r = current.request;
+    const expected = await expectedPrice(current);
+    const method = (r.payment_method && (PAYMENT_METHODS as readonly string[]).includes(r.payment_method) ? r.payment_method : 'paypal') as PaymentMethod;
+    const amount = expected ? (expected.amountMinor / 100).toFixed(2) : '0.00';
+    await tg('sendMessage', {
+      chat_id: msg.chat.id,
+      message_thread_id: msg.message_thread_id,
+      text:
+        `💳 <b>Confirmer le paiement de #${shortRef(r.id)}</b>\n` +
+        'Vérifiez d’abord que le paiement est réellement reçu (compte, wallet ou banque), puis envoyez, en corrigeant le montant et la référence :\n' +
+        `<code>/paiement ${shortRef(r.id)} ${amount} ${expected?.currency ?? 'USD'} ${method} REFERENCE</code>` +
+        (expected ? `\nPrix du site : ${escapeHtml(formatAmount(expected.amountMinor, expected.currency))}` : ''),
+      parse_mode: 'HTML',
+      reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true },
+    });
+    return answer('Envoyez la commande /paiement (admin)');
+  }
   // Prelaunch guard (A6 / B11): an action that would e-mail the customer is refused before any change.
-  if (!areCustomerEmailsEnabled() && (c.action === 'convert' || c.action === 'contact')) {
+  if (!areCustomerEmailsEnabled() && EMAIL_ACTIONS.includes(c.action)) {
     const current = await call<CardData>('ops_card_get', { p_request: c.requestId });
     if (!current || actionSendsCustomerEmail(c.action, current.request.kind)) {
       if (current) await editCard(msg.chat.id, msg.message_id, current, settings);
@@ -395,28 +541,42 @@ async function handleCallback(q: TgCallback) {
   });
   if (!res) return answer('Erreur, réessayez', true);
   if (res.card) await editCard(msg.chat.id, msg.message_id, res.card, settings);
-  // « Converti » sends the thank-you e-mail to the customer, with an invoice when the plan is known.
+  // « Valider » (order paid and activated by hand) sends the « subscription active » e-mail with the amount paid.
   let mail = '';
-  if (res.ok && res.card && c.action === 'convert' && res.card.request.kind !== 'support') {
+  if (res.ok && res.card && c.action === 'validate' && res.card.request.kind === 'launch_waitlist') {
     mail = await sendConversionEmail(res.card);
   }
-  // « Essai envoyé » (trial requests) sends the « trial started » e-mail — once per request.
-  if (res.ok && res.card && c.action === 'contact' && res.card.request.kind === 'trial_request') {
+  // « Essai en cours » (trial requests) sends the « trial started » e-mail — once per request.
+  if (res.ok && res.card && c.action === 'start_trial' && res.card.request.kind === 'trial_request') {
     mail = await sendTrialStartedEmail(res.card);
   }
   const toast = res.ok ? `✅ Fait${mail}` : (RESULT_TOAST[res.code ?? ''] ?? 'Action impossible');
   await answer(toast, !res.ok && res.code !== 'stale');
 
-  // Silent one-line journal in the "alertes" topic for every successful action.
-  if (res.ok && res.card && typeof settings.chat_id === 'number' && typeof settings.thread_alertes === 'number') {
-    const r = res.card.request;
-    await tg('sendMessage', {
-      chat_id: settings.chat_id,
-      message_thread_id: settings.thread_alertes,
-      text: `#${shortRef(r.id)} · ${escapeHtml(displayName(q.from))} · ${c.action === 'undo' ? '↩️ annulation' : c.action === 'contact' && r.kind === 'trial_request' ? 'essai envoyé' : c.action} → <b>${statusLabel(res.card.card.status, r.kind)}</b>`,
-      parse_mode: 'HTML',
-      disable_notification: true,
-    });
+  if (res.ok && res.card) await journal(settings, res.card.request.id, displayName(q.from), c.action, res.card);
+}
+
+/** Silent one-line journal in the "alertes" topic for every successful action. */
+async function journal(settings: Settings, requestId: string, actor: string, action: string, card: CardData): Promise<void> {
+  if (typeof settings.chat_id !== 'number' || typeof settings.thread_alertes !== 'number') return;
+  await tg('sendMessage', {
+    chat_id: settings.chat_id,
+    message_thread_id: settings.thread_alertes,
+    text: `#${shortRef(requestId)} · ${escapeHtml(actor)} · ${ACTION_JOURNAL[action] ?? action} → <b>${statusLabel(card.card.status, card.request.kind)}</b>`,
+    parse_mode: 'HTML',
+    disable_notification: true,
+  });
+}
+
+/** Price of the order's plan in the site's price table (for comparison only — never recorded as paid). */
+async function expectedPrice(card: CardData): Promise<{ amountMinor: number; currency: string } | null> {
+  const r = card.request;
+  if (!isTier(r.tier) || !isTerm(r.term) || !isStreamCount(r.streams)) return null;
+  try {
+    const q = computeQuote((await getPriceTable()).table, { tier: r.tier, term: r.term, streams: r.streams });
+    return { amountMinor: q.amountMinor, currency: q.currency };
+  } catch {
+    return null;
   }
 }
 
@@ -426,8 +586,8 @@ async function handleCallback(q: TgCallback) {
  * and the amount when the plan is known. Returns the suffix of the toast.
  */
 async function sendTrialStartedEmail(card: CardData): Promise<string> {
-  // Not again if the trial was already marked as given before (undo + new click).
-  if (card.events.filter((e) => e.action === 'contact').length > 1) return ' · e-mail « essai activé » déjà envoyé';
+  // Not again if the trial was already started before (undo + new click).
+  if (card.events.filter((e) => e.action === 'start_trial').length > 1) return ' · e-mail « essai activé » déjà envoyé';
   const r = card.request;
   const sent = await sendCustomerEmail('trial_started', r.email, { name: r.name, phone: r.phone, trialDuration: siteConfig.trialDuration });
   return mailSuffix(sent, ' · 📧 e-mail « essai activé » envoyé');
@@ -439,7 +599,12 @@ async function sendConversionEmail(card: CardData): Promise<string> {
   if (!inv?.ok || !inv.number || !inv.issued_at) return ' · ⚠️ n° de commande non créé, e-mail non envoyé';
   if (!inv.new) return ` · confirmation ${inv.number} déjà envoyée`;
   const invoice: InvoiceData = { number: inv.number, issuedAt: inv.issued_at };
-  if (isTier(r.tier) && isTerm(r.term) && isStreamCount(r.streams)) {
+  if (card.payment) {
+    // Manual payment record confirmed by an administrator: the amount actually received (C3).
+    invoice.amountMinor = card.payment.amount_minor;
+    invoice.currency = card.payment.currency;
+    invoice.amountIsPaid = true;
+  } else if (isTier(r.tier) && isTerm(r.term) && isStreamCount(r.streams)) {
     try {
       const { table } = await getPriceTable();
       const q = computeQuote(table, { tier: r.tier, term: r.term, streams: r.streams });

@@ -276,7 +276,7 @@ select pg_temp.check((select full_name = 'Alice A.' from public.customers where 
 reset role;
 insert into private.ops_admins (telegram_id, name, role) values (111, 'Sara', 'seller'), (222, 'Omar', 'admin');
 insert into public.contact_requests (id, kind, name, email, phone, locale, consent_given, consent_text_version)
-values ('20000000-0000-4000-8000-000000000001', 'trial_request', 'Lead L.', 'lead@example.test', '+14155550123', 'en', true, 'test');
+values ('20000000-0000-4000-8000-000000000001', 'trial_request', 'Lead L.', 'lead@example.test', '+14155550124', 'en', true, 'test');
 
 set role anon;
 select pg_temp.expect_error($$select public.ops_get_settings()$$, '42501', 'anon cannot call ops functions');
@@ -302,10 +302,16 @@ select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 2
   'a recent action can be undone');
 select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 3, 'undo', 111, 'Sara') ->> 'code') = 'nothing_to_undo',
   'an undo cannot be undone into a loop');
-select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 3, 'convert', 111, 'Sara') -> 'card' -> 'card' ->> 'status') = 'converted',
-  'lead converted');
-select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 4, 'reopen', 111, 'Sara') ->> 'code') = 'not_allowed',
-  'only an admin can reopen a converted lead');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 3, 'convert', 222, 'Omar') ->> 'code') = 'payment_details_required',
+  'a trial cannot be converted without a recorded payment');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 3, 'start_trial', 111, 'Sara') -> 'card' -> 'card' ->> 'status') = 'trial_active',
+  'seller starts the trial (Trial in progress)');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000001', 111, 'Sara', 9900, 'USD', 'paypal', 'PP-TRIAL-1') ->> 'code') = 'forbidden',
+  'a seller cannot confirm a payment');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000001', 222, 'Omar', 9900, 'USD', 'paypal', 'PP-TRIAL-1') -> 'card' -> 'card' ->> 'status') = 'converted',
+  'trial converted by an admin with a recorded payment');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000001', 5, 'reopen', 111, 'Sara') ->> 'code') = 'not_allowed',
+  'a seller cannot reopen a converted trial');
 reset role;
 update private.ops_events set created_at = now() where false; -- no-op: journal stays untouched
 select pg_temp.expect_error($$update private.ops_events set reason = 'x'$$, '42501', 'the journal is append-only');
@@ -315,7 +321,7 @@ set role service_role;
 select pg_temp.check((public.ops_set_topic(111, 'support', -100123, 7) ->> 'code') = 'forbidden', 'only admins configure topics');
 select pg_temp.check((public.ops_set_topic(222, 'support', -100123, 7) ->> 'ok') = 'true', 'admin configures a topic');
 select pg_temp.check((public.ops_get_settings() ->> 'thread_support') = '7', 'topic thread id is stored');
-select pg_temp.check((select count(*) = 4 from jsonb_array_elements(public.ops_card_get('20000000-0000-4000-8000-000000000001') -> 'events')),
+select pg_temp.check((select count(*) = 5 from jsonb_array_elements(public.ops_card_get('20000000-0000-4000-8000-000000000001') -> 'events')),
   'every action is in the journal');
 reset role;
 set role anon;
@@ -350,13 +356,89 @@ reset role;
 set role service_role;
 select public.ops_card_open('20000000-0000-4000-8000-000000000002');
 select pg_temp.check(jsonb_array_length(public.ops_trial_followup_claim_due(interval '0 seconds')) = 0, 'no follow-up before the trial is given');
-select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000002', 1, 'contact', 111, 'Sara') -> 'card' -> 'card' ->> 'status') = 'contacted', 'trial given (Essai envoyé)');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000002', 1, 'contact', 111, 'Sara') -> 'card' -> 'card' ->> 'status') = 'contacted', 'trial request contacted');
+select pg_temp.check(jsonb_array_length(public.ops_trial_followup_claim_due(interval '0 seconds')) = 0, 'no follow-up while the trial has not started');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000002', 2, 'start_trial', 111, 'Sara') -> 'card' -> 'card' ->> 'status') = 'trial_active', 'trial in progress');
 select pg_temp.check(jsonb_array_length(public.ops_trial_followup_claim_due(interval '24 hours')) = 0, 'no follow-up before 24 h');
 select pg_temp.check(public.ops_trial_followup_claim_due(interval '0 seconds') = '[{"id": "20000000-0000-4000-8000-000000000002", "name": "Trial T.", "email": "trial2@example.test"}]'::jsonb, 'follow-up due once the delay has passed — converted trials are excluded');
 select pg_temp.check(jsonb_array_length(public.ops_trial_followup_claim_due(interval '0 seconds')) = 0, 'follow-up sent only once');
 select public.ops_trial_followup_release('20000000-0000-4000-8000-000000000002');
 select pg_temp.check(jsonb_array_length(public.ops_trial_followup_claim_due(interval '0 seconds')) = 1, 'a failed follow-up is retried');
 reset role;
+
+-- ---------------------------------------------------------------- Manual orders and payments (20261201120000)
+-- Order placed from the website (anon may insert the payment method, never read it back).
+insert into public.contact_requests (id, kind, email, phone, locale, interest_tier, interest_term, interest_streams, payment_method, consent_given, consent_text_version)
+values ('20000000-0000-4000-8000-000000000003', 'launch_waitlist', 'order@example.test', '+14155550111', 'en', 'plus', '12m', 1, 'binance_usdt', true, 'test');
+set role anon;
+insert into public.contact_requests (kind, email, phone, locale, interest_tier, interest_term, interest_streams, payment_method, consent_given, consent_text_version)
+values ('launch_waitlist', 'order2@example.test', '+14155550112', 'en', 'plus', '12m', 1, 'paypal', true, 'test');
+select pg_temp.check(true, 'the website may store the chosen payment method');
+select pg_temp.expect_error($$insert into public.contact_requests (kind, email, locale, payment_method, consent_given, consent_text_version)
+  values ('launch_waitlist', 'wu@example.test', 'en', 'western_union', true, 'test')$$, '23514', 'only the four approved payment methods are accepted');
+select pg_temp.expect_error($$select payment_method from public.contact_requests$$, '42501', 'anon cannot read payment methods back');
+select pg_temp.expect_error($$select * from private.ops_payments$$, '42501', 'anon cannot read the payment ledger');
+select pg_temp.expect_error($$select public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'x', 100, 'USD', 'paypal', 'REF1')$$, '42501', 'anon cannot confirm payments');
+-- One free trial per customer (same e-mail, or same WhatsApp number).
+select pg_temp.expect_error($$insert into public.contact_requests (kind, name, email, phone, locale, consent_given, consent_text_version)
+  values ('trial_request', 'Again', 'LEAD@example.test', '+14155550000', 'en', true, 'test')$$, 'PT409', 'a second trial with the same e-mail is refused');
+select pg_temp.expect_error($$insert into public.contact_requests (kind, name, email, phone, locale, consent_given, consent_text_version)
+  values ('trial_request', 'Again', 'other@example.test', '+14155550124', 'en', true, 'test')$$, 'PT409', 'a second trial with the same WhatsApp number is refused');
+insert into public.contact_requests (kind, name, email, phone, locale, consent_given, consent_text_version)
+values ('trial_request', 'New', 'fresh@example.test', '+14155550177', 'en', true, 'test');
+select pg_temp.check(true, 'a first trial for a new customer is accepted');
+reset role;
+
+set role service_role;
+select public.ops_card_open('20000000-0000-4000-8000-000000000003');
+select pg_temp.check((public.ops_card_get('20000000-0000-4000-8000-000000000003') -> 'request' ->> 'payment_method') = 'binance_usdt', 'the card shows the chosen payment method');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 1, 'validate', 222, 'Omar') ->> 'code') = 'payment_not_confirmed',
+  'an order cannot be validated before its payment is confirmed');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 1, 'confirm_payment', 222, 'Omar') ->> 'code') = 'payment_details_required',
+  'a payment cannot be confirmed without amount, currency, method and reference');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 1, 'contact', 111, 'Sara') -> 'card' -> 'card' ->> 'status') = 'contacted',
+  'order contacted on WhatsApp');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 0, 'USD', 'paypal', 'REF-0') ->> 'code') = 'invalid_payment', 'a zero amount is refused');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 4900, 'usd', 'paypal', 'REF-0') ->> 'code') = 'invalid_payment', 'a malformed currency is refused');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 4900, 'USD', 'moneygram', 'REF-0') ->> 'code') = 'invalid_payment', 'a removed payment method is refused');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 4900, 'USD', 'paypal', 'PP-TRIAL-1') ->> 'code') = 'duplicate_reference',
+  'a transaction reference cannot be used twice');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 4900, 'USDT', 'binance_usdt', 'BN-0001') -> 'card' -> 'card' ->> 'status') = 'paid',
+  'admin confirms the payment actually received');
+select pg_temp.check((public.ops_card_get('20000000-0000-4000-8000-000000000003') -> 'payment') @> '{"amount_minor": 4900, "currency": "USDT", "method": "binance_usdt", "reference": "BN-0001", "recorded_by": "Omar"}',
+  'the payment records amount, currency, method, reference and administrator');
+select pg_temp.check((public.ops_card_get('20000000-0000-4000-8000-000000000003') -> 'payment' ->> 'at') is not null, 'the payment records its timestamp');
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 4900, 'USDT', 'binance_usdt', 'BN-0002') ->> 'code') = 'already_confirmed',
+  'a second confirmation changes nothing');
+reset role;
+select pg_temp.check((select count(*) = 1 from private.ops_payments where request_id = '20000000-0000-4000-8000-000000000003'), 'one payment row per confirmation');
+set role service_role;
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 3, 'validate', 111, 'Sara') ->> 'code') = 'admin_only', 'a seller cannot validate an order');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 3, 'undo', 111, 'Sara') ->> 'code') = 'admin_only', 'a seller cannot undo a payment confirmation');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 3, 'undo', 222, 'Omar') -> 'card' -> 'card' ->> 'status') = 'contacted', 'admin undoes a mistaken confirmation');
+select pg_temp.check((public.ops_card_get('20000000-0000-4000-8000-000000000003') -> 'payment') = 'null'::jsonb, 'the undone payment is voided');
+reset role;
+select pg_temp.check((select count(*) = 2 from private.ops_payments where request_id = '20000000-0000-4000-8000-000000000003'), 'the voided payment stays in the ledger');
+set role service_role;
+select pg_temp.check((public.ops_confirm_payment('20000000-0000-4000-8000-000000000003', 222, 'Omar', 4900, 'USDT', 'binance_usdt', 'BN-0001') -> 'card' -> 'card' ->> 'status') = 'paid',
+  'a voided reference can be recorded again');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 5, 'validate', 222, 'Omar') -> 'card' -> 'card' ->> 'status') = 'validated', 'admin validates after manual activation');
+select pg_temp.check((public.ops_apply('20000000-0000-4000-8000-000000000003', 6, 'validate', 222, 'Omar') ->> 'code') = 'already_validated', 'an order is validated only once');
+select pg_temp.check((public.ops_find_by_ref('20000000000040008000000000000003') ->> 'code') = 'not_found', 'finished cards are not found by reference');
+select pg_temp.check((public.ops_find_by_ref('20000000000040008000000000000002') ->> 'id') = '20000000-0000-4000-8000-000000000002', 'a card in progress is found by reference');
+reset role;
+insert into public.contact_requests (id, kind, email, locale, consent_given, consent_text_version)
+values ('20000000-0000-4000-8000-000000000004', 'launch_waitlist', 'order4@example.test', 'en', true, 'test');
+set role service_role;
+select public.ops_card_open('20000000-0000-4000-8000-000000000004');
+select pg_temp.check((public.ops_find_by_ref('200000') ->> 'code') = 'ambiguous', 'an ambiguous short reference is refused');
+select pg_temp.check((public.ops_find_by_ref('zz') ->> 'code') = 'bad_ref', 'malformed references are refused');
+select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'validated') = '1', 'statistics count validated orders');
+reset role;
+select pg_temp.expect_error($$update private.ops_payments set amount_minor = 1$$, '42501', 'the payment ledger is append-only');
+select pg_temp.expect_error($$delete from private.ops_payments$$, '42501', 'payments cannot be deleted');
+select pg_temp.check((select proconfig @> array['search_path=""'] from pg_proc where oid = 'public.ops_confirm_payment(uuid, bigint, text, integer, text, text, text)'::regprocedure),
+  'payment confirmation has a fixed search_path');
 
 select 'PASSED: ' || count(*) || ' assertions' as result from _t;
 rollback;

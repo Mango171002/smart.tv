@@ -40,7 +40,9 @@ describe('French / English consistency', () => {
     expect(OWNER_FACTS_FR.languages).toHaveLength(OWNER_FACTS.languages.length);
     expect(OWNER_FACTS_FR.paymentMethods).toHaveLength(OWNER_FACTS.paymentMethods.length);
     // Brand and method names that are not translated stay identical.
-    for (const m of ['PayPal', 'Western Union', 'MoneyGram']) expect(OWNER_FACTS_FR.paymentMethods).toContain(m);
+    expect(OWNER_FACTS_FR.paymentMethods).toContain('PayPal');
+    // Western Union and MoneyGram were removed (owner, 01/12/2026).
+    expect(OWNER_FACTS_FR.paymentMethods.join(' ')).not.toMatch(/Western Union|MoneyGram/);
   });
 });
 

@@ -16,29 +16,29 @@ const PHONE = siteConfig.supportPhone ?? '';
 /** « 24 hours » → « 24 ore » (« una prova gratuita di 24 ore »). */
 const TRIAL = (siteConfig.trialDuration ?? '24 hours').replace(/^(\d+) hours?$/, (_, n: string) => (n === '1' ? '1 ora' : `${n} ore`));
 /** Postal address: only the country name is localised. */
-const ADDRESS = (siteConfig.legalAddress ?? '').replace(/United States$/, 'Stati Uniti');
+const ADDRESS = siteConfig.legalAddress ? siteConfig.legalAddress.replace(/United States$/, 'Stati Uniti') : null;
 
 export const OWNER_FACTS = {
   established: '2026',
   basedIn: 'Stati Uniti',
   supportHours: '24/7',
   usualReply: 'meno di un’ora',
-  usualActivation: 'entro un’ora dalla conferma del tuo ordine su WhatsApp',
+  usualActivation: 'entro un’ora',
   languages: ['Inglese', 'Francese', 'Arabo', 'Tedesco', 'Spagnolo', 'Italiano'],
-  paymentMethods: ['Carta Visa / Mastercard', 'PayPal', 'Criptovaluta (USDT tramite Binance)', 'Bonifico bancario', 'Western Union', 'MoneyGram'],
+  paymentMethods: ['Carta Visa / Mastercard', 'PayPal', 'Criptovaluta (USDT tramite Binance)', 'Bonifico bancario'],
 } as const;
 
 const F = OWNER_FACTS;
 
 const ORDER_STEPS = [
   { title: 'Scegli il tuo piano', text: 'Scegli sul nostro sito il piano, la durata e il numero di dispositivi. Il prezzo viene mostrato subito.' },
-  { title: 'Invia il tuo ordine', text: 'Compila il breve modulo d’ordine: la tua email, il tuo paese e il tuo numero WhatsApp. Nessun addebito su questo sito. Riceverai un’email che conferma la ricezione del tuo ordine.' },
-  { title: 'Ti contattiamo su WhatsApp', text: 'Un membro del nostro team ti contatta su WhatsApp per confermare il tuo ordine.' },
-  { title: 'Attiviamo il tuo abbonamento', text: `Ti inviamo su WhatsApp i dati di accesso e le istruzioni per la configurazione. L’attivazione avviene di solito ${F.usualActivation}.` },
-  { title: 'Effettui il pagamento', text: 'Una volta attivato il tuo accesso, paghi con uno dei metodi di pagamento proposti dal nostro team.' },
-  { title: 'Pagamento confermato', text: 'Quando avremo ricevuto e confermato il tuo pagamento, riceverai un’email con la conferma che il tuo abbonamento è attivo e il numero d’ordine.' },
+  { title: 'Invia il tuo ordine', text: 'Compila il breve modulo d’ordine: la tua email, il tuo paese, il tuo numero WhatsApp e il metodo di pagamento che preferisci. Nessun addebito su questo sito. Riceverai un’email che conferma la ricezione del tuo ordine.' },
+  { title: 'Ti contattiamo su WhatsApp', text: 'Un membro del nostro team ti contatta su WhatsApp per confermare il tuo ordine e ti invia le istruzioni per il pagamento con il metodo scelto.' },
+  { title: 'Effettui il pagamento', text: 'Paghi seguendo queste istruzioni (con la carta: un link di pagamento). Non inviare mai in un messaggio numeri di carta, codici di sicurezza o password bancarie.' },
+  { title: 'Pagamento confermato', text: 'Il nostro team verifica di aver ricevuto il tuo pagamento e lo conferma.' },
+  { title: 'Attiviamo il tuo abbonamento', text: `Ti inviamo su WhatsApp i dati di accesso e le istruzioni per la configurazione, di solito ${F.usualActivation}, dopo la conferma del pagamento. Riceverai un’email con la conferma che il tuo abbonamento è attivo e il numero d’ordine.` },
 ];
-const CONFIRMATION_EMAIL = 'Quando avremo ricevuto e confermato il tuo pagamento, riceverai un’email con la conferma che il tuo abbonamento è attivo, il numero d’ordine e i dettagli dell’abbonamento.';
+const CONFIRMATION_EMAIL = 'Quando il tuo pagamento sarà confermato e il tuo accesso attivato, riceverai un’email con la conferma che il tuo abbonamento è attivo, il numero d’ordine e i dettagli dell’abbonamento.';
 const LANGS = `${F.languages.slice(0, -1).map((l) => l.toLowerCase()).join(', ')} o ${F.languages[F.languages.length - 1]!.toLowerCase()}`;
 
 // ---------------------------------------------------------------- Chi siamo
@@ -57,7 +57,7 @@ const ABOUT: InfoPage = {
   name: 'Chi siamo',
   title: 'Chi è SYGMA TV+',
   metaTitle: 'Chi siamo: società, assistenza e impegni',
-  description: 'SYGMA TV+ è un marchio di intrattenimento digitale di Sygma TV LLC, fondata negli Stati Uniti nel 2026. Come funziona, i nostri impegni e l’assistenza.',
+  description: 'SYGMA TV+ è un marchio di intrattenimento digitale di Mushtarik LLC, fondata negli Stati Uniti nel 2026. Come funziona, i nostri impegni e l’assistenza.',
   intro: `SYGMA TV+ è un marchio internazionale di intrattenimento digitale, nato negli ${F.basedIn} nel ${F.established}. Offriamo abbonamenti streaming per TV, smartphone e computer, con un assistente automatico disponibile ${F.supportHours} e assistenza umana quando serve.`,
   icon: 'info',
   sections: [
@@ -85,7 +85,7 @@ const ABOUT: InfoPage = {
     {
       id: 'how', icon: 'rocket', title: 'Come funziona il servizio',
       body: [
-        { p: 'Ordini con un breve modulo e una persona vera del nostro team ti segue su WhatsApp. Prima attiviamo il tuo abbonamento: paghi solo quando il tuo accesso è attivo.' },
+        { p: 'Ordini con un breve modulo e una persona vera del nostro team ti segue su WhatsApp. Prima paghi con il metodo scelto, poi attiviamo il tuo accesso una volta confermato il pagamento.' },
         { steps: ORDER_STEPS },
         { p: `Hai ancora qualche dubbio? Chiedi prima una prova gratuita di ${TRIAL}: niente da pagare e niente da disdire.` },
       ],
@@ -94,7 +94,7 @@ const ABOUT: InfoPage = {
       id: 'commitments', icon: 'shield', title: 'I nostri impegni',
       body: [
         { list: [
-          'Prezzi chiari: il prezzo è indicato sul nostro sito prima dell’ordine e paghi solo dopo l’attivazione del tuo abbonamento.',
+          'Prezzi chiari: il prezzo è indicato sul nostro sito prima dell’ordine e il tuo abbonamento viene attivato appena il pagamento è confermato.',
           'Nessun rinnovo automatico: decidi tu se rinnovare.',
           'Soddisfatti o rimborsati per 7 giorni dall’attivazione; i clienti di UE e Regno Unito mantengono inoltre il diritto di recesso di 14 giorni.',
           'I tuoi dati sono usati solo per gestire la tua richiesta e il tuo abbonamento. Non li vendiamo mai.',
@@ -113,7 +113,7 @@ const ABOUT: InfoPage = {
     {
       id: 'payment', icon: 'card', title: 'Attivazione, pagamento e conferma',
       body: [
-        { p: `Nessun addebito su questo sito. Prima attiviamo il tuo abbonamento — di solito ${F.usualActivation} — e paghi quando il tuo accesso è attivo, con uno di questi metodi:` },
+        { p: `Nessun addebito su questo sito. Prima paghi, con uno di questi metodi; una volta confermato il pagamento, attiviamo il tuo abbonamento — di solito ${F.usualActivation}:` },
         { chips: [...F.paymentMethods], label: 'Metodi di pagamento' },
         { note: 'Ogni pagamento viene concordato manualmente con il nostro team su WhatsApp — nessuno viene addebitato automaticamente su questo sito. Il nostro team ti indica i metodi disponibili per il tuo ordine.' },
         { p: CONFIRMATION_EMAIL },
@@ -131,7 +131,7 @@ const ABOUT: InfoPage = {
         { p: 'I piani sono annuali (12, 24 o 36 mesi), con 1 dispositivo incluso e fino a 4. Le prove gratuite apriranno a breve: potrai provare il servizio sul tuo dispositivo prima di acquistare.' },
       ] },
       how: { body: [
-        { p: 'Ordini con un breve modulo e una persona vera del nostro team ti segue su WhatsApp. Prima attiviamo il tuo abbonamento: paghi solo quando il tuo accesso è attivo.' },
+        { p: 'Ordini con un breve modulo e una persona vera del nostro team ti segue su WhatsApp. Prima paghi con il metodo scelto, poi attiviamo il tuo accesso una volta confermato il pagamento.' },
         { steps: ORDER_STEPS },
         { p: `Le prove gratuite apriranno a breve: potrai provare il servizio per ${TRIAL} prima di acquistare.` },
       ] },
@@ -163,21 +163,21 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'getting-started', name: 'Primi passi', icon: 'rocket',
     title: 'Primi passi con SYGMA TV+',
     metaTitle: 'Primi passi con SYGMA TV+',
-    description: 'Come funziona SYGMA TV+, dalla scelta del piano alla visione: prova gratuita, modulo d’ordine, contatto e attivazione su WhatsApp, poi il pagamento.',
+    description: 'Come funziona SYGMA TV+, dalla scelta del piano alla visione: prova gratuita, modulo d’ordine, istruzioni di pagamento su WhatsApp, poi l’attivazione.',
     summary: 'Dalla scelta del piano alla prima visione.',
     intro: 'Bastano pochi passaggi per iniziare. Puoi partire da una prova gratuita oppure ordinare direttamente.',
-    prelaunch: { description: 'Come funzionerà SYGMA TV+ all’apertura di ordini e prove gratuite: scelta del piano, modulo d’ordine, contatto e attivazione su WhatsApp, poi il pagamento.', intro: 'Gli ordini online e le prove gratuite apriranno a breve. Ecco come si inizierà.' },
+    prelaunch: { description: 'Come funzionerà SYGMA TV+ all’apertura di ordini e prove gratuite: modulo d’ordine, istruzioni di pagamento su WhatsApp, poi l’attivazione.', intro: 'Gli ordini online e le prove gratuite apriranno a breve. Ecco come si inizierà.' },
     sections: [
       { id: 'steps', icon: 'rocket', title: 'I passaggi', body: [{ steps: [
         { title: 'Scegli il tuo piano', text: 'Nella sezione Piani, scegli il piano, la durata (12, 24 o 36 mesi) e il numero di dispositivi.' },
         { title: 'Prova o ordine', text: 'Richiedi una prova gratuita oppure invia il tuo ordine con il breve modulo: il tuo indirizzo email, il tuo paese e il tuo numero WhatsApp.' },
         { title: 'Ti contattiamo su WhatsApp', text: 'Il nostro team ti contatta su WhatsApp, ti invia i dati di accesso e ti indica quale app installare.' },
-        { title: 'Attivazione, poi pagamento', text: `Per un ordine, prima attiviamo il tuo abbonamento — di solito ${F.usualActivation}. Paghi quando il tuo accesso è attivo.` },
+        { title: 'Pagamento, poi attivazione', text: `Per un ordine, prima paghi con il metodo scelto. Una volta confermato il pagamento, attiviamo il tuo abbonamento — di solito ${F.usualActivation}.` },
         { title: 'Inizia a guardare', text: 'Installa l’app, inserisci i tuoi dati di accesso e avvia la riproduzione.' },
       ] }] },
       { id: 'good-to-know', icon: 'info', title: 'Buono a sapersi', body: [{ list: [
         'Nessun addebito su questo sito.',
-        'Paghi dopo l’attivazione del tuo abbonamento, con un metodo di pagamento proposto dal nostro team.',
+        'Paghi prima dell’attivazione, con il metodo scelto nel modulo d’ordine; il nostro team ti invia le istruzioni su WhatsApp.',
         'Una sola prova gratuita per cliente.',
         'Ogni piano include 1 dispositivo; puoi aggiungerne altri, fino a 4.',
         'I piani non si rinnovano mai automaticamente.',
@@ -234,10 +234,10 @@ const HELP_TOPICS: InfoPage[] = [
     slug: 'ordering-payment', name: 'Ordini e pagamento', icon: 'card',
     title: 'Ordini e pagamento',
     metaTitle: 'Ordini e pagamento: come funziona',
-    description: 'Come ordinare SYGMA TV+: invia il modulo, il nostro team ti contatta su WhatsApp e attiva il tuo accesso, poi paghi. Ecco i metodi di pagamento.',
-    summary: 'Modulo d’ordine, attivazione, poi pagamento.',
-    intro: 'Ordini con un breve modulo. Il nostro team ti contatta su WhatsApp e attiva il tuo accesso, e paghi dopo l’attivazione. Nessun addebito su questo sito.',
-    prelaunch: { description: 'Gli ordini online apriranno a breve. Come funzionerà l’ordine di SYGMA TV+: modulo d’ordine, contatto e attivazione su WhatsApp, poi il pagamento.', sections: { order: { title: 'Come funzionerà l’ordine', body: [
+    description: 'Come ordinare SYGMA TV+: invia il modulo, paga con le istruzioni ricevute su WhatsApp, poi attiviamo il tuo accesso. Ecco i metodi di pagamento.',
+    summary: 'Modulo d’ordine, pagamento, poi attivazione.',
+    intro: 'Ordini con un breve modulo. Il nostro team ti invia le istruzioni di pagamento su WhatsApp e attiva il tuo accesso una volta confermato il pagamento. Nessun addebito su questo sito.',
+    prelaunch: { description: 'Gli ordini online apriranno a breve. Come funzionerà l’ordine di SYGMA TV+: modulo d’ordine, istruzioni di pagamento su WhatsApp, poi l’attivazione.', sections: { order: { title: 'Come funzionerà l’ordine', body: [
       { p: 'Gli ordini online apriranno a breve. Puoi già confrontare piani, durate e prezzi nella sezione Piani.' },
       { steps: ORDER_STEPS },
     ] } } },
@@ -247,11 +247,11 @@ const HELP_TOPICS: InfoPage[] = [
         { steps: ORDER_STEPS },
       ] },
       { id: 'pay', icon: 'card', title: 'Quando e come pago?', body: [
-        { p: 'Paghi dopo l’attivazione del tuo accesso — mai su questo sito. Qui non ti chiediamo alcun pagamento né i dati della carta: il nostro team ti invia le opzioni di pagamento su WhatsApp. Metodi accettati:' },
+        { p: 'Paghi prima dell’attivazione — mai su questo sito. Qui non ti chiediamo alcun pagamento né i dati della carta: scegli un metodo nel modulo d’ordine e il nostro team ti invia le istruzioni su WhatsApp (con la carta: un link di pagamento). Metodi accettati:' },
         { chips: [...F.paymentMethods], label: 'Metodi di pagamento' },
         { note: 'Tutti i pagamenti vengono concordati manualmente con il nostro team; nessuno viene addebitato automaticamente su questo sito. Il nostro team ti indica i metodi disponibili per il tuo ordine.' },
       ] },
-      { id: 'activation', icon: 'clock', title: 'Quanto tempo richiede l’attivazione?', body: [{ p: `Il nostro team attiva di solito il tuo accesso ${F.usualActivation} — un tempo abituale, non una garanzia. Paghi quando il tuo accesso è attivo.` }] },
+      { id: 'activation', icon: 'clock', title: 'Quanto tempo richiede l’attivazione?', body: [{ p: `Una volta confermato il pagamento, il nostro team attiva di solito il tuo accesso ${F.usualActivation} — un tempo abituale, non una garanzia.` }] },
       { id: 'emails', icon: 'mail', title: 'Quali email riceverò?', body: [{ list: [
         'Subito dopo l’invio del modulo: un’email che conferma la ricezione del tuo ordine.',
         CONFIRMATION_EMAIL,
@@ -340,7 +340,7 @@ const INFO_UI: InfoUi = {
     { k: 'Assistente automatico', v: F.supportHours, small: 'Assistenza umana via email e WhatsApp' },
     { k: 'Tempo di risposta abituale', v: 'Meno di un’ora', small: 'Tempo abituale, non garantito' },
     { k: 'Lingue', v: String(F.languages.length), small: F.languages.join(' · ') },
-    { k: 'Attivazione', v: 'Di solito < 1 ora', small: 'Prima del pagamento, dopo la conferma dell’ordine' },
+    { k: 'Attivazione', v: 'Di solito < 1 ora', small: 'Dopo la conferma del pagamento' },
   ],
   aboutFacts: [
     { k: 'Fondazione', v: F.established, small: F.basedIn },

@@ -1,0 +1,109 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { CardData } from '@/lib/telegram/cards';
+
+/**
+ * Manual payment workflow (owner decisions 01/12/2026): the payment of an order is confirmed by an administrator
+ * in Telegram with /paiement — amount actually received, currency, method and transaction reference. Never from a
+ * button alone, never by a seller, never from the price table. These tests use mocks only: they verify the bot's
+ * logic, not a real payment or a real activation.
+ */
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+  vi.doUnmock('@/lib/supabase/server');
+  vi.doUnmock('@/lib/telegram/api');
+  vi.doUnmock('@/lib/email/send');
+  vi.resetModules();
+});
+
+describe('/paiement parsing', () => {
+  it('accepts the documented forms and normalises them', async () => {
+    const { parsePaymentCommand, parseAmountMinor } = await import('@/lib/telegram/ops');
+    expect(parsePaymentCommand(['#A1B2C3', '49.00', 'usd', 'PayPal', '5TY12345AB'])).toEqual({
+      ref: 'a1b2c3', amountMinor: 4900, currency: 'USD', method: 'paypal', reference: '5TY12345AB',
+    });
+    expect(parsePaymentCommand(['a1b2c3', '129,5', 'USDT', 'binance', 'tx', 'hash', '0xabc'])).toMatchObject({
+      amountMinor: 12950, currency: 'USDT', method: 'binance_usdt', reference: 'tx hash 0xabc',
+    });
+    expect(parsePaymentCommand(['a1b2c3', '99', 'EUR', 'virement', 'SEPA-REF-1'])?.method).toBe('bank_transfer');
+    expect(parsePaymentCommand(['a1b2c3', '99', 'EUR', 'carte', 'LINK-42'])?.method).toBe('card');
+    expect(parseAmountMinor('1 049,00')).toBe(104900);
+  });
+
+  it('refuses malformed or removed methods, zero amounts and missing references', async () => {
+    const { parsePaymentCommand } = await import('@/lib/telegram/ops');
+    expect(parsePaymentCommand(['a1b2c3', '49', 'USD', 'westernunion', 'REF1'])).toBeNull();
+    expect(parsePaymentCommand(['a1b2c3', '49', 'USD', 'moneygram', 'REF1'])).toBeNull();
+    expect(parsePaymentCommand(['a1b2c3', '0', 'USD', 'paypal', 'REF1'])).toBeNull();
+    expect(parsePaymentCommand(['a1b2c3', '-5', 'USD', 'paypal', 'REF1'])).toBeNull();
+    expect(parsePaymentCommand(['a1b2c3', '49', 'US', 'paypal', 'REF1'])).toBeNull();
+    expect(parsePaymentCommand(['a1b2c3', '49', 'USD', 'paypal'])).toBeNull();
+    expect(parsePaymentCommand(['zz', '49', 'USD', 'paypal', 'REF1'])).toBeNull();
+  });
+});
+
+const RID = '2a6f0c1e-3b4d-4e5f-8a9b-0c1d2e3f4a5b';
+const orderCard = (status: string): CardData => ({
+  request: {
+    id: RID, kind: 'launch_waitlist', name: 'Alex', email: 'alex@example.test', phone: '+14155550123', market: 'US', subject: null,
+    message: null, tier: 'plus', term: '12m', streams: 1, device: null, marketing: false, payment_method: 'paypal', created_at: '2026-12-01T10:00:00Z',
+  },
+  card: { flow: 'lead', status, version: 4, chat_id: -100123, thread_id: 7, message_id: 42 },
+  events: [],
+});
+
+async function harness(role: 'admin' | 'seller') {
+  const rpc = vi.fn(async (fn: string, args?: Record<string, unknown>) => {
+    if (fn === 'ops_actor_role') return { data: role, error: null };
+    if (fn === 'ops_get_settings') return { data: { chat_id: -100123 }, error: null };
+    if (fn === 'ops_find_by_ref') return { data: { ok: true, id: RID }, error: null };
+    if (fn === 'ops_card_get') return { data: orderCard('contacted'), error: null };
+    if (fn === 'ops_confirm_payment') {
+      const paid = orderCard('paid');
+      paid.payment = { amount_minor: args!.p_amount_minor as number, currency: args!.p_currency as string, method: args!.p_method as string, reference: args!.p_reference as string, recorded_by: 'Omar', at: '2026-12-01T11:00:00Z' };
+      return { data: { ok: true, card: paid }, error: null };
+    }
+    return { data: null, error: null };
+  });
+  const tg = vi.fn(async () => ({ message_id: 1 }));
+  const send = vi.fn(async () => 'sent');
+  vi.doMock('@/lib/supabase/server', () => ({ getServiceSupabase: () => ({ rpc }), getPublicSupabase: () => null }));
+  vi.doMock('@/lib/telegram/api', () => ({ tg }));
+  vi.doMock('@/lib/email/send', () => ({ sendCustomerEmail: send }));
+  const { handleUpdate } = await import('@/lib/telegram/ops');
+  const command = (text: string) =>
+    handleUpdate({ update_id: 1, message: { message_id: 9, chat: { id: -100123, type: 'supergroup' }, from: { id: 222, first_name: 'Omar' }, text } });
+  const replies = () => tg.mock.calls.filter((c) => (c as unknown[])[0] === 'sendMessage').map((c) => ((c as unknown[])[1] as { text: string }).text);
+  return { rpc, tg, send, command, replies };
+}
+
+describe('/paiement in Telegram', () => {
+  it('a seller cannot confirm a payment', async () => {
+    const h = await harness('seller');
+    await h.command('/paiement 2a6f0c 49.00 USD paypal 5TY12345AB');
+    expect(h.rpc).not.toHaveBeenCalledWith('ops_confirm_payment', expect.anything());
+    expect(h.replies()[0]).toContain('Réservé aux admins');
+  });
+
+  it('an admin records amount, currency, method, reference and identity; the order becomes « Payment confirmed », no e-mail yet', async () => {
+    const h = await harness('admin');
+    await h.command('/paiement 2a6f0c 49.00 USD paypal 5TY12345AB');
+    expect(h.rpc).toHaveBeenCalledWith('ops_confirm_payment', {
+      p_request: RID, p_actor: 222, p_actor_name: 'Omar', p_amount_minor: 4900, p_currency: 'USD', p_method: 'paypal', p_reference: '5TY12345AB',
+    });
+    expect(h.send).not.toHaveBeenCalled();
+    const text = h.replies().join('\n');
+    expect(text).toContain('paiement de <b>49,00 USD</b> (PayPal) confirmé');
+    expect(text).toContain('panel revendeur');
+    // The card is redrawn in place with the recorded payment.
+    expect(h.tg).toHaveBeenCalledWith('editMessageText', expect.objectContaining({ chat_id: -100123, message_id: 42 }));
+  });
+
+  it('a malformed command changes nothing and shows the usage', async () => {
+    const h = await harness('admin');
+    await h.command('/paiement 2a6f0c 49 USD moneygram REF');
+    expect(h.rpc).not.toHaveBeenCalledWith('ops_confirm_payment', expect.anything());
+    expect(h.replies()[0]).toContain('Utilisation');
+  });
+});

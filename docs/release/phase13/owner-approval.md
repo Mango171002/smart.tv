@@ -730,6 +730,16 @@ Applied on branch `claude/final-l10n` (details per language: « Owner decisions 
 | C4 | nl « Streamingbox/-stick », sv « Streamingbox/-sticka » | — |
 | N1–N5 | fr, nl, es, it, sv, de, nb editorial items | meta omissions accepted (N3); it IT-P1-062/066, nb NB-P1-062 left to the native reviewer |
 
+### A5-V — Owner visual validation of the final private staging (01/12/2026) and release gate
+
+- **Owner visual verification: COMPLETED AND APPROVED** (01/12/2026) — candidate `2a856d8` (branch `claude/final-l10n`),
+  staging Worker version `774bd786-ed45-4d54-a728-9f7e1a48db59`, all eight languages. Version A selected; Version B not to
+  be deployed.
+- Approval package: `docs/release/final/approval-package.xlsx` (sheets « Native – open », « Legal », « Owner ») and the
+  seven workbooks `docs/i18n/review-workbooks/review-<lang>.xlsx`.
+- **Release gate (unchanged):** A5 native P1–P3 sign-off ×7 (0/7 signed) + counsel answers on sheet « Legal » + explicit
+  owner authorization of the production push. Nothing here is a native or legal approval.
+
 ## Wording annex — current text and proposals
 
 **Every « Proposed » cell is a proposal for counsel review — not legal advice.** « Counsel to draft » = no proposal

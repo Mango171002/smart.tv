@@ -17,7 +17,7 @@ IT-P1-015,P1,high,/it/,Hero lead,prelaunch.home.heroLead,"Movies, series and liv
 IT-P1-016,P1,high,/it/,Benefits bar,prelaunch.home.orderBenefitTitle,Orders opening soon,Ordini in arrivo,20,layout: 16 / 20,,,,,,
 IT-P1-017,P1,high,/it/,Benefits bar,prelaunch.home.orderBenefitText,Compare the plans now,Confronta subito i piani,35,layout: 24 / 35,,,,,,
 IT-P1-018,P1,high,/it/,Benefits bar,prelaunch.home.trialBenefitText,Opening soon,In arrivo,35,layout: 9 / 35,,,,,,
-IT-P1-019,P1,high,/it/,"Benefits bar, support item",prelaunch.home.supportBenefitText,Human help by email,Aiuto umano via email,,"claims (Phase 13 D6/D8 text): keep the qualifiers, add no claim",New string in Phase 13 (aad188e): AI draft not covered by the earlier review; check in full.,,,,,
+IT-P1-019,P1,high,/it/,"Benefits bar, support item",prelaunch.home.supportBenefitText,Human help by email,Assistenza umana via email,,"claims (Phase 13 D6/D8 text): keep the qualifiers, add no claim",New string in Phase 13 (aad188e): AI draft not covered by the earlier review; check in full.,,,,,
 IT-P1-020,P1,high,/it/,home,prelaunch.ui.stripPlans,See the plans,Vedi i piani,,,New string in Phase 13 (aad188e): AI draft not covered by the earlier review; check in full.,,,,,
 IT-P1-021,P1,high,/it/,home,prelaunch.ui.legalBack,Back to the English site,Torna al sito in italiano,,,New string in Phase 13 (aad188e): AI draft not covered by the earlier review; check in full.,,,,,
 IT-P1-022,P1,high,/it/#plans,simulator point (PlanConfigurator) + CtaBanner,prelaunch.home.trialGuarantee,Free trials opening soon. 7-day money-back guarantee.,Prove gratuite in arrivo. Soddisfatti o rimborsati per 7 giorni.,,legal sign-off; contractual: do not change the meaning,,,,,,

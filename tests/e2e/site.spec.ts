@@ -140,9 +140,11 @@ test.describe('offers: Starter / Plus / Ultra + simulator', () => {
         await openHome(page, path);
         const bad = await page.locator('.tier-features li').evaluateAll((els) =>
           els
+            // Owner decision L2: the 4th line (« no automatic renewal ») may take two lines; nothing is ever cut off.
             .filter((li) => {
               const span = li.querySelector('span')!;
-              return li.getBoundingClientRect().height > 30 || span.scrollWidth > span.clientWidth + 1;
+              const fourth = li.parentElement ? [...li.parentElement.children].indexOf(li) === 3 : false;
+              return li.getBoundingClientRect().height > (fourth ? 50 : 30) || span.scrollWidth > span.clientWidth + 1;
             })
             .map((li) => li.textContent),
         );

@@ -33,11 +33,13 @@ test.describe('responsive layout', () => {
           // Plan cards (home): each feature stays on one line and its text inside the card.
           const tierOverflow = [...document.querySelectorAll('.tier-card')].flatMap((card) => {
             const cr = card.getBoundingClientRect();
+            // Owner decision L2 (01/12/2026): the 4th line (« no automatic renewal », full legal wording) may wrap
+            // onto two lines; every other line stays on one. All text stays inside the card.
             return [...card.querySelectorAll('.tier-features li')]
-              .filter((li) => {
+              .filter((li, i) => {
                 const text = document.createRange();
                 text.selectNodeContents(li);
-                return text.getBoundingClientRect().right > cr.right + 1 || li.getBoundingClientRect().height > 30;
+                return text.getBoundingClientRect().right > cr.right + 1 || li.getBoundingClientRect().height > (i === 3 ? 50 : 30);
               })
               .map((li) => li.textContent?.trim());
           });

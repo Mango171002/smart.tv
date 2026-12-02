@@ -161,3 +161,16 @@ now refused by the bot; the ledger is append-only so the row stays, marked as te
 Recovery readiness for removing `backup_20261202`: the Supabase daily backup of 02/12 04:23 UTC (before the
 migrations), every migration has a tested rollback, and the post-migration comparison showed 0 differences with the
 copy. Removal command, after approval: `drop schema backup_20261202 cascade;`
+
+## Technical closure (02/12/2026)
+
+- Migration `20261202130000_ops_exclude_test_records` applied after owner approval (recorded live as
+  20261202142940); original rows, journal and settings: 0 differences with the copy; 2 active administrators.
+- Production: commit `3c339f2`, Cloudflare version `7164baad-87c9-4e59-8b42-2c571962b2da` (owner-approved GitHub
+  environment). Deploy, Telegram webhook and smoke test successful; the Lighthouse step failed with the tool error
+  NO_NAVSTART (manual run on the live site: mobile 91 / 100 / 100 / 100, desktop 99 / 100 / 100 / 100).
+- Verified live: health, 8 languages, forms closed (contact 503, checkout 403 with the 5 commercial blockers),
+  unsigned webhooks refused, security headers, consent before tags, Monitor healthy (database, e-mails, Telegram),
+  statistics exclude the 2 test records.
+- `backup_20261202` deleted after owner approval (recovery: Supabase backup 02/12 04:23 UTC + tested rollbacks).
+- Previous production version for rollback: `7e568ea3-2627-4d0e-b85d-d5ec3c1ba683` (commit b516de0).

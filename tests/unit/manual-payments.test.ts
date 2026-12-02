@@ -107,3 +107,43 @@ describe('/paiement in Telegram', () => {
     expect(h.replies()[0]).toContain('Utilisation');
   });
 });
+
+describe('/test — internal test records for the real bot (owner request 02/12/2026)', () => {
+  it('admin only; creates a TEST INTERNE record and posts its card in the current chat, never a customer', async () => {
+    const rpc = vi.fn(async (fn: string) => {
+      if (fn === 'ops_actor_role') return { data: 'admin', error: null };
+      if (fn === 'ops_get_settings') return { data: { chat_id: -100123 }, error: null };
+      if (fn === 'ops_test_request') return { data: { ok: true, id: RID }, error: null };
+      if (fn === 'ops_card_open') return { data: { ...orderCard('new'), card: { ...orderCard('new').card, message_id: null, chat_id: null } }, error: null };
+      return { data: null, error: null };
+    });
+    const tg = vi.fn(async () => ({ message_id: 77 }));
+    vi.doMock('@/lib/supabase/server', () => ({ getServiceSupabase: () => ({ rpc }), getPublicSupabase: () => null }));
+    vi.doMock('@/lib/telegram/api', () => ({ tg }));
+    vi.doMock('@/lib/email/send', () => ({ sendCustomerEmail: vi.fn() }));
+    const { handleUpdate } = await import('@/lib/telegram/ops');
+    await handleUpdate({ update_id: 1, message: { message_id: 9, message_thread_id: 5, is_topic_message: true, chat: { id: -100555, type: 'supergroup' }, from: { id: 222, first_name: 'Omar' }, text: '/test commande' } });
+    expect(rpc).toHaveBeenCalledWith('ops_test_request', { p_actor: 222, p_kind: 'launch_waitlist' });
+    const sent = tg.mock.calls.find((c) => (c as unknown[])[0] === 'sendMessage') as unknown[];
+    expect(sent[1]).toMatchObject({ chat_id: -100555, message_thread_id: 5 });
+    expect((sent[1] as { text: string }).text).toMatch(/^🧪 <b>TEST INTERNE<\/b>/);
+    expect(rpc).toHaveBeenCalledWith('ops_card_attach', { p_request: RID, p_chat: -100555, p_thread: 5, p_message: 77 });
+  });
+
+  it('recognises only the records it creates, and the sender never e-mails the reserved test domain', async () => {
+    const { isInternalTestRecord } = await import('@/lib/telegram/ops');
+    expect(isInternalTestRecord({ name: 'TEST INTERNE', email: 'ops-test-20261202101500123@example.test' })).toBe(true);
+    expect(isInternalTestRecord({ name: 'TEST INTERNE', email: 'real.customer@gmail.com' })).toBe(false);
+    expect(isInternalTestRecord({ name: 'Alex', email: 'ops-test-1@example.test' })).toBe(false);
+    vi.stubEnv('FEATURE_CONTACT_FORM', 'true');
+    vi.stubEnv('SUPABASE_URL', 'https://x.supabase.co');
+    vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'k');
+    vi.stubEnv('BREVO_API_KEY', 'test');
+    const f = vi.fn();
+    vi.stubGlobal('fetch', f);
+    const { sendCustomerEmail } = await vi.importActual<typeof import('@/lib/email/send')>('@/lib/email/send');
+    expect(await sendCustomerEmail('trial_started', 'ops-test-1@example.test', {})).toBe('not_configured');
+    expect(f).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+});

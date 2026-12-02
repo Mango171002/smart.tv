@@ -293,3 +293,23 @@ describe('controlled operational test — prelaunch guard', () => {
     vi.stubEnv('FEATURE_CONTACT_FORM', 'true');
   });
 });
+
+describe('controlled operational test — /test record with the public forms closed (real-bot procedure)', () => {
+  it('an internal test order goes New → Contacted → Payment confirmed → Validated; its e-mail reaches only the team mailbox', async () => {
+    if (!available) return;
+    vi.stubEnv('FEATURE_CONTACT_FORM', 'false');
+    expect(replies(await command(SELLER, '/test commande'))).toContain('Réservé aux admins');
+    const before = tgCalls.length;
+    await command(ADMIN, '/test commande');
+    const posted = tgCalls.slice(before).find((c) => c.method === 'sendMessage')!;
+    expect(String(posted.body.text)).toMatch(/^🧪 <b>TEST INTERNE<\/b>/);
+    const id = psql(`select id from public.contact_requests where name = 'TEST INTERNE' and kind = 'launch_waitlist' order by created_at desc limit 1;`).trim();
+    await click(SELLER, id, 'contact');
+    await command(ADMIN, `/paiement ${ref(id)} 69.00 USD paypal TEST-INTERNAL-0001`);
+    emails.length = 0;
+    expect(toast(await click(ADMIN, id, 'validate', { confirm: true }))).toMatch(/^✅ Fait/);
+    expect((await card(id)).card.status).toBe('validated');
+    expect(emails.map((e) => [e.kind, e.to])).toEqual([['request_confirmed', 'support@sygmatv.com']]);
+    vi.stubEnv('FEATURE_CONTACT_FORM', 'true');
+  });
+});

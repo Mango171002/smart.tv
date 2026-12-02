@@ -19,6 +19,7 @@ end $$;
 
 drop function if exists public.ops_confirm_payment(uuid, bigint, text, integer, text, text, text);
 drop function if exists public.ops_find_by_ref(text);
+drop function if exists public.ops_test_request(bigint, text);
 
 -- previous versions (20261114230000, 20261114200000, 20261114210000, 20261115130000, 20261116220000)
 create or replace function private.ops_card_json(p_request uuid) returns jsonb

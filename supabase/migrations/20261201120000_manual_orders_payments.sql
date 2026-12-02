@@ -394,6 +394,29 @@ begin
 end;
 $$;
 
+-- ---------------------------------------------------------------- 7b. internal test records (controlled bot test)
+-- /test commande | /test essai (administrators only): creates a clearly identified internal record so the real bot can
+-- be tested end to end without opening the public forms. Name « TEST INTERNE », an undeliverable @example.test address
+-- and a fictitious +1 555 number. The bot never e-mails these addresses (the team mailbox receives the e-mails instead).
+create or replace function public.ops_test_request(p_actor bigint, p_kind text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_id uuid;
+  v_tag text := to_char(now() at time zone 'UTC', 'YYYYMMDDHH24MISS') || lpad((floor(random() * 1000))::int::text, 3, '0');
+begin
+  if private.ops_role(p_actor) is distinct from 'admin' then return jsonb_build_object('ok', false, 'code', 'forbidden'); end if;
+  if p_kind not in ('launch_waitlist', 'trial_request') then return jsonb_build_object('ok', false, 'code', 'bad_kind'); end if;
+  insert into public.contact_requests (kind, name, email, phone, locale, country_code, interest_tier, interest_term, interest_streams,
+                                       payment_method, consent_given, consent_text_version)
+  values (p_kind::public.contact_kind, 'TEST INTERNE', 'ops-test-' || v_tag || '@example.test',
+          '+1555' || lpad((floor(random() * 10000000))::int::text, 7, '0'), 'en', 'US',
+          case when p_kind = 'launch_waitlist' then 'plus' end, case when p_kind = 'launch_waitlist' then '12m' end,
+          case when p_kind = 'launch_waitlist' then 1 end, case when p_kind = 'launch_waitlist' then 'paypal' end,
+          true, 'ops-test')
+  returning id into v_id;
+  return jsonb_build_object('ok', true, 'id', v_id);
+end $$;
+
 -- ---------------------------------------------------------------- 8. least privilege
 do $$
 declare f text;
@@ -401,7 +424,7 @@ begin
   foreach f in array array[
     'public.ops_apply(uuid, integer, text, bigint, text, text)',
     'public.ops_confirm_payment(uuid, bigint, text, integer, text, text, text)',
-    'public.ops_find_by_ref(text)',
+    'public.ops_find_by_ref(text)', 'public.ops_test_request(bigint, text)',
     'public.ops_pending(integer)', 'public.ops_stats(timestamptz)',
     'public.ops_review_claim_due(interval, integer)', 'public.ops_trial_followup_claim_due(interval, integer)']
   loop

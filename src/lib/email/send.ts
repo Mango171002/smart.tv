@@ -20,6 +20,8 @@ export async function sendCustomerEmail(kind: EmailKind, to: string, data: Email
   // Prelaunch (A6 / B11): never e-mail a customer while online requests are closed — defence in depth behind the
   // guards of the Telegram bot and the scheduled route.
   if (!areCustomerEmailsEnabled() && to.trim().toLowerCase() !== TEAM_MAILBOX) return 'prelaunch_blocked';
+  // Internal test records of the operations bot (/test): never sent to the provider.
+  if (/^ops-test-\d+@example\.test$/i.test(to.trim())) return 'not_configured';
   const key = process.env.BREVO_API_KEY;
   if (!key) return 'not_configured';
   const { subject, html, text } = renderEmail(kind, data);

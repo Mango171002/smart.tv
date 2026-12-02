@@ -1,4 +1,31 @@
-# Migration 20261201120000 — execution plan (production project `gsxgfefpkosrlflggdxv`)
+# Pending migrations — execution plan (production project `gsxgfefpkosrlflggdxv`)
+
+## Live inspection (read-only, 02/12/2026)
+
+- Access verified: project « Smart TV », organization Mushtarik LLC (plan Pro: daily backups), eu-central-1,
+  Postgres 17, status healthy. `the-rise-dev` untouched.
+- Applied live: the 22 migrations up to `trial_followups`. **Not applied: `20261124120000_locales_8_languages`,
+  `20261124130000_retention_purge`, `20261201120000_manual_orders_payments`.**
+- Consequence (launch-critical): the live check still accepts only `en` / `fr` for a request's language — with the
+  forms open, every request from the de / es / it / nl / sv / nb pages would be refused. Applying
+  `20261124120000` fixes it.
+- Schema drift: none. Functions (30), columns (128), constraints (86), table and column grants are identical to a
+  database built from the repository at the same level (hash comparison).
+- Data: 19 requests (11 orders, 8 trials, all `en`), 18 cards (12 new, 3 contacted, 3 converted), 1 active admin,
+  Telegram settings present. Every trial has a name and a phone (required by `20261124130000`); one e-mail / one
+  phone appears on two trials (kept; the new « one trial per customer » rule applies to new requests only).
+- Rehearsal: the three migrations applied in order, one transaction each, on that identical copy with rows mirroring
+  the live data (legacy « converted » card, duplicate trial): all OK; legacy card readable; German request accepted;
+  rollback of `20261201120000` OK. Production Monitor (02/12 00:18 UTC): database, e-mails and Telegram webhook healthy.
+- `20261124130000` installs the retention functions only; no purge runs (the scheduled route stays disabled while
+  `RETENTION_PURGE_ENABLED` is unset).
+
+## Approval requested
+
+« Apply 20261124120000, 20261124130000 and 20261201120000 to gsxgfefpkosrlflggdxv » — in that order, after the
+backup of step 1. Rollbacks: `supabase/rollback/` (one file per migration, reverse order).
+
+# Migration 20261201120000 — details
 
 Status: **prepared, NOT applied.** Requires the owner's explicit approval before step 3.
 
@@ -8,7 +35,7 @@ Status: **prepared, NOT applied.** Requires the owner's explicit approval before
 | Migration | `supabase/migrations/20261201120000_manual_orders_payments.sql` |
 | Rollback | `supabase/rollback/20261201120000_manual_orders_payments.rollback.sql` |
 | Tested | Throw-away PostgreSQL 16 + Supabase role shim: full history + seeds (`npm run db:test`, 156 assertions), operational test of the bot against it (`npm run test:ops`), rollback then re-apply, double apply (idempotent), and the prerequisite guard (stops with no change when a prerequisite is missing). |
-| Effect | Additive: column `contact_requests.payment_method`, table `private.ops_payments` (append-only), trigger « one trial per customer », wider status/action CHECKs, replaced service_role-only functions, new functions `ops_confirm_payment`, `ops_find_by_ref`. No existing row is changed or deleted. |
+| Effect | Additive: column `contact_requests.payment_method`, table `private.ops_payments` (append-only), trigger « one trial per customer », wider status/action CHECKs, replaced service_role-only functions, new functions `ops_confirm_payment`, `ops_find_by_ref`, `ops_test_request` (admin-only internal test records). No existing row is changed or deleted. |
 | Order of release | Migration first, then the application version that uses it (the bot calls `ops_confirm_payment`). The current production code keeps running after the migration (same function signatures); its « Converti » button is then refused by the database (payment record required) until the new code is deployed. |
 
 ## 0. Read-only checks (no change) — SQL editor of the project
@@ -71,3 +98,21 @@ Then Dashboard → Advisors (security and performance): no new warning. Then dep
   code is already live, then roll the database back.
 - Full restore (last resort, loses later writes): Dashboard → Database → Backups → restore the backup of step 1, or
   PITR to the minute before step 3.
+
+## 6. Real-bot test procedure (after the migrations and the technical deployment, public forms still closed)
+
+In a private Telegram topic of the operations group (or a private chat with the bot), as an administrator:
+
+1. `/test commande` → a card « 🧪 TEST INTERNE » appears here (plan Plus 12 months, PayPal, 555 number).
+2. Check the **💬 Écrire sur WhatsApp** button opens WhatsApp on the test number (do not send anything).
+3. As a seller account: press **📞 Contacté**; try **💳 Paiement reçu** → refused (admins only).
+4. As admin: **💳 Paiement reçu** → the bot proposes `/paiement …`; send it with reference `TEST-INTERNAL-0001`.
+   Send it again → « déjà confirmé ». Double-click any button → « Déjà traité ».
+5. **✅ Valider** → status Validée; the « subscription active » e-mail arrives in **support@sygmatv.com only**.
+6. `/test essai` → **📞 Contacté** → **🎁 Essai en cours** (e-mail to support@sygmatv.com) → **⏱ Essai terminé** →
+   **🎉 Converti** → `/paiement … TEST-INTERNAL-0002` → Converti (e-mail to support@sygmatv.com).
+7. `/attente` and `/stats` show the test records; the « alertes » topic shows one line per action.
+
+Test records stay in the database (journal and payment ledger are append-only), clearly identified by the name
+« TEST INTERNE », the `ops-test-…@example.test` address and the consent version `ops-test`; they consume order
+numbers (SYG-…), which the tax adviser should know if gap-free numbering is required.

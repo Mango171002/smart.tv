@@ -440,5 +440,17 @@ select pg_temp.expect_error($$delete from private.ops_payments$$, '42501', 'paym
 select pg_temp.check((select proconfig @> array['search_path=""'] from pg_proc where oid = 'public.ops_confirm_payment(uuid, bigint, text, integer, text, text, text)'::regprocedure),
   'payment confirmation has a fixed search_path');
 
+-- ---------------------------------------------------------------- Internal test records (/test)
+set role anon;
+select pg_temp.expect_error($$select public.ops_test_request(222, 'launch_waitlist')$$, '42501', 'anon cannot create internal test records');
+reset role;
+set role service_role;
+select pg_temp.check((public.ops_test_request(111, 'launch_waitlist') ->> 'code') = 'forbidden', 'a seller cannot create internal test records');
+select pg_temp.check((public.ops_test_request(222, 'support') ->> 'code') = 'bad_kind', 'only order and trial test records');
+select pg_temp.check((public.ops_test_request(222, 'trial_request') ->> 'ok') = 'true', 'admin creates an internal test trial');
+reset role;
+select pg_temp.check((select bool_and(name = 'TEST INTERNE' and email ~ '^ops-test-[0-9]+@example\.test$' and phone ~ '^\+1555[0-9]{7}$')
+  from public.contact_requests where consent_text_version = 'ops-test'), 'test records are clearly identified (name, reserved domain, 555 number)');
+
 select 'PASSED: ' || count(*) || ' assertions' as result from _t;
 rollback;

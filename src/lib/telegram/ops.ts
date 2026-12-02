@@ -72,6 +72,15 @@ export function actionSendsCustomerEmail(action: string, kind: string | null | u
   return action === 'validate' || action === 'convert' || (action === 'start_trial' && kind === 'trial_request');
 }
 
+/**
+ * Internal test record created by /test (name « TEST INTERNE », undeliverable @example.test address). Its e-mails go to
+ * the team mailbox only, so the prelaunch guard does not apply to it.
+ */
+export function isInternalTestRecord(r: { name: string | null; email: string }): boolean {
+  return r.name === 'TEST INTERNE' && /^ops-test-[0-9]+@example\.test$/.test(r.email);
+}
+const recipientOf = (r: { name: string | null; email: string }) => (isInternalTestRecord(r) ? TEST_EMAIL_TO : r.email);
+
 /** Actions that may e-mail the customer (checked against the prelaunch guard before anything changes). */
 const EMAIL_ACTIONS = ['validate', 'convert', 'start_trial'];
 
@@ -249,6 +258,7 @@ const HELP = [
   '/setup &lt;sujet&gt; — à écrire dans chaque sujet (commandes, paiements, livraisons, support, alertes)',
   '/attente — demandes en attente',
   '/paiement &lt;réf&gt; &lt;montant&gt; &lt;devise&gt; &lt;moyen&gt; &lt;référence&gt; — confirmer un paiement reçu (admin)',
+  '/test &lt;commande|essai&gt; — fiche de TEST INTERNE dans cette discussion (admin, e-mails vers support@sygmatv.com)',
   '/stats — activité des dernières 24 h',
   '/addadmin &lt;id&gt; &lt;admin|vendeur&gt; &lt;nom&gt; — ajouter un membre (admin)',
   '/removeadmin &lt;id&gt; — retirer un membre (admin)',
@@ -340,6 +350,36 @@ async function handleCommand(m: TgMessage) {
     );
     return;
   }
+  if (cmd === '/test') {
+    if (role !== 'admin') {
+      await reply(m, '⛔ Réservé aux admins.');
+      return;
+    }
+    const kind = ({ commande: 'launch_waitlist', essai: 'trial_request' } as const)[(args[0] ?? '').toLowerCase() as 'commande' | 'essai'];
+    if (!kind) {
+      await reply(m, 'Utilisation : <code>/test commande</code> ou <code>/test essai</code> — crée une fiche TEST INTERNE ici (aucun client, e-mails vers support@sygmatv.com).');
+      return;
+    }
+    const made = await call<{ ok: boolean; code?: string; id?: string }>('ops_test_request', { p_actor: from.id, p_kind: kind });
+    if (!made?.ok || !made.id) {
+      await reply(m, made?.code === 'forbidden' ? '⛔ Réservé aux admins.' : dbDown ? DB_DOWN : '⚠️ Échec, réessayez.');
+      return;
+    }
+    const data = await call<CardData>('ops_card_open', { p_request: made.id });
+    if (!data) return;
+    const thread = m.is_topic_message ? m.message_thread_id : undefined;
+    const view = renderCard(data, tz(settings));
+    const sent = await tg<{ message_id: number }>('sendMessage', {
+      chat_id: m.chat.id,
+      message_thread_id: thread,
+      text: `🧪 <b>TEST INTERNE</b> — aucun client réel\n\n${view.text}`,
+      parse_mode: 'HTML',
+      reply_markup: view.reply_markup,
+      link_preview_options: { is_disabled: true },
+    });
+    if (sent) await call('ops_card_attach', { p_request: made.id, p_chat: m.chat.id, p_thread: thread ?? null, p_message: sent.message_id });
+    return;
+  }
   if (cmd === '/paiement') {
     if (role !== 'admin') {
       await reply(m, '⛔ Réservé aux admins.');
@@ -356,8 +396,8 @@ async function handleCommand(m: TgMessage) {
       return;
     }
     const before = await call<CardData>('ops_card_get', { p_request: found.id });
-    // Prelaunch guard: converting a trial e-mails the customer.
-    if (before && !areCustomerEmailsEnabled() && actionSendsCustomerEmail('convert', before.request.kind) && before.request.kind === 'trial_request') {
+    // Prelaunch guard: converting a trial e-mails the customer (internal test records e-mail the team mailbox only).
+    if (before && !areCustomerEmailsEnabled() && !isInternalTestRecord(before.request) && before.request.kind === 'trial_request') {
       await reply(m, PRELAUNCH_REFUSED);
       return;
     }
@@ -526,7 +566,7 @@ async function handleCallback(q: TgCallback) {
   // Prelaunch guard (A6 / B11): an action that would e-mail the customer is refused before any change.
   if (!areCustomerEmailsEnabled() && EMAIL_ACTIONS.includes(c.action)) {
     const current = await call<CardData>('ops_card_get', { p_request: c.requestId });
-    if (!current || actionSendsCustomerEmail(c.action, current.request.kind)) {
+    if (!current || (actionSendsCustomerEmail(c.action, current.request.kind) && !isInternalTestRecord(current.request))) {
       if (current) await editCard(msg.chat.id, msg.message_id, current, settings);
       return answer(current ? PRELAUNCH_REFUSED : dbDown ? DB_DOWN : PRELAUNCH_REFUSED, true);
     }
@@ -590,7 +630,7 @@ async function sendTrialStartedEmail(card: CardData): Promise<string> {
   // Not again if the trial was already started before (undo + new click).
   if (card.events.filter((e) => e.action === 'start_trial').length > 1) return ' · e-mail « essai activé » déjà envoyé';
   const r = card.request;
-  const sent = await sendCustomerEmail('trial_started', r.email, { name: r.name, phone: r.phone, trialDuration: siteConfig.trialDuration });
+  const sent = await sendCustomerEmail('trial_started', recipientOf(r), { name: r.name, phone: r.phone, trialDuration: siteConfig.trialDuration });
   return mailSuffix(sent, ' · 📧 e-mail « essai activé » envoyé');
 }
 
@@ -615,7 +655,7 @@ async function sendConversionEmail(card: CardData): Promise<string> {
       // Price not found: the e-mail is sent without the amount.
     }
   }
-  const sent = await sendCustomerEmail('request_confirmed', r.email, {
+  const sent = await sendCustomerEmail('request_confirmed', recipientOf(r), {
     name: r.name, email: r.email, phone: r.phone, tier: r.tier, term: r.term, streams: r.streams, invoice,
   });
   return mailSuffix(sent, ` · 📧 confirmation ${inv.number} envoyée au client`);

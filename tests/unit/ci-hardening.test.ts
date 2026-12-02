@@ -114,3 +114,27 @@ describe('staging deploys in two steps (versions upload + versions deploy): rout
     for (const block of steps.split(/\n(?= {6}- )/)) if (/\| tee/.test(block)) expect(block).toMatch(/set -o pipefail/);
   });
 });
+
+describe('Lighthouse audit (NO_NAVSTART fix, 02/12/2026): same quality gate, pinned browser, tool errors only retried', () => {
+  const script = readFileSync('scripts/lighthouse-audit.sh', 'utf8');
+  it('thresholds and median of 3 runs unchanged', () => {
+    expect(script).toContain("const min = { performance: p === 'mobile' ? 80 : 90, accessibility: 90, 'best-practices': 90 };");
+    expect(script).toContain('const r = runs[1]; // median performance run');
+    expect(script).toMatch(/for i in 1 2 3; do/);
+    expect(script).toContain('process.exitCode = 1');
+  });
+  it("browser pinned to Playwright's Chromium; only a run without scores (runtimeError) is retried, at most twice", () => {
+    expect(script).toContain("require('playwright').chromium.executablePath()");
+    expect(script).toMatch(/!r\.runtimeError && \['performance', 'accessibility', 'best-practices'\]\.every/);
+    expect(script).toMatch(/for attempt in 1 2 3; do/);
+    expect(script).toContain('LIGHTHOUSE_VERSION=13.6.0');
+  });
+  it('the deploy and the audit-only workflow run the same script; the deploy step can still fail', () => {
+    const deploy = raw('deploy-cloudflare.yml');
+    const step = deploy.slice(deploy.indexOf('- name: Lighthouse audit'), deploy.indexOf('- name: IndexNow — notify'));
+    expect(step).toContain('bash scripts/lighthouse-audit.sh https://sygmatv.com/');
+    expect(step).not.toMatch(/continue-on-error/);
+    expect(raw('lighthouse.yml')).toContain('bash scripts/lighthouse-audit.sh https://sygmatv.com/');
+    expect(raw('lighthouse.yml')).not.toMatch(/secrets\./);
+  });
+});

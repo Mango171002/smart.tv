@@ -1,0 +1,32 @@
+name: Lighthouse (live site, audit only)
+
+# Same audit as the production deploy (scripts/lighthouse-audit.sh) against https://sygmatv.com, without deploying
+# anything: validates the audit itself. Three independent runners for a stability check. No secret is used.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/commercial-manual']
+    paths: ['scripts/lighthouse-audit.sh', '.github/workflows/lighthouse.yml', '.github/workflows/deploy-cloudflare.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium >/dev/null
+      - name: Lighthouse audit of the live site (mobile + desktop)
+        run: |
+          set -o pipefail
+          bash scripts/lighthouse-audit.sh https://sygmatv.com/ "$RUNNER_TEMP/lighthouse" | tee -a "$GITHUB_STEP_SUMMARY"

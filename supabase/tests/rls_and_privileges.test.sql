@@ -475,5 +475,29 @@ select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'paid')::i
 select pg_temp.check(public.ops_review_claim_due(interval '0 seconds') @> '[]'::jsonb and not (public.ops_review_claim_due(interval '0 seconds')::text like '%ops-test%'), 'test records never get a review invitation');
 reset role;
 
+-- ---------------------------------------------------------------- Private tester mode (20261203100000)
+set role anon;
+select pg_temp.expect_error($$select public.ops_tester_insert('{"kind":"trial_request","name":"X","email":"x@example.test","phone":"+15555550999"}')$$, '42501', 'the website cannot store tester requests directly');
+select pg_temp.expect_error($$select public.ops_tester_revoke(222)$$, '42501', 'anon cannot revoke tester links');
+reset role;
+set role service_role;
+select set_config('test.tester1', public.ops_tester_insert('{"kind":"trial_request","name":"Colleague One","email":"colleague@example.test","phone":"+15555550998","locale":"fr","country_code":"FR"}')::text, false);
+select pg_temp.check(public.ops_card_open(current_setting('test.tester1')::uuid) -> 'request' ->> 'internal_test' = 'true', 'a tester request is an internal test record (card flag)');
+select pg_temp.check(public.ops_tester_insert('{"kind":"trial_request","name":"Colleague One","email":"colleague@example.test","phone":"+15555550998"}') is not null,
+  'a colleague may test the trial several times');
+select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'trials')::int
+  = (select count(*) from public.contact_requests where kind = 'trial_request' and created_at >= now() - interval '1 hour' and consent_text_version <> 'ops-test')::int,
+  'tester trials are not counted as real trials');
+select pg_temp.check((public.ops_tester_revoke(111) ->> 'code') = 'forbidden', 'a seller cannot revoke tester links');
+select pg_temp.check((public.ops_tester_revoke(222) ->> 'epoch')::int = 1, 'first revocation sets epoch 1');
+select pg_temp.check((public.ops_tester_revoke(222) ->> 'epoch')::int = 2, 'each revocation invalidates the previous links');
+select pg_temp.check((public.ops_get_settings() ->> 'tester_epoch')::int = 2, 'the epoch is readable by the server');
+reset role;
+set role anon;
+insert into public.contact_requests (kind, name, email, phone, locale, consent_given, consent_text_version)
+values ('trial_request', 'Real', 'colleague@example.test', '+15555550998', 'en', true, 'test');
+select pg_temp.check(true, 'a test trial never blocks a real trial with the same e-mail or number');
+reset role;
+
 select 'PASSED: ' || count(*) || ' assertions' as result from _t;
 rollback;

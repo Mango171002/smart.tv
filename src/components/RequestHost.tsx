@@ -1,5 +1,6 @@
 'use client';
 
+import { useTesterMode } from '@/lib/tester-client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '@/i18n/config';
@@ -25,7 +26,10 @@ function returnFocus(opener: HTMLElement | null) {
   target?.focus();
 }
 
-export function RequestHost({ locale, dict, ordersOpen = true }: { locale: Locale; dict: Pick<Dictionary, 'request' | 'forms' | 'common' | 'prelaunch'>; ordersOpen?: boolean }) {
+export function RequestHost({ locale, dict, ordersOpen: ordersOpenProp = true }: { locale: Locale; dict: Pick<Dictionary, 'request' | 'forms' | 'common' | 'prelaunch'>; ordersOpen?: boolean }) {
+  // Private tester mode: the forms open for invited colleagues only (the server re-checks the signed cookie).
+  const tester = useTesterMode();
+  const ordersOpen = ordersOpenProp || tester;
   const [mode, setMode] = useState<RequestMode | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -38,8 +42,24 @@ export function RequestHost({ locale, dict, ordersOpen = true }: { locale: Local
     return () => window.removeEventListener('open-request', onOpen);
   }, []);
 
-  if (!mode) return null;
+  // Visible only to invited testers (internal, French like the operations bot).
+  const testerBanner = tester ? (
+    <div
+      role="status"
+      data-testid="tester-banner"
+      style={{ position: 'fixed', left: 12, bottom: 12, zIndex: 60, maxWidth: 'calc(100vw - 96px)', padding: '8px 12px', borderRadius: 10, background: '#facc15', color: '#111', fontSize: 13, fontWeight: 600, boxShadow: '0 4px 14px rgba(0,0,0,.35)' }}
+    >
+      🧪 Mode test équipe — vos demandes ne sont pas de vraies commandes.{' '}
+      {/* An API route (sets cookies, then redirects), not a page: a plain link on purpose. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/api/tester?off=1" style={{ color: '#111', textDecoration: 'underline' }}>Quitter</a>
+    </div>
+  ) : null;
+
+  if (!mode) return testerBanner;
   return (
+    <>
+    {testerBanner}
     <RequestDialog
       mode={mode}
       locale={locale}
@@ -50,5 +70,6 @@ export function RequestHost({ locale, dict, ordersOpen = true }: { locale: Local
         requestAnimationFrame(() => returnFocus(opener.current));
       }}
     />
+    </>
   );
 }

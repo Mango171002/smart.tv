@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, CircleCheck, CreditCard, Gift, Mail, MapP
 import { toE164 } from '@/lib/phone';
 import { track } from '@/lib/analytics';
 import { siteConfig } from '@/config/site';
-import { authorizedPaymentMethods, type PaymentMethod } from '@/config/payments';
+import { authorizedPaymentMethods, PAYMENT_METHODS, type PaymentMethod } from '@/config/payments';
+import { useTesterMode } from '@/lib/tester-client';
 import { Brand } from './Brand';
 import { PrelaunchNotice } from './PrelaunchNotice';
 
@@ -62,7 +63,9 @@ export function CheckoutDialog({
   const [email, setEmail] = useState('');
   const [device, setDevice] = useState<DeviceChoice>('smart_tv');
   // Only the methods authorized for this business are offered (siteConfig.paymentMethods). No payment data is collected.
-  const methods = authorizedPaymentMethods();
+  // Private tester mode: the four methods are offered so colleagues can test every path (never a real payment).
+  const tester = useTesterMode();
+  const methods: readonly PaymentMethod[] = tester ? PAYMENT_METHODS : authorizedPaymentMethods();
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | ''>(methods.length === 1 ? methods[0]! : '');
   const [country, setCountry] = useState('');
   // WhatsApp number: calling code follows the chosen country until the visitor picks another one.

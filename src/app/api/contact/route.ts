@@ -5,12 +5,13 @@ import { authorizedPaymentMethods } from '@/config/payments';
 import { checkSameOrigin, clientIp, jsonError, readJson } from '@/lib/http';
 import { isContactFormEnabled } from '@/lib/features';
 import { createRateLimiter } from '@/lib/rate-limit';
-import { getPublicSupabase } from '@/lib/supabase/server';
+import { getPublicSupabase, getServiceSupabase } from '@/lib/supabase/server';
 import { contactSchema, DEVICE_DETAILS, isOrderTerritoryAllowed } from '@/lib/validation';
 import { getPriceTable } from '@/lib/price-source';
 import { computeQuote } from '@/lib/pricing';
 import { notifyNewRequest } from '@/lib/telegram/ops';
-import { sendCustomerEmail } from '@/lib/email/send';
+import { sendCustomerEmail, TEAM_MAILBOX } from '@/lib/email/send';
+import { isTesterRequest } from '@/lib/tester';
 
 const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
 
@@ -21,7 +22,10 @@ const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
  */
 export async function POST(req: Request) {
   if (!checkSameOrigin(req)) return jsonError(403, 'forbidden_origin');
-  if (!isContactFormEnabled()) return jsonError(503, 'contact_unavailable');
+  // Private tester mode (signed link from /lientest): the forms work for invited colleagues only; their requests are
+  // stored as internal test records — never sales — and every e-mail goes to the team mailbox.
+  const tester = await isTesterRequest(req);
+  if (!tester && !isContactFormEnabled()) return jsonError(503, 'contact_unavailable');
   const rl = limiter.check(`contact:${clientIp(req)}`);
   if (!rl.allowed) return jsonError(429, 'rate_limited', {}, { 'Retry-After': String(rl.retryAfterSeconds) });
 
@@ -40,21 +44,18 @@ export async function POST(req: Request) {
   if (input.website) return NextResponse.json({ ok: true });
   // B9 territory gate (after the FEATURE_CONTACT_FORM gate): orders and free trials only from licensed territories —
   // the form's country and Cloudflare's visitor country must both be licensed. Empty list = every order / trial refused.
-  if (input.kind !== 'support' && !isOrderTerritoryAllowed(siteConfig.licensedTerritories, input.country, req.headers.get('cf-ipcountry'))) {
+  if (!tester && input.kind !== 'support' && !isOrderTerritoryAllowed(siteConfig.licensedTerritories, input.country, req.headers.get('cf-ipcountry'))) {
     return jsonError(403, 'territory_not_licensed');
   }
   // Orders are sales: refused while any launch blocker remains (rights, seller identity, authorized payment methods,
   // tax rules, SALES_ENABLED) and for a payment method that is not authorized for this business.
-  if (input.kind === 'launch_waitlist') {
+  if (!tester && input.kind === 'launch_waitlist') {
     const blockers = getLaunchBlockers();
     if (blockers.length > 0) return jsonError(403, 'sales_disabled');
     if (!authorizedPaymentMethods().includes(input.paymentMethod)) return jsonError(403, 'payment_method_unavailable');
   }
 
-  const supabase = getPublicSupabase();
-  if (!supabase) return jsonError(503, 'contact_unavailable');
-
-  const { error } = await supabase.from('contact_requests').insert({
+  const row = {
     kind: input.kind,
     email: input.email,
     name: input.name ?? null,
@@ -74,8 +75,17 @@ export async function POST(req: Request) {
     marketing_opt_in: input.marketing === true,
     consent_given: true,
     consent_text_version: siteConfig.consentTextVersion,
-  });
-
+  };
+  let error: { code?: string } | null = null;
+  if (tester) {
+    const service = getServiceSupabase() as unknown as { rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ error: { code?: string } | null }> } | null;
+    if (!service) return jsonError(503, 'contact_unavailable');
+    ({ error } = await service.rpc('ops_tester_insert', { p: row }));
+  } else {
+    const supabase = getPublicSupabase();
+    if (!supabase) return jsonError(503, 'contact_unavailable');
+    ({ error } = await supabase.from('contact_requests').insert(row));
+  }
   if (error) {
     // Duplicate waitlist entry: answer success to avoid revealing who is registered.
     if (error.code === '23505') {
@@ -94,7 +104,7 @@ export async function POST(req: Request) {
   after(() => notifyNewRequest(input.kind, input.email).catch((e) => console.warn('[contact] telegram', (e as Error).message)));
   // Acknowledgement e-mail to the customer (trial request / pre-registration; support answers come from the team).
   if (input.kind === 'trial_request') {
-    after(() => sendCustomerEmail('trial_received', input.email, { name: input.name, phone: input.phone }).then(() => undefined));
+    after(() => sendCustomerEmail('trial_received', tester ? TEAM_MAILBOX : input.email, { name: input.name, phone: input.phone, internalTest: tester }).then(() => undefined));
   } else if (input.kind === 'launch_waitlist') {
     const { tier, term, streams } = input;
     after(async () => {
@@ -108,7 +118,7 @@ export async function POST(req: Request) {
           // No price for this plan: the e-mail is sent without it.
         }
       }
-      await sendCustomerEmail('preregistration_received', input.email, { name: input.name, tier, term, streams, quote });
+      await sendCustomerEmail('preregistration_received', tester ? TEAM_MAILBOX : input.email, { name: input.name, tier, term, streams, quote, internalTest: tester });
     });
   }
   return NextResponse.json({ ok: true }, { status: 201 });

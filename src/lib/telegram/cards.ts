@@ -41,6 +41,8 @@ export interface CardData {
     device_detail?: string | null;
     /** Payment method chosen on the order form (manual payment). */
     payment_method?: string | null;
+    /** Internal test record (bot /test or a colleague in tester mode) — set by the database. */
+    internal_test?: boolean;
     marketing: boolean | null;
     created_at: string;
   };
@@ -107,8 +109,8 @@ export const PAYMENT_ACTIONS: readonly Action[] = ['confirm_payment', 'convert']
  * Internal test record created by /test (name « TEST INTERNE », undeliverable ops-test-…@example.test address).
  * Same definition as private.is_internal_test() in the database (which also checks the reserved consent version).
  */
-export function isInternalTestRecord(r: { name: string | null; email: string }): boolean {
-  return r.name === 'TEST INTERNE' && /^ops-test-[0-9]+@example\.test$/.test(r.email);
+export function isInternalTestRecord(r: { name: string | null; email: string; internal_test?: boolean }): boolean {
+  return r.internal_test === true || (r.name === 'TEST INTERNE' && /^ops-test-[0-9]+@example\.test$/.test(r.email));
 }
 
 /** First line of every test card, kept through every status change. */

@@ -8,6 +8,7 @@ import { getPriceTable } from '@/lib/price-source';
 import { computeQuote, isStreamCount, isTerm, isTier } from '@/lib/pricing';
 import { getServiceSupabase } from '@/lib/supabase/server';
 import { tg } from './api';
+import { signTesterToken, TESTER_TTL_S } from '@/lib/tester';
 import { PAYMENT_METHODS, PAYMENT_METHOD_OPS_LABEL, type PaymentMethod } from '@/config/payments';
 import {
   confirmKeyboard,
@@ -75,7 +76,7 @@ export function actionSendsCustomerEmail(action: string, kind: string | null | u
 
 /** Internal test records (/test): their e-mails go to the team mailbox only, so the prelaunch guard does not apply. */
 export { isInternalTestRecord };
-const recipientOf = (r: { name: string | null; email: string }) => (isInternalTestRecord(r) ? TEST_EMAIL_TO : r.email);
+const recipientOf = (r: { name: string | null; email: string; internal_test?: boolean }) => (isInternalTestRecord(r) ? TEST_EMAIL_TO : r.email);
 
 /** Actions that may e-mail the customer (checked against the prelaunch guard before anything changes). */
 const EMAIL_ACTIONS = ['validate', 'convert', 'start_trial'];
@@ -257,6 +258,8 @@ const HELP = [
   '/attente — demandes en attente',
   '/paiement &lt;réf&gt; &lt;montant&gt; &lt;devise&gt; &lt;moyen&gt; &lt;référence&gt; — confirmer un paiement reçu (admin)',
   '/test &lt;commande|essai&gt; — fiche de TEST INTERNE dans cette discussion (admin, e-mails vers support@sygmatv.com)',
+  '/lientest — lien privé (72 h) qui ouvre les formulaires du site à des collègues testeurs (admin)',
+  '/fintest — désactive tous les liens testeurs (admin)',
   '/stats — activité des dernières 24 h',
   '/addadmin &lt;id&gt; &lt;admin|vendeur&gt; &lt;nom&gt; — ajouter un membre (admin)',
   '/removeadmin &lt;id&gt; — retirer un membre (admin)',
@@ -346,6 +349,33 @@ async function handleCommand(m: TgMessage) {
       m,
       `<b>Dernières 24 h</b> (hors tests)\n🛒 Commandes : ${s.waitlist}\n🎁 Demandes d’essai : ${s.trials}\n🛟 Tickets support : ${s.support}\n📞 Contactés : ${s.contacted}\n💳 Paiements de commandes confirmés : ${s.paid ?? 0}\n✅ Commandes validées : ${s.validated ?? 0}\n🎉 Essais convertis : ${s.converted}\n💰 Paiements confirmés (commandes + essais) : ${s.payments ?? (s.paid ?? 0) + (s.converted ?? 0)}\n⏳ En attente (total) : ${s.pending}` +
         (s.tests ? `\n🧪 Fiches de test (exclues) : ${s.tests}` : ''),
+    );
+    return;
+  }
+  if (cmd === '/lientest' || cmd === '/fintest') {
+    if (role !== 'admin') {
+      await reply(m, '⛔ Réservé aux admins.');
+      return;
+    }
+    if (cmd === '/fintest') {
+      const res = await call<{ ok: boolean; epoch?: number }>('ops_tester_revoke', { p_actor: from.id });
+      await reply(m, res?.ok ? '🔒 Mode testeur fermé : tous les liens testeurs sont désactivés.' : dbDown ? DB_DOWN : '⚠️ Échec, réessayez.');
+      return;
+    }
+    const epoch = typeof settings.tester_epoch === 'number' ? settings.tester_epoch : 0;
+    const expiresAt = Math.floor(Date.now() / 1000) + TESTER_TTL_S;
+    const token = await signTesterToken(expiresAt, epoch);
+    if (!token) {
+      await reply(m, '⚠️ Lien impossible à créer (jeton du bot absent).');
+      return;
+    }
+    const link = `${siteConfig.siteUrl}/api/tester?t=${token}`;
+    const until = new Intl.DateTimeFormat('fr-FR', { timeZone: tz(settings), day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(expiresAt * 1000));
+    await reply(
+      m,
+      `🧪 <b>Lien testeur</b> (valable jusqu’au ${until}) — à envoyer uniquement aux collègues testeurs :\n${escapeHtml(link)}\n\n` +
+        'Avec ce lien, commandes, essais et contact fonctionnent sur le site pour eux seuls. Leurs demandes arrivent ici comme fiches TEST INTERNE (jamais des ventes) et les e-mails partent vers support@sygmatv.com. ' +
+        'Ne créez pas de vrais accès dans le panel. Pour tout fermer : /fintest',
     );
     return;
   }

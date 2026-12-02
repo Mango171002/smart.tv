@@ -1,5 +1,6 @@
 'use client';
 
+import { useTesterMode } from '@/lib/tester-client';
 import dynamic from 'next/dynamic';
 import {
   ArrowRight,
@@ -105,7 +106,10 @@ export interface ConfiguratorProps {
   children?: ReactNode;
 }
 
-export function PlanConfigurator({ locale, table, dict, ordersOpen = true, children }: ConfiguratorProps) {
+export function PlanConfigurator({ locale, table, dict, ordersOpen: ordersOpenProp = true, children }: ConfiguratorProps) {
+  // Private tester mode: the forms open for invited colleagues only (the server re-checks the signed cookie).
+  const tester = useTesterMode();
+  const ordersOpen = ordersOpenProp || tester;
   const [tier, setTier] = useState<Tier>('plus');
   const [term, setTerm] = useState<Term>('12m');
   const [streams, setStreams] = useState<StreamCount>(1);

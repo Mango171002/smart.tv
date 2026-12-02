@@ -30,7 +30,8 @@ function sh(cmd: string) {
   return asPostgres ? execFileSync('su', ['postgres', '-c', cmd], { stdio: 'pipe' }) : execFileSync('bash', ['-c', cmd], { stdio: 'pipe' });
 }
 const lit = (v: unknown): string =>
-  v === null || v === undefined ? 'null' : typeof v === 'number' || typeof v === 'boolean' ? String(v) : `'${String(v).replace(/'/g, "''")}'`;
+  v === null || v === undefined ? 'null' : typeof v === 'number' || typeof v === 'boolean' ? String(v)
+    : typeof v === 'object' ? `'${JSON.stringify(v).replace(/'/g, "''")}'::jsonb` : `'${String(v).replace(/'/g, "''")}'`;
 const sqlError = (e: unknown) => {
   const msg = String((e as { stderr?: string }).stderr ?? e);
   return { code: /ERROR:\s+([0-9A-Z]{5}):/.exec(msg)?.[1] ?? 'XX000', message: msg.split('\n')[0] ?? msg };
@@ -87,6 +88,7 @@ vi.mock('@/lib/telegram/api', () => ({
   safeEqual: (a: string, b: string) => a === b,
 }));
 vi.mock('@/lib/email/send', () => ({
+  TEAM_MAILBOX: 'support@sygmatv.com',
   sendCustomerEmail: async (kind: string, to: string, data: Record<string, unknown>) => {
     emails.push({ kind, to, data });
     return 'sent';
@@ -116,11 +118,11 @@ const CHAT = -1009999;
 const ORIGIN = 'http://shop.test';
 let ip = 1;
 
-async function post(body: Record<string, unknown>) {
+async function post(body: Record<string, unknown>, cookie?: string) {
   const { POST } = await import('@/app/api/contact/route');
   const res = await POST(new Request(`${ORIGIN}/api/contact`, {
     method: 'POST',
-    headers: { host: 'shop.test', origin: ORIGIN, 'content-type': 'application/json', 'x-forwarded-for': `198.51.100.${ip++}`, 'cf-ipcountry': 'FR' },
+    headers: { host: 'shop.test', origin: ORIGIN, 'content-type': 'application/json', 'x-forwarded-for': `198.51.100.${ip++}`, 'cf-ipcountry': 'FR', ...(cookie ? { cookie } : {}) },
     body: JSON.stringify(body),
   }));
   await Promise.all(pendingAfter.splice(0));
@@ -319,6 +321,30 @@ describe('controlled operational test — /test record with the public forms clo
     const stats = (await serviceClient.rpc('ops_stats', { p_since: new Date(Date.now() - 3_600_000).toISOString() })).data as Record<string, number>;
     expect(stats.tests).toBe(1);
     expect(stats.payments).toBe(2); // the real-flow order of this file + its converted trial
+    vi.stubEnv('FEATURE_CONTACT_FORM', 'true');
+  });
+});
+
+
+describe('controlled operational test — private tester mode on the live site (forms closed to the public)', () => {
+  it('a colleague with a valid link places an order: TEST INTERNE card, e-mail to the team mailbox, excluded from figures', async () => {
+    if (!available) return;
+    vi.stubEnv('FEATURE_CONTACT_FORM', 'false');
+    const order = { kind: 'launch_waitlist', name: 'Colleague Tester', email: 'colleague.tester@example.com', phone: '+15555550404', country: 'DE', locale: 'en', consent: true, tier: 'ultra', term: '24m', streams: 2, paymentMethod: 'bank_transfer' };
+    expect((await post(order)).status).toBe(503); // the public: closed
+    const { signTesterToken } = await import('@/lib/tester');
+    const token = await signTesterToken(Math.floor(Date.now() / 1000) + 3600, 0);
+    emails.length = 0;
+    const before = tgCalls.length;
+    expect((await post(order, `sygma_tester=${token}`)).status).toBe(201);
+    const id = requestId('colleague.tester@example.com');
+    const c = await card(id);
+    expect(c.request.internal_test).toBe(true);
+    const posted = tgCalls.slice(before).find((x) => x.method === 'sendMessage')!;
+    expect(String(posted.body.text)).toMatch(/^🧪 <b>TEST INTERNE<\/b>/);
+    expect(emails.map((e) => [e.kind, e.to])).toEqual([['preregistration_received', 'support@sygmatv.com']]);
+    const stats = (await serviceClient.rpc('ops_stats', { p_since: new Date(Date.now() - 3_600_000).toISOString() })).data as Record<string, number>;
+    expect(stats.tests).toBe(2);
     vi.stubEnv('FEATURE_CONTACT_FORM', 'true');
   });
 });

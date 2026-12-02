@@ -14,6 +14,7 @@
  * - No personal data (name, e-mail, phone) in any event: only plan, price, currency and form type.
  */
 import { ANALYTICS } from '@/config/analytics';
+import { isTesterBrowser } from '@/lib/tester-browser';
 
 export type ConsentChoice = 'granted' | 'denied';
 export interface ConsentState {
@@ -185,6 +186,8 @@ function loadGtm(): void {
 
 /** Loads what the visitor accepted (idempotent): GA4 + Clarity for Analytics, GTM for Marketing. */
 export function startAnalytics(): boolean {
+  // Private tester mode: colleagues' visits and test orders are never measured (no GA4, no Ads conversions).
+  if (isTesterBrowser()) return false;
   const state = readConsentState();
   if (!state || !analyticsHostAllowed()) return false;
   const wantsGa = state.analytics === 'granted' && !gaLoaded;
@@ -270,7 +273,7 @@ export function saveConsent(next: ConsentState): void {
 
 /** One page view per in-site navigation (path + query); hash-only changes (section links) are not page views. */
 export function trackPageView(): void {
-  if (!analyticsActive()) return;
+  if (isTesterBrowser() || !analyticsActive()) return;
   const key = window.location.pathname + window.location.search;
   if (key === lastPageView) return;
   lastPageView = key;
@@ -342,6 +345,7 @@ function pushAdEvent(event: string, params: Record<string, unknown>): void {
 export function track(event: string, params: Record<string, unknown> = {}): void {
   // Never let measurement break the site (orders, forms): any error here is swallowed.
   try {
+    if (isTesterBrowser()) return;
     // Consent already given but the deferred loading has not run yet: start now so the event is not lost.
     startAnalytics();
     if (analyticsActive()) {

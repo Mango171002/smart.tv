@@ -15,6 +15,7 @@ import {
   decodeCallback,
   escapeHtml,
   formatAmount,
+  isInternalTestRecord,
   PAYMENT_ACTIONS,
   renderCard,
   RESULT_TOAST,
@@ -72,13 +73,8 @@ export function actionSendsCustomerEmail(action: string, kind: string | null | u
   return action === 'validate' || action === 'convert' || (action === 'start_trial' && kind === 'trial_request');
 }
 
-/**
- * Internal test record created by /test (name « TEST INTERNE », undeliverable @example.test address). Its e-mails go to
- * the team mailbox only, so the prelaunch guard does not apply to it.
- */
-export function isInternalTestRecord(r: { name: string | null; email: string }): boolean {
-  return r.name === 'TEST INTERNE' && /^ops-test-[0-9]+@example\.test$/.test(r.email);
-}
+/** Internal test records (/test): their e-mails go to the team mailbox only, so the prelaunch guard does not apply. */
+export { isInternalTestRecord };
 const recipientOf = (r: { name: string | null; email: string }) => (isInternalTestRecord(r) ? TEST_EMAIL_TO : r.email);
 
 /** Actions that may e-mail the customer (checked against the prelaunch guard before anything changes). */
@@ -118,6 +114,8 @@ export function parsePaymentCommand(args: string[]): PaymentCommand | null {
   const reference = rest.join(' ').trim();
   if (!/^[0-9a-f]{6,32}$/.test(ref) || !amountMinor || !/^[A-Z]{3,4}$/.test(currency) || !method) return null;
   if (reference.length < 3 || reference.length > 120) return null;
+  // The placeholders of the bot's prompt are never a transaction reference.
+  if (/^(REFERENCE|RÉFÉRENCE|REF)$/i.test(reference)) return null;
   return { ref, amountMinor, currency, method, reference };
 }
 
@@ -268,7 +266,7 @@ const HELP = [
 
 /** Test e-mails (sample data) — always sent to the team's own mailbox, never to a customer. */
 const TEST_EMAIL_TO = 'support@sygmatv.com';
-const SAMPLE = { name: 'Test SYGMA', email: TEST_EMAIL_TO, phone: '+447412857594', tier: 'ultra', term: '12m', streams: 1 };
+const SAMPLE = { name: 'Test SYGMA', email: TEST_EMAIL_TO, phone: '+447412857594', tier: 'ultra', term: '12m', streams: 1, internalTest: true };
 const TEST_EMAILS = [
   { key: 'essai', label: 'Demande d’essai reçue', kind: 'trial_received', data: SAMPLE },
   { key: 'commande', label: 'Commande reçue', kind: 'preregistration_received', data: SAMPLE },
@@ -346,7 +344,8 @@ async function handleCommand(m: TgMessage) {
     if (!s) return;
     await reply(
       m,
-      `<b>Dernières 24 h</b>\n🛒 Commandes : ${s.waitlist}\n🎁 Demandes d’essai : ${s.trials}\n🛟 Tickets support : ${s.support}\n📞 Contactés : ${s.contacted}\n💳 Paiements confirmés : ${s.paid ?? 0}\n✅ Commandes validées : ${s.validated ?? 0}\n🎉 Essais convertis : ${s.converted}\n⏳ En attente (total) : ${s.pending}`,
+      `<b>Dernières 24 h</b> (hors tests)\n🛒 Commandes : ${s.waitlist}\n🎁 Demandes d’essai : ${s.trials}\n🛟 Tickets support : ${s.support}\n📞 Contactés : ${s.contacted}\n💳 Paiements de commandes confirmés : ${s.paid ?? 0}\n✅ Commandes validées : ${s.validated ?? 0}\n🎉 Essais convertis : ${s.converted}\n💰 Paiements confirmés (commandes + essais) : ${s.payments ?? (s.paid ?? 0) + (s.converted ?? 0)}\n⏳ En attente (total) : ${s.pending}` +
+        (s.tests ? `\n🧪 Fiches de test (exclues) : ${s.tests}` : ''),
     );
     return;
   }
@@ -372,7 +371,7 @@ async function handleCommand(m: TgMessage) {
     const sent = await tg<{ message_id: number }>('sendMessage', {
       chat_id: m.chat.id,
       message_thread_id: thread,
-      text: `🧪 <b>TEST INTERNE</b> — aucun client réel\n\n${view.text}`,
+      text: view.text,
       parse_mode: 'HTML',
       reply_markup: view.reply_markup,
       link_preview_options: { is_disabled: true },
@@ -383,6 +382,11 @@ async function handleCommand(m: TgMessage) {
   if (cmd === '/paiement') {
     if (role !== 'admin') {
       await reply(m, '⛔ Réservé aux admins.');
+      return;
+    }
+    // One line only: a pasted second line (e.g. « Copier la commande ») must never become part of the reference.
+    if (/[\r\n]/.test((m.text ?? '').trim())) {
+      await reply(m, `⚠️ Commande sur plusieurs lignes : rien n’a été enregistré. Envoyez <code>/paiement</code> sur une seule ligne.\n\n${PAYMENT_USAGE}`);
       return;
     }
     const pc = parsePaymentCommand(args);
@@ -549,7 +553,8 @@ async function handleCallback(q: TgCallback) {
     const r = current.request;
     const expected = await expectedPrice(current);
     const method = (r.payment_method && (PAYMENT_METHODS as readonly string[]).includes(r.payment_method) ? r.payment_method : 'paypal') as PaymentMethod;
-    const amount = expected ? (expected.amountMinor / 100).toFixed(2) : '0.00';
+    // Without a site price (e.g. a trial), a placeholder the bot refuses until it is replaced by the amount received.
+    const amount = expected ? (expected.amountMinor / 100).toFixed(2) : 'MONTANT';
     await tg('sendMessage', {
       chat_id: msg.chat.id,
       message_thread_id: msg.message_thread_id,
@@ -557,7 +562,10 @@ async function handleCallback(q: TgCallback) {
         `💳 <b>Confirmer le paiement de #${shortRef(r.id)}</b>\n` +
         'Vérifiez d’abord que le paiement est réellement reçu (compte, wallet ou banque), puis envoyez, en corrigeant le montant et la référence :\n' +
         `<code>/paiement ${shortRef(r.id)} ${amount} ${expected?.currency ?? 'USD'} ${method} REFERENCE</code>` +
-        (expected ? `\nPrix du site : ${escapeHtml(formatAmount(expected.amountMinor, expected.currency))}` : ''),
+        (expected
+          ? `\nPrix du site : ${escapeHtml(formatAmount(expected.amountMinor, expected.currency))}`
+          : '\nRemplacez MONTANT par le montant reçu (positif, ex. 69.00).') +
+        '\nRemplacez REFERENCE par la référence de la transaction. Une seule ligne.',
       parse_mode: 'HTML',
       reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true },
     });
@@ -630,7 +638,7 @@ async function sendTrialStartedEmail(card: CardData): Promise<string> {
   // Not again if the trial was already started before (undo + new click).
   if (card.events.filter((e) => e.action === 'start_trial').length > 1) return ' · e-mail « essai activé » déjà envoyé';
   const r = card.request;
-  const sent = await sendCustomerEmail('trial_started', recipientOf(r), { name: r.name, phone: r.phone, trialDuration: siteConfig.trialDuration });
+  const sent = await sendCustomerEmail('trial_started', recipientOf(r), { name: r.name, phone: r.phone, trialDuration: siteConfig.trialDuration, internalTest: isInternalTestRecord(r) });
   return mailSuffix(sent, ' · 📧 e-mail « essai activé » envoyé');
 }
 
@@ -657,6 +665,7 @@ async function sendConversionEmail(card: CardData): Promise<string> {
   }
   const sent = await sendCustomerEmail('request_confirmed', recipientOf(r), {
     name: r.name, email: r.email, phone: r.phone, tier: r.tier, term: r.term, streams: r.streams, invoice,
+    internalTest: isInternalTestRecord(r),
   });
   return mailSuffix(sent, ` · 📧 confirmation ${inv.number} envoyée au client`);
 }

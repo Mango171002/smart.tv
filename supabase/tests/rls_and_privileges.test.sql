@@ -452,5 +452,28 @@ reset role;
 select pg_temp.check((select bool_and(name = 'TEST INTERNE' and email ~ '^ops-test-[0-9]+@example\.test$' and phone ~ '^\+1555[0-9]{7}$')
   from public.contact_requests where consent_text_version = 'ops-test'), 'test records are clearly identified (name, reserved domain, 555 number)');
 
+-- ---------------------------------------------------------------- Test records excluded from business figures (20261202130000)
+set role anon;
+select pg_temp.expect_error($$insert into public.contact_requests (kind, email, locale, payment_method, consent_given, consent_text_version)
+  values ('launch_waitlist', 'spoof@example.test', 'en', 'paypal', true, 'ops-test')$$, '42501', 'the website cannot use the reserved test marker');
+reset role;
+set role service_role;
+select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'tests')::int >= 1, 'test records are counted separately');
+select pg_temp.check((select count(*) from public.contact_requests where consent_text_version = 'ops-test')::int
+  = (public.ops_stats(now() - interval '1 hour') ->> 'tests')::int, 'every test record is identified as a test');
+reset role;
+-- A test order taken to « paid »: not in the business figures, and never selected for customer e-mails.
+set role service_role;
+select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'payments')::int = 2, 'confirmed payments = order 003 + converted trial 001 (voided one excluded)');
+select public.ops_card_open((public.ops_test_request(222, 'launch_waitlist') ->> 'id')::uuid);
+reset role;
+select set_config('test.tid', (select id::text from public.contact_requests where consent_text_version = 'ops-test' and kind = 'launch_waitlist' order by created_at desc limit 1), false);
+set role service_role;
+select pg_temp.check((public.ops_confirm_payment(current_setting('test.tid')::uuid, 222, 'Omar', 6900, 'USD', 'paypal', 'TEST-INTERNAL-9') -> 'card' -> 'card' ->> 'status') = 'paid', 'test order paid');
+select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'payments')::int = 2, 'a test payment is not a business payment');
+select pg_temp.check((public.ops_stats(now() - interval '1 hour') ->> 'paid')::int = 1, 'a test payment confirmation is not counted');
+select pg_temp.check(public.ops_review_claim_due(interval '0 seconds') @> '[]'::jsonb and not (public.ops_review_claim_due(interval '0 seconds')::text like '%ops-test%'), 'test records never get a review invitation');
+reset role;
+
 select 'PASSED: ' || count(*) || ' assertions' as result from _t;
 rollback;

@@ -103,6 +103,17 @@ const BUTTON_LABEL: Record<Action, string> = {
 /** Actions that need the payment details (amount, currency, method, reference): the bot asks for /paiement. */
 export const PAYMENT_ACTIONS: readonly Action[] = ['confirm_payment', 'convert'];
 
+/**
+ * Internal test record created by /test (name « TEST INTERNE », undeliverable ops-test-…@example.test address).
+ * Same definition as private.is_internal_test() in the database (which also checks the reserved consent version).
+ */
+export function isInternalTestRecord(r: { name: string | null; email: string }): boolean {
+  return r.name === 'TEST INTERNE' && /^ops-test-[0-9]+@example\.test$/.test(r.email);
+}
+
+/** First line of every test card, kept through every status change. */
+export const TEST_BANNER = '🧪 <b>TEST INTERNE</b> — aucun client réel, aucun paiement réel';
+
 /** Status label of a card. */
 export function statusLabel(status: string, kind?: string | null): string {
   if (kind === 'support' && status === 'new') return STATUS_LABEL.open!;
@@ -233,6 +244,7 @@ function time(iso: string, tz: string): string {
 export function renderCard(data: CardData, tz: string, now = Date.now()): { text: string; reply_markup: { inline_keyboard: InlineButton[][] } } {
   const r = data.request;
   const lines: string[] = [];
+  if (isInternalTestRecord(r)) lines.push(TEST_BANNER, '');
   lines.push(`<b>${KIND_TITLE[r.kind]}</b> · <code>#${shortRef(r.id)}</code>`);
   lines.push(`Statut : <b>${statusLabel(data.card.status, r.kind)}</b>`);
   lines.push('');

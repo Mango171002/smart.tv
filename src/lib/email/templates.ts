@@ -35,6 +35,8 @@ export interface EmailData {
   trialDuration?: string | null;
   /** « Trial follow-up » e-mail: the three plans (names, prices and highlights come from the site's own data). */
   plans?: EmailPlan[] | null;
+  /** Internal test e-mail (bot /test records, /testemail): labelled « [TEST INTERNAL] », team mailbox only. */
+  internalTest?: boolean;
   /** « Order received » e-mail: plan price as quoted by the server when the request was sent (no tax). */
   quote?: { amountMinor: number; currency: string } | null;
 }
@@ -406,7 +408,14 @@ function buildMail(kind: EmailKind, d: EmailData): Mail {
   };
 }
 
+export const INTERNAL_TEST_SUBJECT = '[TEST INTERNAL] ';
+export const INTERNAL_TEST_NOTICE = 'TEST INTERNAL — internal test e-mail of the SYGMA TV+ team: no real customer, no real payment, no real subscription.';
+
 export function renderEmail(kind: EmailKind, d: EmailData): RenderedEmail {
   const m = buildMail(kind, d);
+  if (d.internalTest) {
+    m.subject = INTERNAL_TEST_SUBJECT + m.subject;
+    m.parts = [{ p: INTERNAL_TEST_NOTICE, strong: true }, ...m.parts];
+  }
   return { subject: m.subject, html: layout(m), text: plain(m) };
 }

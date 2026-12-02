@@ -310,6 +310,15 @@ describe('controlled operational test — /test record with the public forms clo
     expect(toast(await click(ADMIN, id, 'validate', { confirm: true }))).toMatch(/^✅ Fait/);
     expect((await card(id)).card.status).toBe('validated');
     expect(emails.map((e) => [e.kind, e.to])).toEqual([['request_confirmed', 'support@sygmatv.com']]);
+    expect(emails[0]!.data.internalTest).toBe(true);
+    // The banner survives every edit of the card.
+    const edits = tgCalls.filter((c) => c.method === 'editMessageText' && String(c.body.text).includes(`#${ref(id)}`));
+    expect(edits.length).toBeGreaterThan(0);
+    for (const e of edits) expect(String(e.body.text)).toMatch(/^🧪 <b>TEST INTERNE<\/b>/);
+    // Business figures ignore the test order and its payment; it is counted apart.
+    const stats = (await serviceClient.rpc('ops_stats', { p_since: new Date(Date.now() - 3_600_000).toISOString() })).data as Record<string, number>;
+    expect(stats.tests).toBe(1);
+    expect(stats.payments).toBe(2); // the real-flow order of this file + its converted trial
     vi.stubEnv('FEATURE_CONTACT_FORM', 'true');
   });
 });

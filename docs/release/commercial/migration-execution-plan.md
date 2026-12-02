@@ -139,3 +139,25 @@ In a private Telegram topic of the operations group (or a private chat with the 
 Test records stay in the database (journal and payment ledger are append-only), clearly identified by the name
 « TEST INTERNE », the `ops-test-…@example.test` address and the consent version `ops-test`; they consume order
 numbers (SYG-…), which the tax adviser should know if gap-free numbering is required.
+
+## Correction patch (02/12/2026, after the live bot tests) — pending approval
+
+Migration `20261202130000_ops_exclude_test_records.sql` (SHA-256
+a5cfb81455ac8d88dc7c2df3889b1229d63c897df7e7472c11034cacb35d21f8), rollback
+`supabase/rollback/20261202130000_ops_exclude_test_records.rollback.sql`. No row is changed or deleted.
+
+- `private.is_internal_test()`: one definition of a test record (name « TEST INTERNE », consent version `ops-test`,
+  `ops-test-…@example.test`); the website roles can no longer insert the reserved `ops-test` marker.
+- `/stats`: business figures exclude test records; new `payments` (confirmed, not voided: orders + converted trials)
+  and `tests` (counted apart).
+- Review invitations and trial follow-ups never select test records.
+- Rehearsed on a copy at the live level: apply, rollback, re-apply, double apply — all without error.
+
+Live test data (owner tests of 02/12): 2 test records (order « validated », trial « converted »), 2 test payments
+(69.00 USD PayPal each; the second reference reads « TEST-INTERNAL-0002 Copier la commande » — a pasted second line,
+now refused by the bot; the ledger is append-only so the row stays, marked as test), order numbers SYG-2026-0004 and
+0005 used by the tests. Both Telegram accounts are active administrators; nothing changes them.
+
+Recovery readiness for removing `backup_20261202`: the Supabase daily backup of 02/12 04:23 UTC (before the
+migrations), every migration has a tested rollback, and the post-migration comparison showed 0 differences with the
+copy. Removal command, after approval: `drop schema backup_20261202 cascade;`

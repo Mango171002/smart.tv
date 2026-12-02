@@ -20,7 +20,30 @@
 - `20261124130000` installs the retention functions only; no purge runs (the scheduled route stays disabled while
   `RETENTION_PURGE_ENABLED` is unset).
 
-## Approval requested
+## Execution (02/12/2026) — DONE
+
+- Owner approval received; Supabase daily physical backup of 02/12/2026 04:23:44 UTC confirmed by the owner.
+- Pre-migration export: in-database copy of every touched table in schema `backup_20261202` (contact_requests 19,
+  ops_cards 18, ops_events 35, ops_settings 5, ops_admins 1, markets 3, customers 0; invoice sequence 3). The
+  schema is closed to anon / authenticated / service_role (no API access, RLS on). Personal data: drop it after
+  validation (`drop schema backup_20261202 cascade;`, owner decision).
+- Final rehearsal of the exact files (SHA-256 below) on a live-identical copy, then the full rollback chain: OK.
+- Applied in order (recorded live as 20261202120204 locales_8_languages, 20261202120514 retention_purge,
+  20261202120644 manual_orders_payments).
+- Verified after: every existing row identical to the copy (requests, cards, journal, settings, admins: 0 differences),
+  invoice sequence unchanged, 0 anonymised rows, 0 retention runs, 0 payments; anon cannot confirm payments, run the
+  purge, create test records or read payment data; locale check accepts the 8 languages; triggers throttle +
+  one-trial-per-customer; Supabase security advisor: INFO only (RLS without policy on server-only tables).
+- Production (8797d7c, English-only) unchanged and healthy; forms closed (503). Automatic deletion: not scheduled
+  anywhere (no pg_cron, the deployed code has no retention route; the new code needs RETENTION_PURGE_ENABLED).
+
+| File | SHA-256 |
+|---|---|
+| 20261124120000_locales_8_languages.sql | 8c6945f124ae6dc0f366633c5d3d731d26f644df7ac8c0928682079538462522 |
+| 20261124130000_retention_purge.sql | 60101577b0be446650ed13f106449822222d2f9818605eae6bf1c519e16dfaad |
+| 20261201120000_manual_orders_payments.sql | 3642ef1d4db1e5c032ee7308af1e023c0836a859b44536e20d9df2ad1ae3b3e1 |
+
+## Approval requested (historical)
 
 « Apply 20261124120000, 20261124130000 and 20261201120000 to gsxgfefpkosrlflggdxv » — in that order, after the
 backup of step 1. Rollbacks: `supabase/rollback/` (one file per migration, reverse order).

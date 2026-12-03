@@ -187,7 +187,7 @@ const en = {
           { icon: 'device', text: '**1 device** connected' },
           { icon: 'support', text: '**24/7** assistant' },
         ],
-        note: 'Our recommended plan · 4K and TV guide where available.',
+        note: 'Great value · 4K and TV guide where available.',
       },
       ultra: {
         name: 'Ultra+',
@@ -202,7 +202,7 @@ const en = {
           { icon: 'device', text: '**1 device** connected' },
           { icon: 'support', text: '**24/7** assistant', accent: true },
         ],
-        note: 'Our most complete plan · 4K/HDR and TV guide where available.',
+        note: 'Our recommended plan · 4K/HDR and TV guide where available.',
       },
       max: {
         name: 'Ultra Max',

@@ -4,6 +4,8 @@ import table from '@/config/price-tables.json';
 
 export const TIERS = ['starter', 'plus', 'ultra', 'max'] as const;
 export type Tier = (typeof TIERS)[number];
+/** The plan highlighted as « Recommended » and preselected in the simulator (owner, 03/12/2026: Ultra+). */
+export const RECOMMENDED_TIER: Tier = 'ultra';
 
 export const TERMS = ['12m', '24m', '36m', 'lifetime'] as const;
 export type Term = (typeof TERMS)[number];

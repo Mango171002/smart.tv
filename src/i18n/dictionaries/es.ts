@@ -206,7 +206,7 @@ const es: Dictionary = {
           { icon: 'device', text: 'Para **1 dispositivo**' },
           { icon: 'support', text: 'Asistente **24/7**' },
         ],
-        note: 'Plan recomendado · 4K y guía de TV según disponibilidad.',
+        note: 'El equilibrio justo · 4K y guía de TV según disponibilidad.',
       },
       ultra: {
         name: 'Ultra+',
@@ -221,7 +221,7 @@ const es: Dictionary = {
           { icon: 'device', text: 'Para **1 dispositivo**' },
           { icon: 'support', text: 'Asistente **24/7**', accent: true },
         ],
-        note: 'Nuestro plan más completo · 4K/HDR y guía de TV según disponibilidad.',
+        note: 'Plan recomendado · 4K/HDR y guía de TV según disponibilidad.',
       },
       max: {
         name: 'Ultra Max',

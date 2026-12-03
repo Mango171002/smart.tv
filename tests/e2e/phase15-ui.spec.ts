@@ -98,7 +98,7 @@ test.describe('D-1 prelaunch strip', () => {
 
 test.describe('D-3 plan cards from 901 px', () => {
   test.beforeEach(({ isMobile }) => test.skip(isMobile, 'desktop layout'));
-  test('prices and buttons line up (≤ 2 px) in every language; Plus stays the most prominent card', async ({ page }) => {
+  test('prices and buttons line up (≤ 2 px) in every language; the recommended plan (Ultra+) stays the most prominent card', async ({ page }) => {
     test.setTimeout(240_000);
     for (const l of LANGS) {
       for (const width of [901, 1024, 1280, 1366, 1440, 1920]) {
@@ -132,9 +132,9 @@ test.describe('D-3 plan cards from 901 px', () => {
         expect(m.cols, `${at} columns`).toBe(width >= 1440 ? 4 : 2);
         expect(m.price, `${at} price rows`).toBeLessThanOrEqual(2);
         expect(m.btn, `${at} buttons`).toBeLessThanOrEqual(2);
-        expect(m.plusTaller, `${at} Plus taller`).toBeGreaterThanOrEqual(20);
-        expect(m.plusWider, `${at} Plus wider`).toBeGreaterThanOrEqual(10);
-        expect(m.glow, `${at} Plus glow`).not.toBe('none');
+        expect(m.plusTaller, `${at} recommended taller`).toBeGreaterThanOrEqual(20);
+        expect(m.plusWider, `${at} recommended wider`).toBeGreaterThanOrEqual(10);
+        expect(m.glow, `${at} recommended glow`).not.toBe('none');
         expect(m.sw, `${at} scroll`).toBeLessThanOrEqual(width);
       }
     }

@@ -28,10 +28,10 @@ describe('phase 12 copy polish', () => {
     });
   });
 
-  it('Ultra+ note names the plan (nl, nb, es)', () => {
-    expect(d('nl').plans.tiers.ultra.note).toBe('Ons meest complete abonnement · 4K/HDR en tv-gids waar beschikbaar.');
-    expect(d('nb').plans.tiers.ultra.note).toBe('Vårt mest komplette abonnement · 4K/HDR og TV-guide der tilgjengelig.');
-    expect(d('es').plans.tiers.ultra.note).toBe('Nuestro plan más completo · 4K/HDR y guía de TV según disponibilidad.');
+  it('Ultra+ note names the plan (nl, nb, es) — Ultra+ is the recommended plan since 03/12/2026', () => {
+    expect(d('nl').plans.tiers.ultra.note).toBe('Ons aanbevolen abonnement · 4K/HDR en tv-gids waar beschikbaar.');
+    expect(d('nb').plans.tiers.ultra.note).toBe('Vårt anbefalte abonnement · 4K/HDR og TV-guide der tilgjengelig.');
+    expect(d('es').plans.tiers.ultra.note).toBe('Plan recomendado · 4K/HDR y guía de TV según disponibilidad.');
   });
 
   it.each(ALL)('%s: plan summary label = order summary title', (l) => {

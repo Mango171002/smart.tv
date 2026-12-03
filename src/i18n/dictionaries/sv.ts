@@ -206,7 +206,7 @@ const sv: Dictionary = {
           { icon: 'device', text: '**1 enhet** ansluten' },
           { icon: 'support', text: 'Assistent **24/7**' },
         ],
-        note: 'Vårt rekommenderade paket · 4K och tv-guide i mån av tillgång.',
+        note: 'Prisvärt mellanalternativ · 4K och tv-guide i mån av tillgång.',
       },
       ultra: {
         name: 'Ultra+',
@@ -221,7 +221,7 @@ const sv: Dictionary = {
           { icon: 'device', text: '**1 enhet** ansluten' },
           { icon: 'support', text: 'Assistent **24/7**', accent: true },
         ],
-        note: 'Vårt mest kompletta paket · 4K/HDR och tv-guide i mån av tillgång.',
+        note: 'Vårt rekommenderade paket · 4K/HDR och tv-guide i mån av tillgång.',
       },
       max: {
         name: 'Ultra Max',

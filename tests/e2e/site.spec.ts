@@ -98,20 +98,21 @@ test.describe('routing & SEO', () => {
 });
 
 test.describe('offers: Starter / Plus / Ultra + simulator', () => {
-  test('shows the three yearly plans with Plus recommended', async ({ page }) => {
+  test('shows the four yearly plans with Ultra+ recommended', async ({ page }) => {
     await openHome(page, '/');
     await expect(page.getByTestId('tier-price-starter')).toHaveText('$59');
     await expect(page.getByTestId('tier-price-plus')).toHaveText('$69');
     await expect(page.getByTestId('tier-price-ultra')).toHaveText('$99');
-    await expect(page.locator('.tier-card.is-recommended')).toHaveAttribute('data-tier', 'plus');
+    await expect(page.getByTestId('tier-price-max')).toHaveText('$129');
+    await expect(page.locator('.tier-card.is-recommended')).toHaveAttribute('data-tier', 'ultra');
     await expect(page.locator('.tier-card.is-recommended .tier-badge')).toHaveText('Recommended');
   });
 
   test('simulator: plan, duration and screens update price, monthly equivalent and savings', async ({ page }) => {
     await openHome(page, '/');
     const price = page.getByTestId('price');
-    await expect(page.getByTestId('selection')).toHaveText('Plus · 12 months · 1 device');
-    await expect(price).toHaveText('$69');
+    await expect(page.getByTestId('selection')).toHaveText('Ultra+ · 12 months · 1 device');
+    await expect(price).toHaveText('$99');
     await page.locator('.simulator [data-tier="starter"]').click();
     await page.locator('[data-term="36m"]').click();
     await expect(page.getByTestId('selection')).toHaveText('Starter · 36 months · 1 device');
@@ -156,9 +157,9 @@ test.describe('offers: Starter / Plus / Ultra + simulator', () => {
 
   test('"Choose" on a plan card selects it in the simulator', async ({ page }) => {
     await openHome(page, '/');
-    await page.getByRole('button', { name: 'Choose Ultra+' }).click();
-    await expect(page.locator('.simulator [data-tier="ultra"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('price')).toHaveText('$99');
+    await page.getByRole('button', { name: 'Choose Plus' }).click();
+    await expect(page.locator('.simulator [data-tier="plus"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('price')).toHaveText('$69');
   });
 
   test('section links scroll even when the address already has the same #hash', async ({ page }) => {

@@ -38,7 +38,7 @@ import { fill, plural } from '@/i18n/format';
 import { CATALOGUE } from '@/config/catalogue';
 import { PROMOTIONS } from '@/config/promotions';
 import { displayMoney } from '@/lib/money-display';
-import { computeQuote, STREAMS, TERMS, TERM_MONTHS, TIERS, type PriceTable, type StreamCount, type Term, type Tier } from '@/lib/pricing';
+import { computeQuote, RECOMMENDED_TIER, STREAMS, TERMS, TERM_MONTHS, TIERS, type PriceTable, type StreamCount, type Term, type Tier } from '@/lib/pricing';
 
 /** Icon per plan feature (Lucide, Outline Premium). */
 const FEATURE_ICONS: Record<string, LucideIcon> = {
@@ -112,7 +112,7 @@ export function PlanConfigurator({ locale, table, dict, ordersOpen: ordersOpenPr
   // Private tester mode: the forms open for invited colleagues only (the server re-checks the signed cookie).
   const tester = useTesterMode();
   const ordersOpen = ordersOpenProp || tester;
-  const [tier, setTier] = useState<Tier>('plus');
+  const [tier, setTier] = useState<Tier>(RECOMMENDED_TIER);
   const [term, setTerm] = useState<Term>('12m');
   const [streams, setStreams] = useState<StreamCount>(1);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -179,8 +179,8 @@ export function PlanConfigurator({ locale, table, dict, ordersOpen: ordersOpenPr
           const info = p.tiers[t];
           const TierIcon = TIER_LOOK[t].Icon;
           return (
-            <li key={t} className={`tier-card${t === 'plus' ? ' is-recommended' : ''}`} data-tier={t}>
-              {t === 'plus' && (
+            <li key={t} className={`tier-card${t === RECOMMENDED_TIER ? ' is-recommended' : ''}`} data-tier={t}>
+              {t === RECOMMENDED_TIER && (
                 <span className="tier-badge">
                   <Star size={13} strokeWidth={2.5} aria-hidden="true" /> {p.recommended}
                 </span>

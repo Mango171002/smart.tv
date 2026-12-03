@@ -206,7 +206,7 @@ const de: Dictionary = {
           { icon: 'device', text: '**1 Gerät** verbunden' },
           { icon: 'support', text: 'Assistent **24/7**' },
         ],
-        note: 'Unsere Empfehlung · 4K und TV-Programm je nach Verfügbarkeit.',
+        note: 'Das ausgewogene Paket · 4K und TV-Programm je nach Verfügbarkeit.',
       },
       ultra: {
         name: 'Ultra+',
@@ -221,7 +221,7 @@ const de: Dictionary = {
           { icon: 'device', text: '**1 Gerät** verbunden' },
           { icon: 'support', text: 'Assistent **24/7**', accent: true },
         ],
-        note: 'Komplett-Tarif · 4K/HDR und TV-Programm je nach Verfügbarkeit.',
+        note: 'Unsere Empfehlung · 4K/HDR und TV-Programm je nach Verfügbarkeit.',
       },
       max: {
         name: 'Ultra Max',

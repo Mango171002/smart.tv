@@ -2,7 +2,7 @@ import 'server-only';
 import type { EmailPlan } from './templates';
 import { getDictionary } from '@/i18n/dictionaries';
 import { getPriceTable } from '@/lib/price-source';
-import { computeQuote, formatMoney, TIERS, type Tier } from '@/lib/pricing';
+import { computeQuote, formatMoney, RECOMMENDED_TIER, TIERS, type Tier } from '@/lib/pricing';
 
 /** Plan colours of the site (Starter cyan, Plus lime, Ultra+ magenta). */
 const COLOR: Record<Tier, string> = { starter: '#19d3f3', plus: '#d1fe17', ultra: '#f044c4', max: '#6878ff' };
@@ -26,7 +26,7 @@ export async function emailPlans(): Promise<EmailPlan[]> {
       tagline: dict.tiers[t].tagline,
       price: formatMoney(q.amountMinor, q.currency, 'en'),
       highlights: HIGHLIGHTS[t],
-      recommended: t === 'plus',
+      recommended: t === RECOMMENDED_TIER,
       color: COLOR[t],
       image: `https://sygmatv.com/images/email/plan-${t}.jpg`,
     };

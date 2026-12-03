@@ -206,7 +206,7 @@ const nl: Dictionary = {
           { icon: 'device', text: '**1 apparaat** verbonden' },
           { icon: 'support', text: 'Assistent **24/7**' },
         ],
-        note: 'Ons aanbevolen abonnement · 4K en tv-gids waar beschikbaar.',
+        note: 'De gulden middenweg · 4K en tv-gids waar beschikbaar.',
       },
       ultra: {
         name: 'Ultra+',
@@ -221,7 +221,7 @@ const nl: Dictionary = {
           { icon: 'device', text: '**1 apparaat** verbonden' },
           { icon: 'support', text: 'Assistent **24/7**', accent: true },
         ],
-        note: 'Ons meest complete abonnement · 4K/HDR en tv-gids waar beschikbaar.',
+        note: 'Ons aanbevolen abonnement · 4K/HDR en tv-gids waar beschikbaar.',
       },
       max: {
         name: 'Ultra Max',

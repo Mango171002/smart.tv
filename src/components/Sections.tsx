@@ -5,7 +5,7 @@ import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 import { legalHrefLang } from '@/i18n/format';
 import { visibleCompareRows } from '@/config/promotions';
-import { TIERS } from '@/lib/pricing';
+import { RECOMMENDED_TIER, TIERS } from '@/lib/pricing';
 import { Check, Play, CircleHelp, BadgeCheck, UserPlus, Minus, Infinity as InfinityIcon, ArrowRight, Cast, CirclePlay, Headset, Laptop, MonitorSmartphone, Plus, RefreshCcw, ShieldCheck, Smartphone, Tablet, Tv, TvMinimalPlay, Zap, type LucideIcon } from 'lucide-react';
 import { RequestButton } from './RequestButton';
 import { HeroVideoToggle } from './HeroVideoToggle';
@@ -341,7 +341,7 @@ function ComparisonTable({ dict }: { dict: Dictionary }) {
             <tr>
               <th scope="col">{c.feature}</th>
               {tiers.map((t) => (
-                <th scope="col" key={t} data-tier={t} className={t === 'plus' ? 'is-recommended' : undefined}>
+                <th scope="col" key={t} data-tier={t} className={t === RECOMMENDED_TIER ? 'is-recommended' : undefined}>
                   {dict.plans.tiers[t].name}
                 </th>
               ))}
@@ -353,7 +353,7 @@ function ComparisonTable({ dict }: { dict: Dictionary }) {
               <tr key={row.label}>
                 <th scope="row">{row.label}</th>
                 {row.values.map((v, i) => (
-                  <td key={tiers[i]} data-tier={tiers[i]} className={tiers[i] === 'plus' ? 'is-recommended' : undefined}>
+                  <td key={tiers[i]} data-tier={tiers[i]} className={tiers[i] === RECOMMENDED_TIER ? 'is-recommended' : undefined}>
                     {v === true ? (
                       <BadgeCheck size={22} strokeWidth={2} aria-label={c.included} className="compare-yes" />
                     ) : v === false ? (

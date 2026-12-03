@@ -240,7 +240,6 @@ export function PlanConfigurator({ locale, table, dict, ordersOpen: ordersOpenPr
       {/* 2. Simulator: text on the left (40%), card on the right (60%) */}
       <div className="sim-layout" ref={simulatorRef} tabIndex={-1} data-tier={tier}>
         <div className="sim-intro">
-          <div className="eyebrow">{p.simulatorEyebrow}</div>
           <h3 id="simulator-title" className="sim-title">
             {p.simulatorTitleA} <span className="hl">{fill(p.simulatorTitleB, { pct: bestPct })}</span>
           </h3>
@@ -259,7 +258,7 @@ export function PlanConfigurator({ locale, table, dict, ordersOpen: ordersOpenPr
 
         <div className="card config simulator" data-testid="configurator" aria-labelledby="simulator-title">
           <div className="field-title" id="tier-label"><span className="step-num" aria-hidden="true">1</span>{p.tierLabel}</div>
-          <div className="choices choices-3" role="group" aria-labelledby="tier-label">
+          <div className="choices choices-3 choices-tiers" role="group" aria-labelledby="tier-label">
             {TIERS.map((t) => {
               const Icon = TIER_LOOK[t].Icon;
               return (

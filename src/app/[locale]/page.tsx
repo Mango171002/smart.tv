@@ -37,7 +37,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="plans" aria-labelledby="plans-title">
         <div className="wrap">
           <div className="plans-head">
-            <div className="eyebrow">{dict.plans.eyebrow}</div>
             <h2 id="plans-title" className="section-title plans-title">
               {dict.plans.title} <span className="title-hl">{dict.plans.titleHl}</span>
             </h2>

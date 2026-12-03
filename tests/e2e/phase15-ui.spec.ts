@@ -110,19 +110,26 @@ test.describe('D-3 plan cards from 901 px', () => {
         const m = await page.evaluate(() => {
           const cards = [...document.querySelectorAll<HTMLElement>('.tier-grid > .tier-card')];
           const top = (sel: string) => cards.map((c) => c.querySelector(sel)!.getBoundingClientRect().top);
-          const spread = (a: number[]) => Math.max(...a) - Math.min(...a);
+          // Four plans (Ultra Max): 4 columns from 1440 px, two by two below; rows line up within each row of cards.
+          const cols = getComputedStyle(cards[0]!.parentElement!).gridTemplateColumns.split(' ').length;
+          const spread = (a: number[]) => Math.max(...a.map((_, i) => {
+            const row = a.slice(Math.floor(i / cols) * cols, Math.floor(i / cols) * cols + cols);
+            return Math.max(...row) - Math.min(...row);
+          }));
           const boxes = cards.map((c) => c.getBoundingClientRect());
           const plus = cards.findIndex((c) => c.classList.contains('is-recommended'));
           return {
-            price: spread(top('.tier-price')), btn: spread(top(':scope > .btn')), n: cards.length, plus,
-            plusTaller: boxes[plus]!.height - Math.max(...boxes.filter((_, i) => i !== plus).map((b) => b.height)),
+            price: spread(top('.tier-price')), btn: spread(top(':scope > .btn')), n: cards.length, cols, plus,
+            // Compared with the cards of its own row (two rows of two below 1440 px).
+            plusTaller: boxes[plus]!.height - Math.max(...boxes.filter((_, i) => i !== plus && Math.floor(i / cols) === Math.floor(plus / cols)).map((b) => b.height)),
             plusWider: boxes[plus]!.width - Math.max(...boxes.filter((_, i) => i !== plus).map((b) => b.width)),
             glow: getComputedStyle(cards[plus]!).boxShadow,
             sw: document.documentElement.scrollWidth,
           };
         });
         const at = `${l} @${width}px`;
-        expect(m.n, at).toBe(3);
+        expect(m.n, at).toBe(4);
+        expect(m.cols, `${at} columns`).toBe(width >= 1440 ? 4 : 2);
         expect(m.price, `${at} price rows`).toBeLessThanOrEqual(2);
         expect(m.btn, `${at} buttons`).toBeLessThanOrEqual(2);
         expect(m.plusTaller, `${at} Plus taller`).toBeGreaterThanOrEqual(20);

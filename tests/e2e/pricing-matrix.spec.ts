@@ -14,7 +14,7 @@ import { computeQuote, getStaticPriceTable, STREAMS, TERM_MONTHS, TIERS } from '
 import { RELEASED_LANGS } from './released';
 
 /**
- * Release candidate (8 languages) — price matrix. For every built language and every combination of the three plans,
+ * Release candidate (8 languages) — price matrix. For every built language and every combination of the four plans,
  * the three terms (12 / 24 / 36 months) and 1 to 4 devices (36 combinations), the plan simulator shows the price of the
  * repository's price list (src/config/price-tables.json through src/lib/pricing.ts, never hard-coded here), formatted
  * by the app's own display rules (src/lib/money-display.ts), and the order window's summary repeats the same plan,
@@ -41,8 +41,8 @@ async function openPlans(page: Page, path: string) {
 test.describe('price matrix', () => {
   test.beforeEach(({ isMobile }) => test.skip(isMobile, 'desktop project only (the prices do not depend on the device)'));
 
-  test('the matrix covers 3 plans × 3 terms × 4 device counts from the repository price list', () => {
-    expect(COMBOS).toHaveLength(36);
+  test('the matrix covers 4 plans × 3 terms × 4 device counts from the repository price list', () => {
+    expect(COMBOS).toHaveLength(48);
     expect(TABLE.currency).toBe('USD');
     for (const c of COMBOS) expect(computeQuote(TABLE, c).amountMinor, `${c.tier}:${c.term}:${c.streams}`).toBeGreaterThan(0);
   });

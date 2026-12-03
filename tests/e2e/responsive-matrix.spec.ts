@@ -9,7 +9,7 @@ import { RELEASED_LANGS } from './released';
  *   bar but cuts the content, so the scroll width alone cannot see it. Elements inside their own scrolling or clipping
  *   box (carousels, tables, rounded media) are fine as long as that box fits;
  * - the header call-to-action (« Free trial », « Get started ») is reachable: directly, or from the menu button;
- * - the three plan cards are visible and fit the viewport.
+ * - the four plan cards are visible and fit the viewport.
  */
 const LANGS = ['en', 'fr', 'de', 'es', 'it', 'nl', 'sv', 'nb'].filter((l) => l === 'en' || process.env.E2E_SITE_MODE === 'preview' || RELEASED_LANGS.includes(l));
 const WIDTHS = [320, 375, 390, 412, 768, 1024, 1440, 1920];
@@ -122,10 +122,10 @@ test.describe('responsive matrix (home)', () => {
           await expect(menu).toHaveAttribute('aria-expanded', 'false');
         }
 
-        // 3. The three plan cards: visible and inside the viewport once scrolled to.
+        // 3. The four plan cards: visible and inside the viewport once scrolled to.
         const cards = page.locator('#plans .tier-card');
-        await expect(cards, `${at} plan cards`).toHaveCount(3);
-        for (let i = 0; i < 3; i++) {
+        await expect(cards, `${at} plan cards`).toHaveCount(4);
+        for (let i = 0; i < 4; i++) {
           const card = cards.nth(i);
           await card.scrollIntoViewIfNeeded();
           await expect(card, `${at} card ${i + 1}`).toBeVisible();

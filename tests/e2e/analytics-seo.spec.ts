@@ -161,7 +161,7 @@ test.describe('analytics events (consent granted)', () => {
     await expect.poll(async () => (await gaEvents(page)).filter((e) => e.name === 'view_item').length).toBeGreaterThan(0);
     const ids = (await gaEvents(page)).filter((e) => e.name === 'view_item').map((e) => (e.params.items as { item_id: string }[])[0]!.item_id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBeLessThanOrEqual(3);
+    expect(ids.length).toBeLessThanOrEqual(4);
   });
 
   test('plan view, plan selection, checkout and lead — without personal data', async ({ page }) => {

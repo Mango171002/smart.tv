@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
 import { legalHrefLang } from '@/i18n/format';
 import { visibleCompareRows } from '@/config/promotions';
+import { TIERS } from '@/lib/pricing';
 import { Check, Play, CircleHelp, BadgeCheck, UserPlus, Minus, Infinity as InfinityIcon, ArrowRight, Cast, CirclePlay, Headset, Laptop, MonitorSmartphone, Plus, RefreshCcw, ShieldCheck, Smartphone, Tablet, Tv, TvMinimalPlay, Zap, type LucideIcon } from 'lucide-react';
 import { RequestButton } from './RequestButton';
 import { HeroVideoToggle } from './HeroVideoToggle';
@@ -327,7 +328,7 @@ export function PlanExtras({ dict }: { dict: Dictionary }) {
 /** Plans comparison table (owner request): features from the plan cards, honest values only. */
 function ComparisonTable({ dict }: { dict: Dictionary }) {
   const c = dict.plans.compare;
-  const tiers = ['starter', 'plus', 'ultra'] as const;
+  const tiers = TIERS;
   return (
     <div className="compare" aria-labelledby="compare-title">
       <h3 id="compare-title" className="section-title plans-title compare-title">

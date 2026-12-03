@@ -652,6 +652,7 @@ section.content-tight .cat-grid { margin-top: 0; }
 [data-tier='starter'] { --tier: var(--color-cyan); }
 [data-tier='plus'] { --tier: var(--color-lime); }
 [data-tier='ultra'] { --tier: var(--color-magenta); }
+[data-tier='max'] { --tier: var(--color-violet); }
 
 .tier-card {
   border: 1.5px solid color-mix(in srgb, var(--tier) 55%, transparent);
@@ -888,7 +889,9 @@ section.content-tight .cat-grid { margin-top: 0; }
   .trust-bar small { font-size: 12px; }
   .trust-bar svg { width: 24px; height: 24px; }
 }
-.tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Four plans (Ultra Max, 03/12/2026): two by two between tablets and wide screens. */
+@media (min-width: 901px) and (max-width: 1279px) { .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .tier-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Plans title: last word in italic neon gradient (owner mock-up) */
@@ -2716,3 +2719,9 @@ select.input option { background: var(--color-bg); color: var(--color-ink); }
   }
 }
 @media (min-width: 1001px) and (max-width: 1180px) { .tier-grid > .tier-card { --tc-px: 16px; } }
+/* Four plans side by side: the price scales with the narrower cards so "129 $ US" stays inside. */
+@media (min-width: 1280px) {
+  .tier-grid .tier-price { font-size: clamp(30px, 1.5vw + 10px, 44px); letter-spacing: -1px; }
+  .tier-grid .tier-price small { white-space: nowrap; }
+  .tier-grid .tier-name { font-size: clamp(22px, 0.9vw + 10px, 28px); white-space: nowrap; }
+}

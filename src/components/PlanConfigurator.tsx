@@ -28,6 +28,7 @@ import {
   Tv,
   Zap,
   type LucideIcon,
+  Sparkles,
 } from 'lucide-react';
 import { planItem, track } from '@/lib/analytics';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -75,6 +76,7 @@ const TIER_LOOK: Record<Tier, { Icon: LucideIcon }> = {
   starter: { Icon: MonitorPlay },
   plus: { Icon: Crown },
   ultra: { Icon: Gem },
+  max: { Icon: Sparkles },
 };
 /** Generated plan artwork (npm run hero → public/images/plan-<tier>-<w>.avif|webp). */
 const PLAN_ART_SIZES = '(max-width: 900px) 78vw, 24vw';

@@ -93,7 +93,7 @@ const TRUSTPILOT_GREEN = '#00b67a';
 const LOGO = `${SITE}/brand/sygma-logo-512.png`;
 const C = { bg: '#070d17', card: '#0e1826', line: '#1f2c3d', ink: '#f2f5f9', muted: '#9aa7b8', lime: '#d1fe17' };
 
-const TIER: Record<string, string> = { starter: 'Starter', plus: 'Plus', ultra: 'Ultra+' };
+const TIER: Record<string, string> = { starter: 'Starter', plus: 'Plus', ultra: 'Ultra+', max: 'Ultra Max' };
 const TERM: Record<string, string> = { '12m': '12 months', '24m': '24 months', '36m': '36 months', lifetime: 'Lifetime' };
 
 function esc(s: string): string {

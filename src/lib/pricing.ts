@@ -2,7 +2,7 @@ import table from '@/config/price-tables.json';
 
 /** Pure pricing logic, shared by the server (authoritative) and the UI (display). */
 
-export const TIERS = ['starter', 'plus', 'ultra'] as const;
+export const TIERS = ['starter', 'plus', 'ultra', 'max'] as const;
 export type Tier = (typeof TIERS)[number];
 
 export const TERMS = ['12m', '24m', '36m', 'lifetime'] as const;
@@ -19,6 +19,8 @@ export const TIER_INFO: Record<Tier, { quality: 'hd' | 'fhd' | 'uhd' }> = {
   starter: { quality: 'hd' },
   plus: { quality: 'uhd' },
   ultra: { quality: 'uhd' },
+  // 8K only once the supplier confirms it in writing (owner, 03/12/2026).
+  max: { quality: 'uhd' },
 };
 
 export type PriceStatus = 'illustrative' | 'approved';

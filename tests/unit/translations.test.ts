@@ -131,7 +131,7 @@ describe.each(LANGS)('language %s', (lang) => {
       expect(text, 'no $ sign').not.toMatch(/\$/);
       const found = text.match(/(USD \d+(,\d{2})?|\d+(,\d{2})? USD)/g) ?? [];
       // The three plan prices of the FAQ answer « How much does it cost? ».
-      expect(d.faq.items[3]!.a.match(/(USD \d+(,\d{2})?|\d+(,\d{2})? USD)/g), 'FAQ prices present').toHaveLength(3);
+      expect(d.faq.items[3]!.a.match(/(USD \d+(,\d{2})?|\d+(,\d{2})? USD)/g), 'FAQ prices present (4 plans)').toHaveLength(4);
       for (const p of found) expect(p, p).toMatch(rules.price);
       // Owner decision B2 (24/11/2026): no computed tax amount (formerly « 0,00 USD »), a neutral label instead.
       expect(d.checkout.taxesValue, 'no tax amount').not.toMatch(/\d|USD/);

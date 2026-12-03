@@ -13,7 +13,8 @@ insert into public.plan_tiers (code, sort_order, max_quality)
 values
   ('starter', 1, 'hd'),
   ('plus', 2, 'uhd'),
-  ('ultra', 3, 'uhd')
+  ('ultra', 3, 'uhd'),
+  ('max', 4, 'uhd')
 on conflict (code) do nothing;
 
 insert into public.plans (tier_code, term, duration_months, streams)
@@ -66,7 +67,23 @@ from (values
   ('ultra', 'lifetime', null, 1),
   ('ultra', 'lifetime', null, 2),
   ('ultra', 'lifetime', null, 3),
-  ('ultra', 'lifetime', null, 4)
+  ('ultra', 'lifetime', null, 4),
+  ('max', '12m', 12, 1),
+  ('max', '12m', 12, 2),
+  ('max', '12m', 12, 3),
+  ('max', '12m', 12, 4),
+  ('max', '24m', 24, 1),
+  ('max', '24m', 24, 2),
+  ('max', '24m', 24, 3),
+  ('max', '24m', 24, 4),
+  ('max', '36m', 36, 1),
+  ('max', '36m', 36, 2),
+  ('max', '36m', 36, 3),
+  ('max', '36m', 36, 4),
+  ('max', 'lifetime', null, 1),
+  ('max', 'lifetime', null, 2),
+  ('max', 'lifetime', null, 3),
+  ('max', 'lifetime', null, 4)
 ) as v (tier_code, term, duration_months, streams)
 on conflict (tier_code, term, streams) where tier_code is not null do nothing;
 
@@ -120,7 +137,23 @@ from (values
   ('ultra', 'lifetime', 1, 23699),
   ('ultra', 'lifetime', 2, 26099),
   ('ultra', 'lifetime', 3, 27999),
-  ('ultra', 'lifetime', 4, 29699)
+  ('ultra', 'lifetime', 4, 29699),
+  ('max', '12m', 1, 12900),
+  ('max', '12m', 2, 13900),
+  ('max', '12m', 3, 14700),
+  ('max', '12m', 4, 15400),
+  ('max', '24m', 1, 20599),
+  ('max', '24m', 2, 22199),
+  ('max', '24m', 3, 23499),
+  ('max', '24m', 4, 24599),
+  ('max', '36m', 1, 26999),
+  ('max', '36m', 2, 29099),
+  ('max', '36m', 3, 30799),
+  ('max', '36m', 4, 32299),
+  ('max', 'lifetime', 1, 30899),
+  ('max', 'lifetime', 2, 33299),
+  ('max', 'lifetime', 3, 35199),
+  ('max', 'lifetime', 4, 36899)
 ) as v (tier_code, term, streams, amount_minor)
 join public.plans p on p.tier_code = v.tier_code and p.term = v.term and p.streams = v.streams
 where not exists (

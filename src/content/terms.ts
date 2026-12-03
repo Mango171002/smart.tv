@@ -46,7 +46,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     icon: 'tag',
     title: 'Plans, prices and payment',
     body: [
-      { p: 'Starter, Plus and Ultra+ plans for 12, 24 or 36 months, with 1 device included and up to 4. Prices are shown in USD and the price shown is the final price you pay: any applicable taxes are included and no additional fee is added. Payment is arranged with our team when your order is confirmed. Promotions such as “+30 days free” apply under the conditions shown at purchase.' },
+      { p: 'Starter, Plus, Ultra+ and Ultra Max plans for 12, 24 or 36 months, with 1 device included and up to 4. Prices are shown in USD and the price shown is the final price you pay: any applicable taxes are included and no additional fee is added. Payment is arranged with our team when your order is confirmed. Promotions such as “+30 days free” apply under the conditions shown at purchase.' },
     ],
   },
   {

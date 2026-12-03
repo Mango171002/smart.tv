@@ -139,7 +139,7 @@ const KIND_TITLE: Record<CardData['request']['kind'], string> = {
   support: '🛟 Ticket support',
 };
 
-const TIER_NAME: Record<string, string> = { starter: 'Starter', plus: 'Plus', ultra: 'Ultra+' };
+const TIER_NAME: Record<string, string> = { starter: 'Starter', plus: 'Plus', ultra: 'Ultra+', max: 'Ultra Max' };
 const TERM_NAME: Record<string, string> = { '12m': '12 mois', '24m': '24 mois', '36m': '36 mois', lifetime: 'à vie' };
 const DEVICE_NAME: Record<string, string> = {
   smart_tv: 'Smart TV',

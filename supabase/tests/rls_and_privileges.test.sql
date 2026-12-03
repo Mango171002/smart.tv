@@ -68,10 +68,10 @@ drop table public._exposure_probe;
 
 -- ---------- Seed sanity ----------
 select pg_temp.check((select count(*) = 3 from public.markets), 'three markets seeded');
-select pg_temp.check((select count(*) = 3 from public.plan_tiers), 'three tiers seeded');
-select pg_temp.check((select count(*) = 48 from public.plans where tier_code is not null and is_active), '48 tier/term/stream plans active');
+select pg_temp.check((select count(*) = 4 from public.plan_tiers), 'four tiers seeded (Ultra Max added 03/12/2026)');
+select pg_temp.check((select count(*) = 64 from public.plans where tier_code is not null and is_active), '64 tier/term/stream plans active');
 select pg_temp.check((select count(*) = 16 from public.plans where tier_code is null and not is_active), 'legacy plans kept but inactive');
-select pg_temp.check((select count(*) = 48 from public.prices where status = 'illustrative' and valid_to is null), '48 current planned prices');
+select pg_temp.check((select count(*) = 64 from public.prices where status = 'illustrative' and valid_to is null), '64 current planned prices');
 select pg_temp.check((select count(*) = 48 from public.prices where status = 'retired' and valid_to is not null), 'legacy prices retired, not deleted');
 select pg_temp.check((select bool_and(duration_months is null) from public.plans where term = 'lifetime'), 'lifetime plans have no duration');
 select pg_temp.expect_error($$insert into public.plans (tier_code, term, duration_months, streams) values ('plus', '12m', 12, 2)$$,
@@ -168,9 +168,9 @@ reset role;
 -- ---------- anon ----------
 set local role anon;
 select pg_temp.check((select count(*) = 3 from public.markets), 'anon reads markets');
-select pg_temp.check((select count(*) = 48 from public.prices), 'anon reads only current prices');
-select pg_temp.check((select count(*) = 48 from public.plans), 'anon reads only active plans');
-select pg_temp.check((select count(*) = 3 from public.plan_tiers), 'anon reads tiers');
+select pg_temp.check((select count(*) = 64 from public.prices), 'anon reads only current prices');
+select pg_temp.check((select count(*) = 64 from public.plans), 'anon reads only active plans');
+select pg_temp.check((select count(*) = 4 from public.plan_tiers), 'anon reads tiers');
 select pg_temp.expect_error($$update public.plan_tiers set max_quality = 'hd'$$, '42501', 'anon cannot change tiers');
 select pg_temp.expect_error($$select * from public.orders$$, '42501', 'anon cannot read orders');
 select pg_temp.expect_error($$select * from public.customers$$, '42501', 'anon cannot read customers');
@@ -498,6 +498,11 @@ insert into public.contact_requests (kind, name, email, phone, locale, consent_g
 values ('trial_request', 'Real', 'colleague@example.test', '+15555550998', 'en', true, 'test');
 select pg_temp.check(true, 'a test trial never blocks a real trial with the same e-mail or number');
 reset role;
+
+-- Ultra Max (20261203120000): price of the new plan, quality not raised to 8K without proof.
+select pg_temp.check((select pr.amount_minor from public.prices pr join public.plans p on p.id = pr.plan_id
+  where p.tier_code = 'max' and p.term = '12m' and p.streams = 1 and pr.valid_to is null) = 12900, 'Ultra Max 12 months 1 device = 129 USD');
+select pg_temp.check((select max_quality from public.plan_tiers where code = 'max') = 'uhd', 'Ultra Max quality not recorded as 8K without proof');
 
 select 'PASSED: ' || count(*) || ' assertions' as result from _t;
 rollback;

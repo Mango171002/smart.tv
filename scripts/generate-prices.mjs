@@ -10,15 +10,18 @@ export const TIERS = [
   { code: 'starter', sort: 1, quality: 'hd' },
   { code: 'plus', sort: 2, quality: 'uhd' },
   { code: 'ultra', sort: 3, quality: 'uhd' },
+  // Ultra Max (owner, 03/12/2026): 129 USD per year for 1 device, same rules as the other plans. 8K and 14-day replay
+  // are NOT recorded until the supplier confirms them in writing: max_quality stays 'uhd'.
+  { code: 'max', sort: 4, quality: 'uhd' },
 ];
 export const STREAMS = [1, 2, 3, 4];
 // Owner's price list (14/11/2026), USD before taxes:
-//  - yearly price for 1 device: Starter 59, Plus 69, Ultra+ 99
+//  - yearly price for 1 device: Starter 59, Plus 69, Ultra+ 99, Ultra Max 129 (owner, 03/12/2026)
 //  - extra devices, per year: 2 devices +10, 3 devices +18, 4 devices +25
 //  - 24 months: -20 %, 36 months: -30 % (devices included in the discount)
 //  - 24/36-month totals are rounded DOWN to a charm price ending in .99 (never above the
 //    advertised discount); the 12-month prices stay exact.
-const YEARLY_USD = { starter: 59, plus: 69, ultra: 99 };
+const YEARLY_USD = { starter: 59, plus: 69, ultra: 99, max: 129 };
 const EXTRA_DEVICES_USD = { 1: 0, 2: 10, 3: 18, 4: 25 };
 const TERM_YEARS = { '12m': 1, '24m': 2, '36m': 3, lifetime: 4 };
 const TERM_DISCOUNT = { '12m': 0, '24m': 0.2, '36m': 0.3, lifetime: 0.4 }; // lifetime is not offered on the site

@@ -57,7 +57,7 @@ export type Database = {
           interest_duration_months?: number | null;
           interest_streams?: number | null;
           preferred_device?: 'smart_tv' | 'streaming_device' | 'mobile' | 'computer' | null;
-          interest_tier?: 'starter' | 'plus' | 'ultra' | null;
+          interest_tier?: 'starter' | 'plus' | 'ultra' | 'max' | null;
           interest_term?: '12m' | '24m' | '36m' | 'lifetime' | null;
           payment_method?: 'binance_usdt' | 'paypal' | 'card' | 'bank_transfer' | null;
         };

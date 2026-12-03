@@ -5,12 +5,14 @@ import { getPriceTable } from '@/lib/price-source';
 import { computeQuote, formatMoney, TIERS, type Tier } from '@/lib/pricing';
 
 /** Plan colours of the site (Starter cyan, Plus lime, Ultra+ magenta). */
-const COLOR: Record<Tier, string> = { starter: '#19d3f3', plus: '#d1fe17', ultra: '#f044c4' };
+const COLOR: Record<Tier, string> = { starter: '#19d3f3', plus: '#d1fe17', ultra: '#f044c4', max: '#6878ff' };
 /** Three short highlights per plan, taken from the site's plan cards (short enough for a phone column). */
 const HIGHLIGHTS: Record<Tier, string[]> = {
   starter: ['Essential bundle', 'HD & Full HD', 'Email support'],
   plus: ['Extended bundle', '4K Ultra HD', '7-day replay'],
   ultra: ['International channels', '4K Ultra HD & HDR', '14-day replay'],
+  // Ultra Max (03/12/2026): 8K and 14-day replay only once the supplier confirms them in writing.
+  max: ['Complete bundle', '4K Ultra HD & HDR', 'TV guide (EPG)'],
 };
 
 /** The three plans for e-mails: names and taglines from the site, yearly price (1 device) from the price table. */

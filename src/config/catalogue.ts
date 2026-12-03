@@ -14,4 +14,5 @@ export const CATALOGUE: Record<Tier, { channels: number | null; vod: number | nu
   starter: { channels: null, vod: null },
   plus: { channels: null, vod: null },
   ultra: { channels: null, vod: null },
+  max: { channels: null, vod: null },
 };

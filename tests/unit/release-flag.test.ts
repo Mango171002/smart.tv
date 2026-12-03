@@ -154,7 +154,7 @@ describe('price display', () => {
   it('French text prices use the same format (FAQ); no tax amount (owner decision B2)', () => {
     const text = strings(fr).join('\n');
     expect(fr.checkout.taxesValue).toBe('Incluses dans le prix affiché');
-    expect(fr.faq.items[3]!.a.match(/\d+\s\$\sUS/g)).toHaveLength(3);
+    expect(fr.faq.items[3]!.a.match(/\d+\s\$\sUS/g)).toHaveLength(4);
     for (const m of text.match(/\d[\d,]*\s?\$(?:\s?[A-Z]{2,3})?/g) ?? []) expect(m, m).toMatch(/ \$ US$/);
     expect(text).not.toMatch(/\$ USD|\$USD/);
   });

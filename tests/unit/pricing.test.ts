@@ -26,9 +26,9 @@ describe('offer structure', () => {
     expect(q('ultra', '12m').amountMinor).toBe(9900);
   });
 
-  it('has a price for every tier, term and number of screens (48)', () => {
+  it('has a price for every tier, term and number of screens (64: 4 plans × 4 terms × 4 devices)', () => {
     for (const tier of TIERS) for (const term of TERMS) for (const n of STREAMS) expect(q(tier, term, n).amountMinor).toBeGreaterThan(0);
-    expect(Object.keys(table.prices)).toHaveLength(48);
+    expect(Object.keys(table.prices)).toHaveLength(64);
   });
 
   it('long-term prices are charm prices ending in .99', () => {

@@ -39,7 +39,7 @@ for (const scene of SCENES) {
 }
 
 // Plan cards artwork (assets/plans/plan-<tier>.png → public/images/plan-<tier>-<w>.avif|webp)
-for (const tier of ['starter', 'plus', 'ultra']) {
+for (const tier of ['starter', 'plus', 'ultra', 'max']) {
   const src = fileURLToPath(new URL(`../assets/plans/plan-${tier}.png`, import.meta.url));
   for (const w of [480, 640, 960]) {
     const base = sharp(src).resize({ width: w });

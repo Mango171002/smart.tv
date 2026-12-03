@@ -12,7 +12,7 @@ const HIGHLIGHTS: Record<Tier, string[]> = {
   plus: ['Extended bundle', '4K Ultra HD', '7-day replay'],
   ultra: ['International channels', '4K Ultra HD & HDR', '14-day replay'],
   // Ultra Max (03/12/2026): 8K and 14-day replay only once the supplier confirms them in writing.
-  max: ['Complete bundle', '4K Ultra HD & HDR', 'TV guide (EPG)'],
+  max: ['Complete bundle', '8K, 4K & HDR', 'TV guide (EPG)'],
 };
 
 /** The three plans for e-mails: names and taglines from the site, yearly price (1 device) from the price table. */

@@ -21,7 +21,8 @@ export const TIER_INFO: Record<Tier, { quality: 'hd' | 'fhd' | 'uhd' }> = {
   starter: { quality: 'hd' },
   plus: { quality: 'uhd' },
   ultra: { quality: 'uhd' },
-  // 8K only once the supplier confirms it in writing (owner, 03/12/2026).
+  // 8K advertised « where available » on the owner's confirmation that the supplier provides it (03/12/2026);
+  // the database quality scale stops at uhd.
   max: { quality: 'uhd' },
 };
 

@@ -123,7 +123,7 @@ describe.each(LANGS)('language %s', (lang) => {
         if (tier.features.some((f) => /4K|HDR/.test(f.text))) expect(tier.note, name).toMatch(rules.qualifier);
       }
       expect(d.plans.compare.note).toMatch(rules.qualifier);
-      expect(d.plans.compare.rows[3]!.label).toMatch(rules.qualifier);
+      expect(d.plans.compare.rows.find((r) => /EPG/.test(r.label))!.label).toMatch(rules.qualifier);
     });
 
     it('prices written in the language format (same as the price display), never with $', () => {

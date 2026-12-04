@@ -172,7 +172,7 @@ Hypothèse : abonnements TV en direct + VOD, 59 à 129 USD par an, paiement manu
 
 - **Marché**
   - DataReportal, « Digital 2026 » : [EAU](https://datareportal.com/reports/digital-2026-united-arab-emirates), [Arabie saoudite](https://datareportal.com/reports/digital-2026-saudi-arabia), [Qatar](https://datareportal.com/reports/digital-2026-qatar), [Koweït](https://datareportal.com/reports/digital-2026-kuwait), [Bahreïn](https://datareportal.com/reports/digital-2026-bahrain), [Oman](https://datareportal.com/reports/digital-2026-oman). Données oct. 2025, débits Ookla fin 2025.
-  - Al Jazeera, [« Where do the 35 million foreigners living in the GCC come from? »](https://www.aljazeera.com/news/2026/3/9/where-do-the-35-million-foreigners-living-in-the-gcc-come-from), 9 mars 2026.
+  - Al Jazeera, [« D’où viennent les 35 millions d’étrangers du CCG ? » (article en anglais)](https://www.aljazeera.com/news/2026/3/9/where-do-the-35-million-foreigners-living-in-the-gcc-come-from), 9 mars 2026.
   - GLMM, [population du CCG mi-2024](https://gulfmigration.grc.net/gcc-total-population-and-percentage-of-nationals-and-non-nationals-in-gcc-countries-national-statistics-mid-2024/).
   - Broadband TV News / Omdia, [marché du streaming MENA](https://www.broadbandtvnews.com/2025/05/13/svod-growth-to-take-mena-streaming-market-past-1-5-billion-in-2025/), 13 mai 2025.
 - **Légal**

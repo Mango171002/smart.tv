@@ -51,6 +51,7 @@ describe('staging build settings (.env.staging) and workflow', () => {
     expect(env).toEqual({
       NEXT_PUBLIC_SITE_URL: 'https://staging.sygmatv.com', NEXT_PUBLIC_ALLOW_INDEXING: 'false', NEXT_PUBLIC_CONTENT_PAGES: 'live',
       NEXT_PUBLIC_SITE_MODE: 'preview', SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '', FEATURE_CONTACT_FORM: 'false', SALES_ENABLED: 'false',
+      NEXT_PUBLIC_COUNTRY_PAGES: 'live',
     });
   });
 

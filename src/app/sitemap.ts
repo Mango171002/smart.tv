@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 import { contentPagesIndexable } from '@/config/content-pages';
+import { countryPagesIndexable } from '@/config/country-pages';
+import { COUNTRIES, COUNTRIES_HUB, COUNTRY_REVIEWED, countryPath } from '@/content/countries';
 import { HELP_SLUGS, INFO_REVIEWED } from '@/content/en/info';
 import { isoDate, lastModifiedOf } from '@/lib/lastmod';
 import { ALL_PATHS, absoluteUrl } from '@/lib/routes';
@@ -19,10 +21,12 @@ const CONTENT_PATHS = ['/about', '/help', ...HELP_SLUGS.map((s) => `/help/${s}`)
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteConfig.allowIndexing) return [];
-  const paths = contentPagesIndexable() ? [...ALL_PATHS, ...CONTENT_PATHS] : ALL_PATHS;
+  const countryPaths = countryPagesIndexable() ? [COUNTRIES_HUB, ...COUNTRIES.map((c) => countryPath(c.slug))] : [];
+  const paths = [...(contentPagesIndexable() ? [...ALL_PATHS, ...CONTENT_PATHS] : ALL_PATHS), ...countryPaths];
   const reviewed = isoDate(INFO_REVIEWED);
+  const countryReviewed = isoDate(COUNTRY_REVIEWED.en);
   return paths.flatMap((path) => {
-    const lastModified = CONTENT_PATHS.includes(path) ? reviewed : lastModifiedOf(path);
+    const lastModified = countryPaths.includes(path) ? countryReviewed : CONTENT_PATHS.includes(path) ? reviewed : lastModifiedOf(path);
     const locales = publicPageLocales(path);
     const languages = hreflangAlternates(path, { availableIn: locales, base: siteConfig.siteUrl });
     return locales.map((locale) => ({

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { DEFAULT_LOCALE, LOCALES, isPublicLocale, localeSeo, type Locale } from '@/i18n/config';
 import { DEFAULT_LANGUAGE, enabledLanguages, prefixedPath, type SiteLanguage } from '@/i18n/locales';
+import { COUNTRIES, COUNTRIES_HUB, COUNTRY_LOCALES, countryPath } from '@/content/countries';
 import { LEGAL_DOCS, localizedPath } from '@/lib/routes';
 
 /** Social sharing image (1200×630). */
@@ -15,9 +16,12 @@ export const TWITTER_IMAGE = { url: OG_IMAGE.url, alt: OG_IMAGE.alt };
  * alternate) points to a missing page. The legal documents are English only (not translated; /fr/legal/*
  * redirects to the English page).
  */
-export const PAGE_AVAILABILITY: Readonly<Record<string, readonly Locale[]>> = Object.fromEntries(
-  LEGAL_DOCS.map((d) => [`/legal/${d}`, ['en'] as const]),
-);
+export const PAGE_AVAILABILITY: Readonly<Record<string, readonly Locale[]>> = Object.fromEntries([
+  ...LEGAL_DOCS.map((d) => [`/legal/${d}`, ['en'] as const]),
+  // Country pages: English for every country, French for some (src/content/countries.ts).
+  [COUNTRIES_HUB, COUNTRY_LOCALES],
+  ...COUNTRIES.map((c) => [countryPath(c.slug), c.locales]),
+]);
 
 /** Built languages in which a page exists (includes preview languages in the preview environment). */
 export function pageLocales(path: string): Locale[] {

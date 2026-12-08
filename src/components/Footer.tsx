@@ -1,3 +1,5 @@
+import { countryPagesEnabled } from '@/config/country-pages';
+import { COUNTRIES_HUB, COUNTRY_UI, isCountryLocale } from '@/content/countries';
 import Link from 'next/link';
 import { contentPagesEnabled } from '@/config/content-pages';
 import { CookieSettingsButton } from './ConsentBanner';
@@ -97,6 +99,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 <li><Link href={localizedPath(locale, '/about')}>{info.about.name}</Link></li>
               </>
             )}
+            {countryPagesEnabled() && isCountryLocale(locale) && <li><Link href={localizedPath(locale, COUNTRIES_HUB)}>{COUNTRY_UI[locale].hubName}</Link></li>}
             <li><ContactLink label={f.contact} /></li>
           </ul>
         </nav>

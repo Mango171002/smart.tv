@@ -44,6 +44,8 @@ const FORMER_PAGES: Record<string, string> = { '/plans': '#plans', '/devices': '
 // « live » (src/config/content-pages.ts). Unset (production today): no route, /help still redirects to /#faq.
 const CONTENT_PAGES = ['preview', 'live'].includes(process.env.NEXT_PUBLIC_CONTENT_PAGES ?? '');
 if (CONTENT_PAGES) delete FORMER_PAGES['/help'];
+// Country pages (src/config/country-pages.ts): built only when NEXT_PUBLIC_COUNTRY_PAGES is « preview » or « live ».
+const COUNTRY_PAGES = ['preview', 'live'].includes(process.env.NEXT_PUBLIC_COUNTRY_PAGES ?? '');
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -87,6 +89,12 @@ const nextConfig: NextConfig = {
               { source: '/about', destination: '/en/about' },
               { source: '/help', destination: '/en/help' },
               { source: '/help/:topic', destination: '/en/help/:topic' },
+            ]
+          : []),
+        ...(COUNTRY_PAGES
+          ? [
+              { source: '/countries', destination: '/en/countries' },
+              { source: '/countries/:country', destination: '/en/countries/:country' },
             ]
           : []),
       ],

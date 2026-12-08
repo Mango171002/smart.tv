@@ -10,10 +10,10 @@
 import type { InfoSection } from '@/content/en/info';
 import { OWNER_FACTS } from '@/content/en/info';
 
-export const COUNTRY_REVIEWED = { en: '8 December 2026', fr: '8 décembre 2026' } as const;
+export const COUNTRY_REVIEWED = { en: '8 December 2026', fr: '8 décembre 2026', ar: '8 ديسمبر 2026' } as const;
 
-export type CountryLocale = 'en' | 'fr';
-export const COUNTRY_LOCALES: readonly CountryLocale[] = ['en', 'fr'];
+export type CountryLocale = 'en' | 'fr' | 'ar';
+export const COUNTRY_LOCALES: readonly CountryLocale[] = ['en', 'fr', 'ar'];
 export const isCountryLocale = (l: string): l is CountryLocale => (COUNTRY_LOCALES as readonly string[]).includes(l);
 
 export type Region = 'gulf' | 'africa' | 'oceania';
@@ -29,10 +29,10 @@ export interface CountryMeta {
 
 /** Order = hub order. Slugs are the same under every language prefix (site convention). */
 export const COUNTRIES: readonly CountryMeta[] = [
-  { slug: 'united-arab-emirates', code: 'AE', region: 'gulf', locales: ['en'] },
-  { slug: 'saudi-arabia', code: 'SA', region: 'gulf', locales: ['en'] },
+  { slug: 'united-arab-emirates', code: 'AE', region: 'gulf', locales: ['en', 'ar'] },
+  { slug: 'saudi-arabia', code: 'SA', region: 'gulf', locales: ['en', 'ar'] },
   { slug: 'south-africa', code: 'ZA', region: 'africa', locales: ['en'] },
-  { slug: 'morocco', code: 'MA', region: 'africa', locales: ['en', 'fr'] },
+  { slug: 'morocco', code: 'MA', region: 'africa', locales: ['en', 'fr', 'ar'] },
   { slug: 'cote-d-ivoire', code: 'CI', region: 'africa', locales: ['en', 'fr'] },
   { slug: 'australia', code: 'AU', region: 'oceania', locales: ['en'] },
   { slug: 'new-zealand', code: 'NZ', region: 'oceania', locales: ['en'] },
@@ -182,7 +182,47 @@ const FR: Record<string, CountryCopy> = {
   },
 };
 
-const COPY: Record<CountryLocale, Record<string, CountryCopy>> = { en: EN, fr: FR };
+/** Arabic (Modern Standard Arabic): Gulf countries and Morocco. To be reviewed by a native speaker before release. */
+const AR: Record<string, CountryCopy> = {
+  'united-arab-emirates': {
+    inText: 'في الإمارات العربية المتحدة', name: 'الإمارات العربية المتحدة',
+    metaTitle: 'SYGMA TV+ في الإمارات: التوفر والأجهزة والباقات',
+    description: 'هل SYGMA TV+ متوفر في الإمارات العربية المتحدة؟ أين وصلنا، والأجهزة المتوافقة، والإنترنت في الإمارات، والأسعار المقررة بالدولار الأمريكي، والدعم بالعربية والإنجليزية.',
+    intro: 'يبحث كثير من سكان الإمارات العربية المتحدة — وأغلبهم من خارجها — عن البث التلفزيوني المباشر والترفيه من بلدانهم ومن أنحاء العالم. إليك أين يقف SYGMA TV+ في الإمارات اليوم.',
+    internet: [
+      'نحو 99% من السكان يستخدمون الإنترنت.',
+      'تبلغ السرعة الوسيطة للإنترنت الثابت نحو 328 ميغابت في الثانية.',
+    ],
+    local: { title: 'مقيمون من أنحاء العالم', text: 'نحو 88% من سكان الإمارات قدموا من بلدان أخرى. لن تُنشر قائمة القنوات الخاصة بالإمارات إلا بعد تأكيد حقوق البث فيها، وليس قبل ذلك أبدًا.' },
+    languages: ['العربية', 'الإنجليزية'],
+  },
+  'saudi-arabia': {
+    inText: 'في المملكة العربية السعودية', name: 'المملكة العربية السعودية',
+    metaTitle: 'SYGMA TV+ في السعودية: التوفر والأجهزة والباقات',
+    description: 'هل SYGMA TV+ متوفر في المملكة العربية السعودية؟ أين وصلنا، والأجهزة المتوافقة، والإنترنت في السعودية، والأسعار المقررة بالدولار الأمريكي، والدعم بالعربية والإنجليزية.',
+    intro: 'المملكة العربية السعودية أكبر سوق في الخليج، وتضم جالية دولية كبيرة. إليك أين يقف SYGMA TV+ في السعودية اليوم.',
+    internet: [
+      'نحو 99% من السكان يستخدمون الإنترنت.',
+      'تبلغ السرعة الوسيطة للإنترنت الثابت نحو 126 ميغابت في الثانية.',
+    ],
+    local: { title: 'قواعد خدمات البث', text: 'يجب أن تستوفي خدمات الفيديو المقدَّمة في المملكة العربية السعودية متطلبات التسجيل والترخيص المحلية. لن يُفتح SYGMA TV+ فيها إلا بعد تأكيد حقوق البث والمتطلبات المحلية.' },
+    languages: ['العربية', 'الإنجليزية'],
+  },
+  morocco: {
+    inText: 'في المغرب', name: 'المغرب',
+    metaTitle: 'SYGMA TV+ في المغرب: التوفر والأجهزة والباقات',
+    description: 'هل SYGMA TV+ متوفر في المغرب؟ أين وصلنا، والأجهزة المتوافقة، والإنترنت في المغرب، والأسعار المقررة بالدولار الأمريكي، والدعم بالعربية والفرنسية والإنجليزية.',
+    intro: 'المغرب من أكثر بلدان أفريقيا اتصالًا بالإنترنت. إليك أين يقف SYGMA TV+ في المغرب اليوم.',
+    internet: [
+      'نحو 92% من السكان يستخدمون الإنترنت (35.5 مليون شخص).',
+      'تبلغ السرعات الوسيطة نحو 60 ميغابت في الثانية على شبكة الهاتف المحمول و56 ميغابت في الثانية على الإنترنت الثابت.',
+    ],
+    local: { title: 'الدفع من المغرب', text: 'تخضع المدفوعات الإلكترونية لشركات في الخارج لقواعد الصرف المغربية ولسقوف سنوية. لن نشرح طريقة الدفع من المغرب إلا عند افتتاح الخدمة فيه.' },
+    languages: ['العربية', 'الفرنسية', 'الإنجليزية'],
+  },
+};
+
+const COPY: Record<CountryLocale, Record<string, CountryCopy>> = { en: EN, fr: FR, ar: AR };
 
 /** Interface texts of the country pages. */
 export const COUNTRY_UI = {
@@ -197,6 +237,7 @@ export const COUNTRY_UI = {
     hubContact: 'Questions about your country? Write to us: we answer every message.',
     pageContact: `Questions about SYGMA TV+ in your country? Our automated assistant is available ${OWNER_FACTS.supportHours}, with human support when needed.`,
     allCountries: 'All countries',
+    title: (c: CountryCopy) => `SYGMA TV+ in ${c.inText}`,
     availabilityTitle: (c: CountryCopy) => `Is SYGMA TV+ available in ${c.inText}?`,
     availability: (c: CountryCopy) => [
       { p: `Not yet. SYGMA TV+ opens a country only once the distribution rights for that country are confirmed in writing. Online orders and free trials are not open yet, in ${c.inText} or anywhere else.` },
@@ -226,6 +267,7 @@ export const COUNTRY_UI = {
     hubContact: 'Une question sur votre pays ? Écrivez-nous : nous répondons à chaque message.',
     pageContact: `Une question sur SYGMA TV+ dans votre pays ? Notre assistant automatique est disponible 24 h/24 et 7 j/7, avec un support humain si nécessaire.`,
     allCountries: 'Tous les pays',
+    title: (c: CountryCopy) => `SYGMA TV+ ${c.inText}`,
     availabilityTitle: (c: CountryCopy) => `SYGMA TV+ est-il disponible ${c.inText} ?`,
     availability: (c: CountryCopy) => [
       { p: `Pas encore. SYGMA TV+ ouvre un pays seulement une fois les droits de diffusion de ce pays confirmés par écrit. Les commandes en ligne et les essais gratuits ne sont pas encore ouverts, ${c.inText} ni ailleurs.` },
@@ -243,6 +285,36 @@ export const COUNTRY_UI = {
     plansNote: 'Les prix sont affichés en USD. Le prix affiché est le prix final : les taxes éventuelles sont incluses, sans frais supplémentaires. Les prix de chaque pays sont confirmés à l’ouverture du service dans ce pays.',
     supportTitle: 'Support',
     support: (c: CountryCopy) => `Notre assistant automatique est disponible 24 h/24 et 7 j/7, avec un support humain si nécessaire. Langues de support les plus utiles ${c.inText} : ${c.languages.join(', ')}.`,
+  },
+  ar: {
+    hubName: 'الدول',
+    hubTitle: 'SYGMA TV+ حول العالم',
+    hubMetaTitle: 'SYGMA TV+ حسب الدولة: التوفر والباقات',
+    hubDescription: 'أين يقف SYGMA TV+ في الإمارات العربية المتحدة والمملكة العربية السعودية والمغرب: التوفر والأجهزة المتوافقة والإنترنت والأسعار المقررة.',
+    hubIntro: 'يُفتح SYGMA TV+ دولةً بعد دولة، بعد تأكيد حقوق البث في كل دولة كتابيًا. لم تُفتح بعد الطلبات عبر الإنترنت ولا التجارب المجانية في أي دولة. اختر دولة لمعرفة أين وصلنا.',
+    regions: { gulf: 'الخليج', africa: 'أفريقيا', oceania: 'أستراليا ونيوزيلندا' } as Record<Region, string>,
+    cardText: 'التوفر والأجهزة والإنترنت والأسعار المقررة',
+    hubContact: 'لديك سؤال عن بلدك؟ راسلنا: نرد على كل رسالة.',
+    pageContact: 'لديك سؤال عن SYGMA TV+ في بلدك؟ مساعدنا الآلي متاح على مدار الساعة طوال أيام الأسبوع، مع دعم بشري عند الحاجة.',
+    allCountries: 'كل الدول',
+    title: (c: CountryCopy) => `SYGMA TV+ ${c.inText}`,
+    availabilityTitle: (c: CountryCopy) => `هل SYGMA TV+ متوفر ${c.inText}؟`,
+    availability: (c: CountryCopy) => [
+      { p: `ليس بعد. لا يُفتح SYGMA TV+ في أي دولة إلا بعد تأكيد حقوق البث فيها كتابيًا. لم تُفتح بعد الطلبات عبر الإنترنت ولا التجارب المجانية، لا ${c.inText} ولا في أي مكان آخر.` },
+      { note: 'لا يمكن اليوم طلب أي شيء أو دفعه أو تجربته: لا عبر هذا الموقع، ولا عبر البريد الإلكتروني أو واتساب أو أي وسيلة أخرى.' },
+    ],
+    internetTitle: (c: CountryCopy) => `الإنترنت ${c.inText}`,
+    quality: 'تعتمد جودة الصورة على باقتك والمحتوى وجهازك واتصالك بالإنترنت. الاتصال المستقر — ويُفضَّل عبر كابل شبكة، أو جهاز قريب من موجّه Wi-Fi — هو ما يُحدث الفرق الأكبر.',
+    source: 'المصادر: DataReportal، تقارير الدول «Digital 2026» (استخدام الإنترنت؛ السرعات الوسيطة وفق قياسات Ookla).',
+    devicesTitle: 'ما الأجهزة المتوافقة؟',
+    devices: ['أجهزة التلفاز الذكية.', 'أجهزة وعصي البث.', 'الهواتف الذكية والأجهزة اللوحية.', 'أجهزة الكمبيوتر.'],
+    devicesNote: 'تشمل كل باقة جهازًا واحدًا؛ ويمكنك إضافة أجهزة عند الطلب، حتى 4 أجهزة.',
+    plansTitle: 'الأسعار المقررة',
+    plansIntro: 'أربع باقات سنوية مقررة، لجهاز واحد (الأسعار بالدولار الأمريكي):',
+    perYear: 'سنويًا',
+    plansNote: 'تُعرض الأسعار بالدولار الأمريكي. السعر المعروض هو السعر النهائي: يشمل أي ضرائب مطبقة، دون رسوم إضافية. تُؤكَّد أسعار كل دولة عند افتتاح الخدمة فيها.',
+    supportTitle: 'الدعم',
+    support: (c: CountryCopy) => `مساعدنا الآلي متاح على مدار الساعة طوال أيام الأسبوع، مع دعم بشري عند الحاجة. لغات الدعم الأهم ${c.inText}: ${c.languages.join('، ')}.`,
   },
 } as const;
 
@@ -271,7 +343,7 @@ export function countryPage(locale: string, slug: string, prices: readonly Price
     { id: 'plans', icon: 'tag', title: ui.plansTitle, body: [{ p: ui.plansIntro }, { list: prices.map((l) => `${l.name}${locale === 'fr' ? ' :' : ':'} ${l.price} ${ui.perYear}`) }, { note: ui.plansNote }] },
     { id: 'support', icon: 'users', title: ui.supportTitle, body: [{ p: ui.support(c) }] },
   ];
-  return { meta, name: c.name, title: locale === 'fr' ? `SYGMA TV+ ${c.inText}` : `SYGMA TV+ in ${c.inText}`, metaTitle: c.metaTitle, description: c.description, intro: c.intro, sections };
+  return { meta, name: c.name, title: ui.title(c), metaTitle: c.metaTitle, description: c.description, intro: c.intro, sections };
 }
 
 /** Countries whose page exists in a language (hub list). */

@@ -16,6 +16,7 @@ describe('country pages (owner request 08/12/2026)', () => {
   it('exists in English for every country, in French only for Morocco and Côte d’Ivoire', () => {
     for (const c of COUNTRIES) expect(countryPage('en', c.slug, PRICES)).not.toBeNull();
     expect(countriesIn('fr').map((c) => c.code)).toEqual(['MA', 'CI']);
+    expect(countriesIn('ar').map((c) => c.code)).toEqual(['AE', 'SA', 'MA']);
     expect(countryPage('fr', 'australia', PRICES)).toBeNull();
     expect(countryPage('de', 'morocco', PRICES)).toBeNull();
     expect(countryPage('en', 'qatar', PRICES)).toBeNull();
@@ -26,7 +27,7 @@ describe('country pages (owner request 08/12/2026)', () => {
       const p = countryPage(l, c.slug, PRICES)!;
       const text = JSON.stringify(p);
       expect(p.sections[0]!.id).toBe('availability');
-      expect(JSON.stringify(p.sections[0])).toMatch(l === 'en' ? /Not yet\./ : /Pas encore\./);
+      expect(JSON.stringify(p.sections[0])).toMatch({ en: /Not yet\./, fr: /Pas encore\./, ar: /ليس بعد\./ }[l]);
       expect(text).not.toMatch(/beIN|SuperSport|Canal\+|DStv|IPTV|Premier League|UEFA|channels? (?:included|available)|available now|disponible dès maintenant|best|meilleur|guarantee/i);
       // Unique title and description (no duplicate / doorway pages).
       expect(p.metaTitle.length).toBeLessThanOrEqual(70);
@@ -42,9 +43,9 @@ describe('country pages (owner request 08/12/2026)', () => {
   });
 
   it('hreflang links only the languages where the page exists', () => {
-    expect(PAGE_AVAILABILITY[countryPath('morocco')]).toEqual(['en', 'fr']);
+    expect(PAGE_AVAILABILITY[countryPath('morocco')]).toEqual(['en', 'fr', 'ar']);
     expect(PAGE_AVAILABILITY[countryPath('australia')]).toEqual(['en']);
-    expect(PAGE_AVAILABILITY['/countries']).toEqual(['en', 'fr']);
+    expect(PAGE_AVAILABILITY['/countries']).toEqual(['en', 'fr', 'ar']);
   });
 
   it('the language switcher keeps a country page only where it exists', () => {
@@ -54,7 +55,7 @@ describe('country pages (owner request 08/12/2026)', () => {
     expect(translatedPath('/countries/morocco', 'fr', false, false)).toBeNull();
   });
 
-  it('is off in production (no NEXT_PUBLIC_COUNTRY_PAGES in .env.production)', () => {
-    expect(readFileSync('.env.production', 'utf8')).not.toMatch(/NEXT_PUBLIC_COUNTRY_PAGES/);
+  it('is published in production (owner go, 08/12/2026: contract signed)', () => {
+    expect(readFileSync('.env.production', 'utf8')).toMatch(/^NEXT_PUBLIC_COUNTRY_PAGES=live$/m);
   });
 });

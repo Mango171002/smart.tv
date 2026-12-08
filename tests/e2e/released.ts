@@ -36,6 +36,16 @@ export const HELP_TOPICS = ['getting-started', 'devices', 'free-trial', 'orderin
 export const CONTENT_PATHS = ['/about', '/help', ...HELP_TOPICS.map((t) => `/help/${t}`)];
 
 /**
+ * Country pages (src/config/country-pages.ts): E2E_COUNTRY_PAGES = the build's NEXT_PUBLIC_COUNTRY_PAGES. Once « live » in an
+ * indexable build they are in the sitemap: the hub + 7 countries in English, the hub + Morocco + Côte d'Ivoire in French
+ * (when French is released). Arabic is never built in production.
+ */
+const countryEnv = (process.env.E2E_COUNTRY_PAGES ?? '').trim();
+if (!['', 'off', 'preview', 'live'].includes(countryEnv)) throw new Error(`E2E_COUNTRY_PAGES must be empty, off, preview or live (got « ${countryEnv} »)`);
+export const COUNTRY_INDEXED = countryEnv === 'live' && INDEXABLE;
+export const COUNTRY_SITEMAP_ENTRIES = COUNTRY_INDEXED ? 8 + (RELEASED_LANGS.includes('fr') ? 3 : 0) : 0;
+
+/**
  * Online requests (orders, free trials, support form) in the build under test. Default: closed, as in production
  * (FEATURE_CONTACT_FORM=false, phase 11B prelaunch). E2E_ORDERS_OPEN=true for a build made with
  * FEATURE_CONTACT_FORM=true: the tests that fill the forms run there.

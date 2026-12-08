@@ -32,6 +32,7 @@ jobs:
           get() { sed -n "s/^$1=//p" .env.production | tail -n 1 | tr -d '\r"' | xargs; }
           echo "E2E_RELEASED=$(get NEXT_PUBLIC_RELEASED_LANGUAGES)" >> "$GITHUB_ENV"
           echo "E2E_CONTENT_PAGES=$(get NEXT_PUBLIC_CONTENT_PAGES)" >> "$GITHUB_ENV"
+          echo "E2E_COUNTRY_PAGES=$(get NEXT_PUBLIC_COUNTRY_PAGES)" >> "$GITHUB_ENV"
       # No Supabase credentials in CI: the site falls back to the static illustrative tables.
       - run: npm run test:e2e
 
